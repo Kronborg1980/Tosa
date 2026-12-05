@@ -6,4 +6,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for i in 1 2 3; do echo "== run $i"; curl -s -m 120 -o out.json -w "HTTP %{http_code} %{time_total}s\n" -X POST https://habla-ai.kronborgnielsen.workers.dev -H 'content-type: application/json' -H "Origin: https://kronborg1980.github.io" --data-binary @diag/body.json; cat out.json; echo; node diag/loose.js < out.json || true; done
+          for f in b_lower b_lower body; do echo "== $f"; curl -s -m 120 -o out.json -w "HTTP %{http_code} %{time_total}s\n" -X POST https://habla-ai.kronborgnielsen.workers.dev -H 'content-type: application/json' -H "Origin: https://kronborg1980.github.io" --data-binary @diag/$f.json; head -c 1500 out.json; echo; node diag/loose.js < out.json || true; done
