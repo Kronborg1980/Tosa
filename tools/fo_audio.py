@@ -54,7 +54,6 @@ class FaroeseTTS:
         w, dur = self._run(PREFIX + t, rate)
         n_pre = len(self.tok(PREFIX.strip())['input_ids'])   # bogstaver + blanktegn i forleddet
         cut = int(dur[:n_pre].sum() * self.hop)
-        cut = max(0, cut - int(self.sr * 0.03))              # lidt luft, så første lyd ikke klippes
         w = w[cut:].copy()
         f = int(self.sr * 0.015)
         w[:f] *= self.np.linspace(0, 1, f)
