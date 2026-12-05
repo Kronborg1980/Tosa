@@ -346,7 +346,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  instIntro:'Tosa kan installeres som app på både iPhone og Android direkte fra hjemmesiden – gratis og uden App Store.',instUrl:'Åbn denne adresse på telefonen:',
  iosT:'iPhone og iPad',iosSteps:['Åbn adressen i <b>Safari</b>.','Tryk på <b>Del</b>-knappen <span class="kbd">⬆︎</span> nederst (eller øverst på iPad).','Rul ned og vælg <b>Føj til hjemmeskærm</b>.','Tryk <b>Tilføj</b> øverst til højre. Tosa ligger nu på din hjemmeskærm.'],
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
- apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
+ apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
  instSet:'Installér som app',
  tipT:'Tip'},
@@ -385,7 +385,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  instIntro:'Tosa can be installed as an app on both iPhone and Android straight from the website – free, no App Store needed.',instUrl:'Open this address on your phone:',
  iosT:'iPhone and iPad',iosSteps:['Open the address in <b>Safari</b>.','Tap the <b>Share</b> button <span class="kbd">⬆︎</span> at the bottom (top on iPad).','Scroll down and choose <b>Add to Home Screen</b>.','Tap <b>Add</b> in the top right. Tosa is now on your home screen.'],
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
- apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
+ apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
  instSet:'Install as app',
  tipT:'Tip'}};
@@ -901,7 +901,7 @@ function onboarding(){
 }
 
 /* ================= installér (PWA) ================= */
-const SITE='https://kronborg1980.github.io/tosa/';
+const SITE='https://kronborg1980.github.io/Tosa/';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
