@@ -1,0 +1,10 @@
+name: diag
+on: push
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for o in https://kronborg1980.github.io https://localhost; do
+          echo "== $o"; curl -s -m 60 -w "\nHTTP %{http_code} %{time_total}s\n" -X POST https://habla-ai.kronborgnielsen.workers.dev -H 'content-type: application/json' -H "Origin: $o" -d '{"input":"Greet in Faroese. Reply only with JSON: {\"fo\":\"\",\"tr\":\"\"}"}'; done
+          echo "== preflight"; curl -s -i -m 30 -X OPTIONS https://habla-ai.kronborgnielsen.workers.dev -H 'Origin: https://kronborg1980.github.io' -H 'Access-Control-Request-Method: POST' | head -12
