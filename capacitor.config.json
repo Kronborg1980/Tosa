@@ -1,0 +1,7 @@
+{
+  "appId": "dk.kronborg.tosa",
+  "appName": "Tosa",
+  "webDir": "www",
+  "backgroundColor": "#0b5cad",
+  "android": { "allowMixedContent": false }
+}
