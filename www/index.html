@@ -244,7 +244,12 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 .url{display:block;font-weight:900;color:var(--pri);word-break:break-all;background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0;text-decoration:none}
 .kbd{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:8px;padding:0 6px;min-width:26px;height:26px;vertical-align:middle;font-weight:900}
 /* onboarding */
-#onb .lbody{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:10px}
+#onb .lbody{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:safe center;gap:10px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#onb .lab{font-size:13px;font-weight:900;color:var(--mute);letter-spacing:.3px;margin:8px 0 -2px}
+#onb .osbox{text-align:left;width:100%;max-width:420px;margin:4px 0 0}
+#onb .osbox h3{font-size:17px}
+#onb details.g{text-align:left;width:100%;max-width:420px;margin:0}
+.lgbtn{border:2px solid var(--line);background:none;border-radius:10px;height:34px;padding:0 9px;font-weight:900;font-size:13px;color:var(--pri)}
 #onb h1{font:900 34px/1.05 Nunito,system-ui,sans-serif;color:var(--pri);margin:8px 0 0}
 #onb ul{text-align:left;font-size:15px;padding-left:20px;max-width:420px}
 #onb li{margin:6px 0}
@@ -260,6 +265,7 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
   <div class="stat" id="tStreakW"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 1.5-5 3-6 0 2 1 3.5 2.5 3.5C9 8 9 4 11 1z" fill="#ff9600"/><path d="M11 12c.6 2.4 3.5 3.3 3.5 6.5a3.5 3.5 0 0 1-7 0c0-2 1.6-3 1.6-3 .4 1 1 1.4 1.6 1.4-.4-2 0-3.6.3-4.9z" fill="#ffc400"/></svg><span id="sStreak">0</span></div>
   <div class="stat" id="tXpW"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M12 1 2 13h7l-1 8 10-12h-7z" fill="#ffc400" stroke="#d19c00" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="sXp">0</span></div>
   <div class="goal" id="tGoalW"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--grey)" stroke-width="5"/><circle id="gRing" cx="18" cy="18" r="15" fill="none" stroke="#2f9e44" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 95" transform="rotate(-90 18 18)"/></svg><span id="gTxt">0</span></div>
+  <button class="lgbtn" id="lgBtn"></button>
   <button class="gear" id="gearBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 </div>
 
@@ -348,7 +354,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
  apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
- instSet:'Installér som app',
+ instSet:'Installér som app',appLang:'SPROG I APPEN',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
  unit:'UNIT',start:'START',locked:'locked',talkNode:'Chat with Sólja',grammar:'Grammar',review:n=>'Review '+n+' words',practice:'Practise weakest words',
@@ -387,7 +393,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
  apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
- instSet:'Install as app',
+ instSet:'Install as app',appLang:'APP LANGUAGE',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
  tipT:'Tip'}};
 let LANG='da';
 const t=(k,...a)=>{const v=S[LANG][k];return typeof v==='function'?v(...a):v};
@@ -514,6 +520,7 @@ function renderTop(){
  $('sStreak').textContent=streakNow();$('sXp').textContent=P.xp;
  const tx=P.today.day===day()?P.today.xp:0,f=Math.min(1,tx/P.goal);
  $('gRing').setAttribute('stroke-dasharray',(f*94.2).toFixed(1)+' 95');$('gTxt').textContent=tx>=P.goal?'✓':tx;
+ $('lgBtn').textContent=LANG==='en'?'EN':'DA';$('lgBtn').setAttribute('aria-label',LANG==='en'?'App language: English – tap for Danish':'Sprog: dansk – tryk for engelsk');
  $('tStreakW').title=t('streak');$('tXpW').title=t('xp');$('tGoalW').title=t('goal');$('gearBtn').setAttribute('aria-label',t('settings'));
 }
 function applyLang(){
@@ -889,16 +896,28 @@ function openSettings(){
  $('sReset').onclick=()=>ask(t('resetQ'),t('resetP'),()=>{const l=P.lang;P={...fresh(),lang:l};save();$('sheet').hidden=true;refresh()});
 }
 $('gearBtn').onclick=openSettings;
+$('lgBtn').onclick=()=>{LANG=P.lang=LANG==='en'?'da':'en';save();applyLang();refresh()};
 
 /* ================= velkomst ================= */
 function onboarding(){
- const draw=()=>{$('onbBody').innerHTML=`${PUFFIN(120)}<h1>Tosa</h1><p style="font-size:18px;font-weight:800;margin:0">${t('onbH')}</p><p style="color:var(--mute);margin:0 0 6px">${t('onbP')}</p>
-  <div class="langs"><button data-lg="da" aria-pressed="${LANG==='da'}" style="${LANG==='da'?'border-color:var(--pri)':''}">Dansk<small>Lær færøsk fra dansk</small></button><button data-lg="en" aria-pressed="${LANG==='en'}" style="${LANG==='en'?'border-color:var(--pri)':''}">English<small>Learn Faroese from English</small></button></div>
-  <ul>${t('methodList').map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn wide" id="onbGo" style="max-width:420px">${t('onbGo')}</button>`;
-  $('onbBody').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;draw()});
+ const list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ const draw=()=>{
+  const ios=`<div class="osbox mine"><h3>${t('iosT')}</h3>${list(t('iosSteps'))}</div>`;
+  const and=`<div class="osbox mine"><h3>${t('andT')}</h3>${deferred?`<button class="btn wide" id="onbInst" style="margin-bottom:6px">${t('instNow')}</button>`:''}${list(t('andSteps'))}</div>`;
+  const inst=showInstall()?`<div class="lab">${t('instHere').toUpperCase()}</div>${IOS?ios:ANDROID?and:ios+and}<button class="linkbtn" id="onbAll" style="color:var(--pri)">${t('instOther')}</button>`:'';
+  $('onbBody').innerHTML=`${PUFFIN(96)}<h1>Tosa</h1><p style="font-size:18px;font-weight:800;margin:0">${t('onbH')}</p>
+  <div class="lab">${t('appLang')}</div>
+  <div class="langs"><button data-lg="da" aria-pressed="${LANG==='da'}" style="${LANG==='da'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">Dansk<small>Appen på dansk – lær færøsk fra dansk</small></button><button data-lg="en" aria-pressed="${LANG==='en'}" style="${LANG==='en'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">English<small>App in English – learn Faroese from English</small></button></div>
+  <button class="btn wide" id="onbGo" style="max-width:420px;margin-top:8px">${t('onbGo')}</button>
+  ${inst}
+  <details class="g"><summary>${t('method')}</summary><ul>${t('methodList').map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+  $('onbBody').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;document.documentElement.lang=LANG;draw()});
+  const oi=$('onbInst');if(oi)oi.onclick=promptInstall;
+  const oa=$('onbAll');if(oa)oa.onclick=()=>{P.lang=LANG;save();$('onb').hidden=true;applyLang();refresh();openInstall()};
   $('onbGo').onclick=()=>{P.lang=LANG;save();$('onb').hidden=true;applyLang();refresh()}};
- $('onb').hidden=false;draw();
+ ONB=draw;$('onb').hidden=false;draw();
 }
+let ONB=null;
 
 /* ================= installér (PWA) ================= */
 const SITE='https://kronborg1980.github.io/Tosa/';
@@ -907,7 +926,7 @@ const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matche
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ANDROID=/Android/.test(navigator.userAgent);
 let deferred=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(VIEW==='Learn')renderLearn()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ONB&&!$('onb').hidden)ONB();if(VIEW==='Learn')renderLearn()});
 window.addEventListener('appinstalled',()=>{deferred=null;P.instHide=true;save();refresh()});
 if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const showInstall=()=>!NATIVE&&!STANDALONE();
