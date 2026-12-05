@@ -293,14 +293,14 @@ stories: [
      {q:['Hvad koster det?','How much does it cost?'],o:[['14 kr.','14 kr.'],['40 kr.','40 kr.'],['400 kr.','400 kr.']],a:1}]},
  {t:['Ólavsøka','Ólavsøka'], lvl:'A2', s:[
   ['Ólavsøka er tjóðhátíð føroyinga.','Ólavsøka er færingernes nationalfest.','Ólavsøka is the national festival of the Faroese.'],
-  ['Hon er 28. og 29. juli.','Den er den 28. og 29. juli.','It is on 28 and 29 July.'],
+  ['Hon er seint í juli.','Den er sidst i juli.','It is in late July.'],
   ['Tá koma nógv fólk til Havnar.','Så kommer mange mennesker til Havn.','Then many people come to Havn.'],
   ['Nógv fólk eru í føroyskum klæðum.','Mange mennesker har færøsk tøj på.','Many people wear Faroese clothes.'],
   ['Tey ganga eftir gøtunum og syngja.','De går gennem gaderne og synger.','They walk through the streets and sing.'],
   ['Um kvøldið er stórur dansur.','Om aftenen er der stor dans.','In the evening there is a big dance.'],
   ['Fólk dansa føroyskan dans og kvøða gomul kvæði.','Folk danser færøsk dans og kvæder gamle kvad.','People dance the Faroese dance and chant old ballads.'],
   ['Hetta er ein týdningarmikil dagur fyri føroyingar.','Det er en vigtig dag for færinger.','This is an important day for the Faroese.']],
-  q:[{q:['Hvornår er Ólavsøka?','When is Ólavsøka?'],o:[['24. juni','24 June'],['28.–29. juli','28–29 July'],['1. maj','1 May']],a:1},
+  q:[{q:['Hvornår er Ólavsøka?','When is Ólavsøka?'],o:[['Midt i juni','Mid-June'],['Sidst i juli','Late July'],['Først i maj','Early May']],a:1},
      {q:['Hvad gør folk om aftenen?','What do people do in the evening?'],o:[['Spiser fisk','Eat fish'],['Danser','Dance'],['Sejler','Sail']],a:1}]}
 ],
 

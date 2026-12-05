@@ -232,6 +232,44 @@ dialog{border:0;border-radius:20px;max-width:400px;width:92vw;background:var(--b
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 .drow{display:flex;gap:10px;margin-top:16px}.drow .btn{flex:1}
+/* tale */
+.mic{width:96px;height:96px;border-radius:50%;border:0;background:var(--sky);color:#fff;box-shadow:0 6px 0 var(--skyd);display:grid;place-items:center;margin:6px auto 0}
+.mic.on{background:var(--acc);box-shadow:0 6px 0 var(--accd);animation:pulse 1.2s infinite}
+.mic:disabled{opacity:.5}
+@keyframes pulse{50%{box-shadow:0 6px 0 var(--accd),0 0 0 14px rgba(215,38,49,.18)}}
+.mstat{text-align:center;color:var(--mute);font-weight:800;min-height:24px;margin-top:12px}
+.lvlbar{height:6px;max-width:160px;margin:8px auto 0;background:var(--grey);border-radius:99px;overflow:hidden}.lvlbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .08s}
+.heardbox{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:center}
+.heardbox .w{display:inline-block;font-size:20px;font-weight:800;margin:2px 4px;padding:0 4px;border-radius:6px}
+.heardbox .w.okw{background:var(--okbg);color:var(--okd)}.heardbox .w.badw{background:var(--badbg);color:var(--bad)}
+.heardbox small{display:block;color:var(--mute);margin-top:6px}
+.scorepill{display:inline-block;font-weight:900;border-radius:99px;padding:3px 12px;margin-bottom:6px;color:#fff}
+.vcstart{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#0b5cad,#d72631);color:#fff;border:0;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 5px 0 #073f78}
+.vcstart b{display:block;font:900 19px/1.15 Nunito,system-ui,sans-serif}.vcstart span{font-size:14px;opacity:.92}
+.vcstart svg{flex:none}
+#voice{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+.vtop{background:linear-gradient(180deg,#0b5cad,#073f78);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.vtop .x{position:absolute;left:8px;top:max(8px,env(safe-area-inset-top));color:#fff}
+.vtop .scen{font-size:13px;font-weight:800;opacity:.85}
+.ava{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ava::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:5px solid transparent}
+#voice[data-st=speaking] .ava::before{border-color:#ffc400;animation:vpulse 1s ease-in-out infinite}
+#voice[data-st=listening] .ava::before{border-color:#ff8a8a;animation:vpulse 1.4s ease-in-out infinite}
+#voice[data-st=thinking] .ava::before{border-color:rgba(255,255,255,.4);border-top-color:#fff;animation:spin 1s linear infinite}
+@keyframes vpulse{50%{transform:scale(1.07);opacity:.6}}
+.vstat{font:900 18px Nunito,system-ui,sans-serif;text-align:center}
+.vbody{flex:1;overflow-y:auto;padding:16px max(5vw,16px);max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.vline{font:800 23px/1.3 Nunito,system-ui,sans-serif}
+.vtr{color:var(--mute);font-size:15px}
+.vyou{align-self:flex-end;background:var(--pri);color:#fff;border-radius:16px 16px 6px 16px;padding:10px 14px;font-weight:700;max-width:90%}
+.vyou:empty{display:none}
+.vctrl{border-top:2px solid var(--line);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:14px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--mute);background:none;border:0;min-width:52px}
+.vc i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--ink);font-style:normal}
+.vc.big i{width:82px;height:82px;background:var(--sky);color:#fff;border:0;box-shadow:0 6px 0 var(--skyd)}
+#voice[data-st=listening] .vc.big i{background:var(--acc);box-shadow:0 6px 0 var(--accd);animation:pulse 1.2s infinite}
+.vc.on i{background:var(--sun);color:#3d2b00;border-color:var(--sun)}
+.sheet input[type=url]{width:100%;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:10px;font-size:15px}
 /* installér */
 .inst{display:flex;align-items:center;gap:12px;background:var(--pri);color:#fff;border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:14px}
 .inst div{flex:1;font-size:14px}.inst b{display:block;font-size:16px;font-weight:900}
@@ -275,8 +313,9 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
   <div class="talkopts">
     <select id="tScen"></select>
     <select id="tLevel"><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option></select>
-    <div class="chips"><label class="tog"><input type="checkbox" id="tTr" checked><span id="tTrL"></span></label></div>
+    <div class="chips"><label class="tog"><input type="checkbox" id="tTr" checked><span id="tTrL"></span></label><label class="tog"><input type="checkbox" id="tSpk" checked><span id="tSpkL"></span></label></div>
   </div>
+  <button class="vcstart" id="vcBtn"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><b id="vcB"></b><span id="vcS"></span></div></button>
   <div class="beta" id="tBeta"></div>
   <div class="chat" id="chat"></div><div class="sugg" id="sugg"></div>
 </div></section>
@@ -297,6 +336,19 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
   <button data-v="Stats"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg><span data-t="navStats"></span></button>
 </nav>
 
+<div id="voice" hidden data-st="idle">
+  <div class="vtop"><button class="x" id="vcClose" aria-label="Luk"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+   <div class="scen" id="vcScen"></div><div class="ava" id="vcAva"></div><div class="vstat" id="vcStatus"></div><div class="lvlbar" style="background:rgba(255,255,255,.25)"><i id="vcLvl"></i></div></div>
+  <div class="vbody"><div class="vline" id="vcLine"></div><div class="vtr" id="vcTr" hidden></div><div class="nw" id="vcNw"></div>
+   <div class="vyou" id="vcYou"></div><div id="vcFix"></div><div class="sugg" id="vcSugg"></div></div>
+  <div class="vctrl">
+   <button class="vc" id="vcRep"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></i><span id="vcRepL"></span></button>
+   <button class="vc" id="vcSlow"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16c0-4 3-7 7-7s6 3 6 5h2a2 2 0 0 1 0 4H6a2 2 0 0 1-2-2zm9-9a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/></svg></i><span id="vcSlowL"></span></button>
+   <button class="vc big" id="vcMic"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span id="vcMicL"></span></button>
+   <button class="vc" id="vcTrBtn"><i style="font-weight:900" id="vcTrI">DA</i><span id="vcTrL"></span></button>
+   <button class="vc" id="vcEnd"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></i><span id="vcEndL"></span></button>
+  </div>
+</div>
 <div id="lesson" class="ov" hidden>
   <div class="lhead"><button class="x" id="lClose"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="bar" id="lBarW"><i id="lBar"></i></div><h2 id="lTitle" hidden></h2></div>
   <div class="lbody" id="lBody"></div>
@@ -330,7 +382,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  accuracy:'PRÆCISION',words:'ORD',
  readTitle:'Læs færøsk',readLead:'Korte tekster lige over dit niveau. Tryk på en sætning for at se oversættelsen, og på + for at øve den.',showAll:'Vis alle oversættelser',
  questions:'Forstod du det?',finish:'Færdig',sentences:n=>n+' sætninger',added:'Øves',add:'+ Øv',storyDone:'Godt læst!',
- talkBeta:'Sólja er en AI-samtalepartner (beta). AI kan lave fejl på færøsk – brug lektionerne som facit.',showTr:'Vis oversættelse',talkPh:'Skriv på færøsk …',
+ talkBeta:'Sólja er en AI-tutor (beta). Hun kan lave fejl på færøsk – brug lektionerne som facit.',showTr:'Vis oversættelse',talkPh:'Skriv på færøsk …',
  solHi:'Hey! Eg eiti Sólja',solIntro:'Vælg en situation, så starter jeg. Jeg retter dine fejl og giver forslag, hvis du går i stå. 2 XP pr. besked.',startTalk:'Start samtalen',
  freeTalk:'Fri snak',newTalkQ:'Ny samtale?',newTalkP:'Den nuværende samtale slettes.',noAi:'AI-forbindelsen mangler – tjek internet.',offline:'Ingen internetforbindelse – prøv igen.',
  busy:'Mange beskeder lige nu – vent lidt.',noReply:'Sólja svarer ikke lige nu. Prøv igen.',typing:'Sólja skriver …',noErr:'Flott! Ingen fejl',newW:'Nyt',
@@ -354,7 +406,14 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
  apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
- instSet:'Installér som app',appLang:'SPROG I APPEN',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
+ instSet:'Installér som app',appLang:'SPROG I APPEN',
+ speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
+ micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
+ voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Kræver stemme-serveren – se Indstillinger',waking:'Vækker Sólja … første gang kan tage op til et minut',
+ solSpeaking:'Sólja taler …',yourTurn:'Din tur – tal færøsk',solThinking:'Sólja tænker …',notHeard:'Jeg hørte ikke noget – prøv igen',tapToTalk:'Tryk på mikrofonen for at svare',
+ repeat:'Gentag',slowT:'Langsomt',trans:'Oversæt',endT:'Afslut',hearFix:'Hør det korrekt',sayAfter:'Sig det efter',
+ setSpace:'Stemme-server (Hugging Face)',spaceHelp:'Giver Sólja stemme og gør taleøvelser og stemmesamtale mulige. Opsætning: se README i repoet.',spaceUp:'Vågen – færøsk stemme og talegenkendelse virker',spaceDown:'Ikke fundet eller sover endnu',spaceTest:'Test forbindelsen',
+ setAuto:'Læs færøsk op automatisk',readAll:'Læs hele teksten op',stopT:'Stop',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
  unit:'UNIT',start:'START',locked:'locked',talkNode:'Chat with Sólja',grammar:'Grammar',review:n=>'Review '+n+' words',practice:'Practise weakest words',
@@ -369,7 +428,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  accuracy:'ACCURACY',words:'WORDS',
  readTitle:'Read Faroese',readLead:'Short texts just above your level. Tap a sentence to see the translation, and + to practise it.',showAll:'Show all translations',
  questions:'Did you understand?',finish:'Done',sentences:n=>n+' sentences',added:'Added',add:'+ Practise',storyDone:'Well read!',
- talkBeta:'Sólja is an AI conversation partner (beta). AI can make mistakes in Faroese – trust the lessons first.',showTr:'Show translation',talkPh:'Write in Faroese …',
+ talkBeta:'Sólja is an AI tutor (beta). She can make mistakes in Faroese – trust the lessons first.',showTr:'Show translation',talkPh:'Write in Faroese …',
  solHi:'Hey! Eg eiti Sólja',solIntro:'Pick a situation and I\'ll start. I\'ll correct your mistakes and give suggestions if you get stuck. 2 XP per message.',startTalk:'Start chatting',
  freeTalk:'Free chat',newTalkQ:'New conversation?',newTalkP:'The current conversation will be deleted.',noAi:'No AI connection – check your internet.',offline:'No internet connection – try again.',
  busy:'Lots of messages right now – wait a moment.',noReply:'Sólja isn\'t answering right now. Try again.',typing:'Sólja is typing …',noErr:'Flott! No mistakes',newW:'New',
@@ -393,7 +452,14 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
  apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
- instSet:'Install as app',appLang:'APP LANGUAGE',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
+ instSet:'Install as app',appLang:'APP LANGUAGE',
+ speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
+ micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
+ voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Needs the voice server – see Settings',waking:'Waking Sólja … the first time can take up to a minute',
+ solSpeaking:'Sólja is speaking …',yourTurn:'Your turn – speak Faroese',solThinking:'Sólja is thinking …',notHeard:'I didn\'t hear anything – try again',tapToTalk:'Tap the microphone to reply',
+ repeat:'Repeat',slowT:'Slowly',trans:'Translate',endT:'End',hearFix:'Hear it correctly',sayAfter:'Say it after me',
+ setSpace:'Voice server (Hugging Face)',spaceHelp:'Gives Sólja a voice and enables speaking exercises and voice chat. Setup: see the README in the repo.',spaceUp:'Awake – Faroese voice and speech recognition work',spaceDown:'Not found or still asleep',spaceTest:'Test connection',
+ setAuto:'Read Faroese aloud automatically',readAll:'Read the whole text aloud',stopT:'Stop',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
  tipT:'Tip'}};
 let LANG='da';
 const t=(k,...a)=>{const v=S[LANG][k];return typeof v==='function'?v(...a):v};
@@ -414,6 +480,7 @@ star:'<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-h
 check:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
 lock:'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
 chat:'<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>',
+mic:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
 ear:'<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h6v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 0h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6z"/></svg>'};
 /* lunden – appens maskot */
 const PUFFIN=(n=64)=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#dcecfb"/><ellipse cx="32" cy="45" rx="15" ry="16" fill="#1d2229"/><ellipse cx="32" cy="48" rx="9.5" ry="11" fill="#fff"/><circle cx="32" cy="24" r="13.5" fill="#1d2229"/><ellipse cx="32" cy="25.5" rx="10.5" ry="9" fill="#eef1f4"/><circle cx="27.3" cy="23" r="2.6" fill="none" stroke="#e03131" stroke-width="1.2"/><circle cx="36.7" cy="23" r="2.6" fill="none" stroke="#e03131" stroke-width="1.2"/><circle cx="27.3" cy="23" r="1.5" fill="#1d2229"/><circle cx="36.7" cy="23" r="1.5" fill="#1d2229"/><path d="M26.6 26.4q5.4-3.2 10.8 0l-2.2 9.4q-3.2 3.4-6.4 0z" fill="#ff5a1f"/><path d="M26.7 26.5q5.3-3 10.6 0l-.5 2.4q-4.8-2.4-9.6 0z" fill="#8a96a3"/><path d="M27.6 30.4q4.4-2 8.8 0l-.4 1.8q-4-1.7-8 0z" fill="#ffc94d"/><path d="M29 34.2q3 1.2 6 0" stroke="#c2410c" stroke-width="1" fill="none"/><ellipse cx="25.5" cy="60" rx="4.5" ry="2" fill="#ff7a1a"/><ellipse cx="38.5" cy="60" rx="4.5" ry="2" fill="#ff7a1a"/></svg>`;
@@ -481,7 +548,68 @@ let VOICE=null;
   if(v&&!VOICE){VOICE={speak:(s,rate)=>{try{const u=new SpeechSynthesisUtterance(String(s));u.voice=v;u.lang=v.lang;u.rate=(rate||1)*.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}};refresh()}};
  f();try{speechSynthesis.addEventListener('voiceschanged',f)}catch(e){}
 })();
-const say=(s,r)=>{if(VOICE)VOICE.speak(s,r)};
+
+/* ================= færøsk lyd =================
+   1) færdige lydfiler (www/audio, lavet af GitHub med Meta MMS-TTS færøsk)
+   2) stemme-serveren på Hugging Face (alt andet, fx Sóljas svar)
+   3) en færøsk stemme på enheden, hvis den findes */
+const audioKey=x=>{const s=String(x).trim().replace(/^[–—-]\s*/,'').replace(/\s+/g,' ');let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+let AIDX=new Set();
+fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AIDX=new Set(a||[]);if(typeof refresh==='function')refresh()}).catch(()=>{});
+const DEF_SPACE='https://kronborg1980-tosa-tale.hf.space';
+const SPACE=()=>String((P&&P.space)||DEF_SPACE).replace(/\/+$/,'');
+let spaceUp=false;
+async function pingSpace(ms=6000){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);const r=await fetch(SPACE()+'/',{signal:c.signal});clearTimeout(tm);const d=await r.json();spaceUp=!!(d&&d.ok);}catch(e){spaceUp=false}return spaceUp}
+async function wakeSpace(onWait){if(await pingSpace(5000))return true;onWait&&onWait();const end=Date.now()+100000;while(Date.now()<end){await new Promise(r=>setTimeout(r,5000));if(await pingSpace(8000))return true}return false}
+const hasAudio=x=>AIDX.has(audioKey(x))||spaceUp||!!VOICE;
+const blobs=new Map();let curA=null,playTok=0;
+async function audioURL(x){const k=audioKey(x);if(blobs.has(k))return blobs.get(k);let r;
+ if(AIDX.has(k))r=await fetch('audio/'+k+'.mp3');
+ else if(spaceUp)r=await fetch(SPACE()+'/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:String(x),rate:.9})});
+ else return null;
+ if(!r.ok)return null;const u=URL.createObjectURL(await r.blob());blobs.set(k,u);return u}
+function stopAudio(){playTok++;try{curA&&curA.pause()}catch(e){}curA=null;try{speechSynthesis.cancel()}catch(e){}}
+async function play(x,rate){
+ stopAudio();const tok=playTok;
+ try{const u=await audioURL(x);if(tok!==playTok)return;
+  if(u){await new Promise(res=>{const a=new Audio(u);curA=a;a.playbackRate=rate||1;try{a.preservesPitch=true}catch(e){}a.onended=a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,30000)});return}
+ }catch(e){}
+ if(VOICE&&tok===playTok)VOICE.speak(x,rate);
+}
+const say=(x,r)=>{play(x,r)};
+const autoOn=()=>P.autoplay!==false;
+
+/* ================= mikrofon + talegenkendelse ================= */
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let REC=null;
+async function recordVoice(onLevel){
+ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||'';
+ const mr=new MediaRecorder(stream,mime?{mimeType:mime}:{});const chunks=[];
+ const AC=window.AudioContext||window.webkitAudioContext;let ac=null,an=null,raf=0;
+ try{ac=new AC();const src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=1024;src.connect(an)}catch(e){}
+ return await new Promise((resolve,reject)=>{
+  let spoke=false,quietSince=0,done=false;const t0=Date.now();
+  const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);try{mr.state!=='inactive'&&mr.stop()}catch(e){}};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());try{ac&&ac.close()}catch(e){}REC=null;resolve({blob:new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'}),spoke,ms:Date.now()-t0})};
+  mr.onerror=e=>{finish();reject(e)};
+  REC={stop:finish};mr.start(250);
+  if(an){const buf=new Float32Array(an.fftSize);const tick=()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);onLevel&&onLevel(Math.min(1,rms*12));
+   const now=Date.now();if(rms>0.02){spoke=true;quietSince=0}else if(spoke){quietSince=quietSince||now;if(now-quietSince>1300)return finish()}
+   if(now-t0>15000||(!spoke&&now-t0>8000))return finish();raf=requestAnimationFrame(tick)};tick()}
+  else setTimeout(finish,6000);
+ });
+}
+async function stt(blob){const r=await fetch(SPACE()+'/stt',{method:'POST',body:blob});const d=await r.json();if(d.error)throw d;return String(d.text||'')}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const simil=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.length)};
+function pronScore(target,heard){
+ const tw=strip(target).split(' ').filter(Boolean),hw=strip(heard).split(' ').filter(Boolean);
+ const words=tw.map(w=>({w,ok:hw.some(h=>simil(w,h)>=.7)}));
+ const wr=words.filter(x=>x.ok).length/Math.max(1,tw.length);
+ return{score:Math.max(wr,simil(target,heard)),words}}
+
 
 /* ================= AI (Sólja) =================
    I Android-appen: Cloudflare-workeren. Som Claude-artifact: Claude direkte. */
@@ -526,7 +654,7 @@ function renderTop(){
 function applyLang(){
  document.documentElement.lang=LANG;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- $('tTrL').textContent=t('showTr');$('tBeta').textContent=t('talkBeta');$('tIn').placeholder=t('talkPh');$('dNo').textContent=t('cancel');
+ $('tTrL').textContent=t('showTr');$('tSpkL').textContent=t('setAuto').replace(/ automatisk| automatically/,'');$('vcB').textContent=t('voiceBtn');$('vcS').textContent=spaceUp?t('voiceSub'):t('voiceNeed');$('tBeta').textContent=t('talkBeta');$('tIn').placeholder=t('talkPh');$('dNo').textContent=t('cancel');
  $('tScen').innerHTML=SCEN().map(s=>`<option value="${s.v}">${esc(s.t)}</option>`).join('');$('tScen').value=T.scen;
  $('lClose').setAttribute('aria-label','Luk');$('shClose').setAttribute('aria-label','Luk');$('tSend').setAttribute('aria-label','Send');
 }
@@ -558,10 +686,11 @@ let LS=null;
 const multi=it=>strip(it.fo).split(' ').length>=2;
 function kindFor(it,s){
  const m=multi(it),o=[];
- if(s<1.5){o.push('mc','mc');if(it.pron)o.push('pron','pron');if(VOICE)o.push('listen')}
- else if(s<6){o.push('mcn');if(m)o.push('tiles','tiles');else o.push('mc');if(it.pron)o.push('pron');if(VOICE)o.push('listen')}
- else if(s<20){o.push('type','say');if(m)o.push('tiles')}
- else o.push('type','say','say');
+ const au=hasAudio(it.fo),sp=spaceUp&&canRec()&&!(LS&&LS.noSpeak);
+ if(s<1.5){o.push('mc','mc');if(it.pron)o.push('pron','pron');if(au)o.push('listen')}
+ else if(s<6){o.push('mcn');if(m)o.push('tiles','tiles');else o.push('mc');if(it.pron)o.push('pron');if(au)o.push('listen','listen');if(sp)o.push('repeat','repeat')}
+ else if(s<20){o.push('type',sp?'speak':'say');if(m)o.push('tiles');if(sp)o.push('repeat')}
+ else o.push('type',sp?'speak':'say',sp?'speak':'say');
  return o[Math.random()*o.length|0];
 }
 function startLesson(L){
@@ -615,7 +744,7 @@ function foot(state,o={}){
  }
 }
 const ready=v=>{const b=$('chk');if(b)b.disabled=!v};
-function spk(s){return VOICE?`<button class="spk" data-say="${esc(s)}" aria-label="Lyt">${ICON.spk}</button><button class="spk slow" data-slow="${esc(s)}" aria-label="Lyt langsomt">${ICON.slow}</button>`:''}
+function spk(s){return hasAudio(s)?`<button class="spk" data-say="${esc(s)}" aria-label="Lyt">${ICON.spk}</button><button class="spk slow" data-slow="${esc(s)}" aria-label="Lyt langsomt">${ICON.slow}</button>`:''}
 function wireSpk(root){root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));root.querySelectorAll('[data-slow]').forEach(b=>b.onclick=()=>say(b.dataset.slow,.65))}
 function letters(target){return `<div class="letters">${LETTERS.map(l=>`<button type="button" data-ch="${l}">${l}</button>`).join('')}</div>`}
 function wireLetters(root,input,after){root.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const s=input.selectionStart??input.value.length,e=input.selectionEnd??s;input.value=input.value.slice(0,s)+b.dataset.ch+input.value.slice(e);input.focus();input.selectionStart=input.selectionEnd=s+1;after&&after()})}
@@ -624,7 +753,8 @@ function wireOpts(B,e,onPick){B.querySelectorAll('.opt').forEach(b=>b.onclick=()
 
 function showEx(){
  bar();const e=LS.q[LS.i],B=$('lBody');LS.ans=null;e.res=null;e.t0=Date.now();
- if(e.k==='listen'&&!VOICE)e.k='mc';
+ if(e.k==='listen'&&!hasAudio(e.it.fo))e.k='mc';
+ if((e.k==='repeat'||e.k==='speak')&&!(spaceUp&&canRec()&&!LS.noSpeak))e.k=e.k==='repeat'?'mcn':'say';
  if(e.k==='tiles'&&!multi(e.it))e.k='mcn';
  const it=e.it;
  if(e.k==='intro'){
@@ -632,7 +762,7 @@ function showEx(){
   B.innerHTML=`<div class="intro"><span class="tag ${multi(it)?'red':''}">${multi(it)?t('newPhrase'):t('newWord')}</span><div class="fo">${esc(it.fo)}</div>
    <div style="display:flex;gap:10px;justify-content:center;align-items:center">${spk(it.fo)}${it.pr?`<span class="pr" title="${t('noVoice')}">${esc(it.pr)}</span>`:''}</div>
    <div class="gl">${esc(glo(it))}</div>${e.tip&&L&&L.tip?`<div class="tipbox"><b>${t('tipT')}:</b> ${gl(L.tip)}</div>`:''}</div>`;
-  wireSpk(B);if(VOICE)setTimeout(()=>say(it.fo),250);
+  wireSpk(B);if(autoOn()&&hasAudio(it.fo))setTimeout(()=>say(it.fo),250);
   addCard(it.fo);foot('next');return;
  }
  if(e.k==='mc'||e.k==='mcn'||e.k==='pron'||e.k==='listen'){
@@ -643,7 +773,7 @@ function showEx(){
   else{q=t('hear');target=it.fo;field='fo';prompt=`<div class="prompt" style="justify-content:center;border:0">${spk(it.fo)}</div>`}
   e.opts=e.opts||shuf([target,...distract(it,field,3)]);e.target=target;
   B.innerHTML=`<div class="q">${q}</div>${prompt}${optsHtml(e.opts)}`;
-  wireSpk(B);wireOpts(B,e);if(e.k==='listen')setTimeout(()=>say(it.fo),250);
+  wireSpk(B);wireOpts(B,e,v=>{if(field==='fo'&&autoOn())say(v)});if(e.k==='listen')setTimeout(()=>say(it.fo),250);
   foot('check');return;
  }
  if(e.k==='tiles'){
@@ -670,9 +800,41 @@ function showEx(){
   B.innerHTML=`<div class="q">${t('sayIt')}</div><div class="prompt"><span>${esc(glo(it))}</span></div><p style="color:var(--mute);text-align:center">${t('sayHint')}</p><div id="rev"></div>`;
   const fin=$('lFin');$('lFoot').className='lfoot';fin.innerHTML='';
   const b=document.createElement('button');b.className='btn wide';b.textContent=t('showAns');fin.appendChild(b);
-  b.onclick=()=>{$('rev').innerHTML=`<div class="reveal"><div class="fo">${esc(it.fo)}</div>${it.pr?`<span class="pr">${esc(it.pr)}</span>`:''}<div style="display:flex;justify-content:center;gap:8px;margin-top:10px">${spk(it.fo)}</div></div>`;wireSpk($('rev'));if(VOICE)say(it.fo);
+  b.onclick=()=>{$('rev').innerHTML=`<div class="reveal"><div class="fo">${esc(it.fo)}</div>${it.pr?`<span class="pr">${esc(it.pr)}</span>`:''}<div style="display:flex;justify-content:center;gap:8px;margin-top:10px">${spk(it.fo)}</div></div>`;wireSpk($('rev'));if(hasAudio(it.fo))say(it.fo);
    fin.innerHTML=`<div class="grades"><button data-g="1" style="background:var(--bad)">${t('again')}</button><button data-g="2" style="background:#e67700">${t('hard')}</button><button data-g="3" style="background:var(--ok)">${t('good')}</button><button data-g="4" style="background:var(--sky)">${t('easy')}</button></div>`;
    fin.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const g=+x.dataset.g;gradeOnce(it,g,(Date.now()-e.t0)/1000);if(g===1){LS.wrong++;LS.q.push({k:'mcn',it})}else{LS.good++}next()})};
+  return;
+ }
+ if(e.k==='repeat'||e.k==='speak'){
+  const rep=e.k==='repeat';e.target=it.fo;
+  B.innerHTML=`<div class="q">${rep?t('speakRepeat'):t('speakRecall')}</div>
+   <div class="prompt">${rep?spk(it.fo):''}<span>${rep?esc(it.fo)+(it.pr?`<small>${esc(it.pr)}</small>`:''):esc(glo(it))}</span></div>
+   <button class="mic" id="smic" aria-label="${t('tapMic')}">${ICON.mic}</button><div class="lvlbar"><i id="slvl"></i></div><div class="mstat" id="sstat">${t('tapMic')}</div><div id="sres"></div>`;
+  wireSpk(B);if(rep&&autoOn())setTimeout(()=>say(it.fo),250);
+  const fin=$('lFin');$('lFoot').className='lfoot';fin.innerHTML='';
+  const skip=document.createElement('button');skip.className='btn ghost';skip.textContent=t('cantSpeak');skip.onclick=()=>{LS.noSpeak=true;if(REC)REC.stop();LS.q.splice(LS.i+1,0,{k:rep?'mcn':'say',it});next()};fin.appendChild(skip);
+  let tries=0;
+  $('smic').onclick=async()=>{
+   if(REC){REC.stop();return}
+   stopAudio();$('sres').innerHTML='';const mic=$('smic'),st=$('sstat');mic.classList.add('on');st.textContent=t('listeningNow');
+   let res;try{res=await recordVoice(l=>{const b=$('slvl');if(b)b.style.width=Math.round(l*100)+'%'})}catch(er){mic.classList.remove('on');st.textContent=t('micNo');return}
+   mic.classList.remove('on');$('slvl').style.width='0';
+   if(!res.spoke){st.textContent=t('notHeard');return}
+   st.textContent=t('checking');mic.disabled=true;
+   let heard='';try{heard=await stt(res.blob)}catch(er){mic.disabled=false;st.textContent=t('sttFail');return}
+   mic.disabled=false;tries++;
+   const sc=pronScore(it.fo,heard),pct=Math.round(sc.score*100),good=sc.score>=.8,okish=sc.score>=.6;
+   st.textContent='';
+   $('sres').innerHTML=`<div class="heardbox"><span class="scorepill" style="background:${good?'var(--ok)':okish?'#e67700':'var(--bad)'}">${t('noVoice')}: ${pct}%</span><div>${sc.words.map(x=>`<span class="w ${x.ok?'okw':'badw'}">${esc(x.w)}</span>`).join(' ')}</div><small>${t('heardT')}: “${esc(heard||'…')}”</small></div>`;
+   const g=good?(tries===1?3:2):okish?2:1;
+   if(tries===1)gradeOnce(it,g,(Date.now()-e.t0)/1000);
+   if(!good&&autoOn())setTimeout(()=>say(it.fo,.8),400);
+   fin.innerHTML='';
+   const head=document.createElement('div');head.className='fb';head.innerHTML=`<b>${good?t('pronGreat'):okish?t('pronOk'):t('pronBad')}</b><span>${esc(it.fo)}${it.pr?' ['+esc(it.pr)+']':''} = ${esc(glo(it))}</span>`;fin.appendChild(head);
+   if(!good){const a=document.createElement('button');a.className='btn ghost';a.textContent=t('tryAgain');a.onclick=()=>$('smic').click();fin.appendChild(a)}
+   const c=document.createElement('button');c.className='btn '+(good?'ok':okish?'':'bad');c.textContent=t('cont');c.onclick=()=>{if(good||okish)LS.good++;else{LS.wrong++;LS.q.push({k:'mcn',it})}next()};fin.appendChild(c);
+   $('lFoot').className='lfoot '+(good?'good':okish?'':'miss');
+  };
   return;
  }
  if(e.k==='match'){
@@ -689,7 +851,7 @@ function showEx(){
  }
 }
 function gradeOnce(it,g,sec){if(LS.graded.has(it.fo))return;LS.graded.add(it.fo);LS.nN++;if(g>1)LS.okN++;grade(it.fo,g,ITEMS[it.fo]?null:{da:it.da,en:it.en,pr:it.pr});logAns(g>1,sec)}
-const LIMIT={mc:6,mcn:7,pron:7,listen:7,tiles:14,type:18};
+const LIMIT0={mc:6,mcn:7,pron:7,listen:7,tiles:14,type:18};
 function check(){
  const e=LS.q[LS.i];if(e.res)return;const it=e.it,sec=(Date.now()-e.t0)/1000;
  let ok,near=false;
@@ -699,9 +861,10 @@ function check(){
  $('lBody').querySelectorAll('.opt,.tile,textarea,.letters button').forEach(x=>x.disabled=true);
  $('lBody').querySelectorAll('.opt[aria-pressed=true]').forEach(x=>x.classList.add(ok?'right':'wrong'));
  if(!ok&&e.opts)$('lBody').querySelectorAll('.opt').forEach((x,i)=>{if(e.opts[i]===e.target)x.classList.add('right')});
- const g=!ok?1:near?2:sec<=(LIMIT[e.k]||8)?3:2;
+ const g=!ok?1:near?2:sec<=(LIMIT0[e.k]||8)?3:2;
  gradeOnce(it,g,sec);
- if(ok){LS.good++;bar();if(VOICE)say(it.fo);
+ if(autoOn()&&hasAudio(it.fo))say(it.fo);
+ if(ok){LS.good++;bar();
   foot('good',near?{head:t('almost'),ans:it.fo}:{ans:it.fo+(it.pr?' ['+it.pr+']':'')+' = '+glo(it)})}
  else{LS.wrong++;LS.q.push({k:e.k==='type'?(multi(it)?'tiles':'mcn'):e.k==='tiles'?'mcn':e.k,it});
   const task=e.k==='mc'?`What does the Faroese "${it.fo}" mean?`:e.k==='pron'?`How is the Faroese word "${it.fo}" pronounced?`:`Translate "${glo(it)}" into Faroese`;
@@ -713,7 +876,7 @@ async function explain(btn,w){
   const s=document.createElement('span');s.className='why';s.textContent=String(r.text||'').trim();btn.replaceWith(s)}
  catch(e){btn.textContent=t('noWhy')}
 }
-function next(){const e=LS.q[LS.i];if(e&&e.k==='intro'){LS.good++}LS.i++;if(LS.i<LS.q.length){showEx();return}finish()}
+function next(){stopAudio();if(REC)REC.stop();const e=LS.q[LS.i];if(e&&e.k==='intro'){LS.good++}LS.i++;if(LS.i<LS.q.length){showEx();return}finish()}
 function finish(){
  const L=LS.L,first=L&&!isDone(L.id);let xp=L?(first?10:5):8;if(LS.wrong===0)xp+=5;
  if(L)P.done[L.id]=(P.done[L.id]||0)+1;
@@ -741,10 +904,13 @@ function openStory(i){
  const s=C.stories[i],B=$('lBody');LS=null;
  $('lBarW').hidden=true;$('lTitle').hidden=false;$('lTitle').textContent=gl(s.t);$('lesson').hidden=false;
  const ans={};const t0=Date.now();
- B.innerHTML=`<label class="tog" style="margin:4px 0 6px"><input type="checkbox" id="stAll"><span>${t('showAll')}</span></label>
-  ${s.s.map((x,j)=>{const fo=x[0].replace(/^–\s*/,''),has=!!P.cards[fo];return `<div class="sent hidetr" data-j="${j}"><div class="s"><b>${esc(x[0])}</b><span>${esc(LANG==='en'?x[2]:x[1])}</span></div>${VOICE?`<button class="mini" data-say="${esc(fo)}">${ICON.spk.replace(/24/g,'16')}</button>`:''}<button class="mini ${has?'on':''}" data-add="${j}">${has?t('added'):t('add')}</button></div>`}).join('')}
+ B.innerHTML=`<div class="hrow" style="margin:0 0 6px;align-items:center"><label class="tog"><input type="checkbox" id="stAll"><span>${t('showAll')}</span></label>${hasAudio(s.s[0][0])?`<button class="btn sm" id="stRead">${t('readAll')}</button>`:''}</div>
+  ${s.s.map((x,j)=>{const fo=x[0].replace(/^–\s*/,''),has=!!P.cards[fo];return `<div class="sent hidetr" data-j="${j}"><div class="s"><b>${esc(x[0])}</b><span>${esc(LANG==='en'?x[2]:x[1])}</span></div>${hasAudio(fo)?`<button class="mini" data-say="${esc(fo)}" aria-label="Lyt">${ICON.spk.replace(/24/g,'16')}</button>`:''}<button class="mini ${has?'on':''}" data-add="${j}">${has?t('added'):t('add')}</button></div>`}).join('')}
   <div class="quiz"><h3>${t('questions')}</h3>${s.q.map((q,qi)=>`<p style="font-weight:800;margin:14px 0 8px">${esc(gl(q.q))}</p><div class="opts" data-q="${qi}">${q.o.map((o,oi)=>`<button class="opt" data-o="${oi}">${esc(gl(o))}</button>`).join('')}</div>`).join('')}</div>`;
  wireSpk(B);
+ const rd=$('stRead');if(rd)rd.onclick=async()=>{if(rd.dataset.on){stopAudio();rd.dataset.on='';rd.textContent=t('readAll');return}rd.dataset.on='1';rd.textContent=t('stopT');const tok0=playTok+1;
+  const rows=[...B.querySelectorAll('.sent')];for(let j=0;j<s.s.length;j++){if(!rd.dataset.on)break;rows.forEach(r=>r.style.background='');rows[j].style.background='var(--soft)';rows[j].scrollIntoView({block:'center',behavior:'smooth'});await play(s.s[j][0].replace(/^–\s*/,''));if(playTok>tok0+j)break}
+  rows.forEach(r=>r.style.background='');rd.dataset.on='';rd.textContent=t('readAll')};
  B.querySelectorAll('.sent .s').forEach(x=>x.onclick=()=>x.parentElement.classList.toggle('hidetr'));
  $('stAll').onchange=e=>B.querySelectorAll('.sent').forEach(x=>x.classList.toggle('hidetr',!e.target.checked));
  B.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const x=s.s[+b.dataset.add],fo=x[0].replace(/^–\s*/,'');if(P.cards[fo])return;addCard(fo,{da:x[1].replace(/^–\s*/,''),en:x[2].replace(/^–\s*/,''),pr:''});save();b.classList.add('on');b.textContent=t('added')});
@@ -760,6 +926,7 @@ function openStory(i){
 
 /* ================= tal med Sólja ================= */
 const TK='tosa-talk1';
+const VC={on:false,state:'idle',tr:false,retry:0};
 let T={scen:'fri',msgs:[],sugg:[]};
 try{const s=JSON.parse(localStorage.getItem(TK)||'null');if(s&&Array.isArray(s.msgs))T=s}catch(e){}
 const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}};
@@ -777,7 +944,7 @@ function renderTalk(){
    else if(m.good)Ch.appendChild(el('div','okm',t('noErr')))}
   else{const b=el('div','msg pal');b.appendChild(el('div','fo2',m.fo));if(m.tr)b.appendChild(el('div','tr',m.tr));
    if(m.nw&&m.nw.length){const n=el('div','nw');m.nw.forEach(w=>n.appendChild(el('span',null,t('newW')+': '+w.fo+' = '+w.tr)));b.appendChild(n)}
-   if(VOICE){const r=el('div','mrow');const a=el('button','mini','▶');a.onclick=()=>say(m.fo);r.appendChild(a);b.appendChild(r)}
+   if(hasAudio(m.fo)){const r=el('div','mrow');const a=el('button','mini','▶ '+t('repeat'));a.onclick=()=>say(m.fo);const sl=el('button','mini',t('slowT'));sl.onclick=()=>say(m.fo,.7);r.append(a,sl);b.appendChild(r)}
    Ch.appendChild(b)}});
  (T.sugg||[]).forEach(s=>{const b=el('button',null,s);b.onclick=()=>{$('tIn').value=s;grow();$('tIn').focus()};Sg.appendChild(b)});
  requestAnimationFrame(()=>{const v=$('vTalk');v.scrollTop=v.scrollHeight});
@@ -799,7 +966,7 @@ Teach with research-based principles:
 3. Short explicit feedback: set "fixed" to the learner's sentence corrected in Faroese and "note" to ONE short, kind explanation in ${L} of the rule. Ignore missing accents and small typos. Only meaningful mistakes. No mistakes: empty strings and "good": true.
 4. Output: ask open questions that need a full sentence (not yes/no). If the learner writes in ${L} or English or is unsure, put the Faroese sentence in "fixed", start "note" with a short "Say it in Faroese" in ${L}, and ask them to write it.
 5. Praise briefly and concretely when the learner uses something new correctly.
-6. Max 2-3 short sentences. Always end with one question. Stay in role.
+6. ${VC.on?'This is a SPOKEN conversation: max 2 short sentences, no emojis, no lists. The learner\'s message is a speech-recognition transcript (lowercase, no punctuation). If a word looks garbled it may be a pronunciation problem: give the correct sentence in "fixed" and a short pronunciation tip in "note".':'Max 2-3 short sentences.'} Always end with one question. Stay in role.
 "tr": ${L} translation of your reply. "suggestions": 2-3 short Faroese replies the learner could give, at ${lvl}. "focus": if the learner made a grammar mistake, a short tag in ${L} (e.g. "verb ending: eg tosi"), otherwise "". "new_words": [{"fo":"Faroese word","tr":"${L} translation"}].
 ${u==null?'The conversation has not started: greet briefly and open the situation with an easy question. "good": false, "fixed"/"note"/"focus" empty.':''}
 Conversation:
@@ -822,7 +989,9 @@ async function talkTurn(u){
   save();
   T.msgs.push({role:'pal',fo:String(r.fo),tr:String(r.tr||''),nw});if(T.msgs.length>60)T.msgs=T.msgs.slice(-60);
   T.sugg=Array.isArray(r.suggestions)?r.suggestions.slice(0,3).map(String):[];saveT();renderTalk();
- }catch(e){if(u!=null){T.msgs.pop();$('tIn').value=u;grow()}renderTalk();
+  if(VC.on)vcAfterReply();else if($('tSpk').checked&&hasAudio(r.fo))say(String(r.fo));
+ }catch(e){if(u!=null){T.msgs.pop();if(!VC.on){$('tIn').value=u;grow()}}renderTalk();
+  if(VC.on){vcSet('idle',t('noReply'));return}
   tErr(e&&e.code==='offline'?t('offline'):e&&e.code==='rate_limited'?t('busy'):t('noReply'))}
  finally{tBusy=false;$('tSend').disabled=false}
 }
@@ -836,6 +1005,46 @@ $('tLevel').value=P.level||autoLevel();
 $('tLevel').onchange=()=>{P.level=$('tLevel').value;save()};
 $('tScen').onchange=()=>{const v=$('tScen').value;if(T.msgs.length)ask(t('newTalkQ'),t('newTalkP'),()=>{T={scen:v,msgs:[],sugg:[]};saveT();renderTalk()},()=>{$('tScen').value=T.scen});else{T.scen=v;saveT();renderTalk()}};
 function openTalk(ui){const v='u'+ui;show('Talk');if(T.scen!==v){const go=()=>{T={scen:v,msgs:[],sugg:[]};$('tScen').value=v;saveT();renderTalk()};if(T.msgs.length)ask(t('newTalkQ'),t('newTalkP'),go);else go()}}
+
+/* ================= stemmesamtale ================= */
+function vcSet(st,txt){VC.state=st;$('voice').dataset.st=st;$('vcStatus').textContent=txt||'';$('vcMicL').textContent=st==='listening'?t('stopT'):(LANG==='en'?'Talk':'Tal')}
+function lastPal(){for(let i=T.msgs.length-1;i>=0;i--)if(T.msgs[i].role==='pal')return T.msgs[i];return null}
+function vcRender(){
+ const m=lastPal();$('vcLine').textContent=m?m.fo:'';$('vcTr').textContent=m?m.tr:'';$('vcTr').hidden=!VC.tr;$('vcTrBtn').classList.toggle('on',VC.tr);
+ const nw=$('vcNw');nw.innerHTML='';(m&&m.nw||[]).forEach(w=>nw.appendChild(el('span',null,t('newW')+': '+w.fo+' = '+w.tr)));
+ let me=null;const last=T.msgs[T.msgs.length-1];for(let i=T.msgs.length-1;i>=0;i--){if(T.msgs[i].role==='me'){me=T.msgs[i];break}}
+ const F=$('vcFix');F.innerHTML='';$('vcYou').textContent='';
+ if(me&&last&&last.role==='pal'&&T.msgs.indexOf(me)===T.msgs.length-2){$('vcYou').textContent=me.text;
+  if(me.fix){const f=el('div','fix');f.style.alignSelf='stretch';f.style.maxWidth='none';f.appendChild(el('b',null,'✔ '+me.fix.fixed));if(me.fix.note)f.appendChild(el('span',null,me.fix.note));
+   const r=el('div','mrow');const h=el('button','mini','▶ '+t('hearFix'));h.onclick=async()=>{if(REC)REC.stop();vcSet('speaking',t('sayAfter'));await play(me.fix.fixed,.85);if(VC.on)vcListen()};r.appendChild(h);f.appendChild(r);F.appendChild(f)}
+  else if(me.good)F.appendChild(el('div','okm',t('noErr')))}
+ const S=$('vcSugg');S.innerHTML='';(T.sugg||[]).forEach(x=>{const b=el('button',null,x);b.onclick=async()=>{if(REC)REC.stop();vcSet('speaking',t('sayAfter'));await play(x,.9);if(VC.on)vcListen()};S.appendChild(b)});
+}
+async function vcSpeak(rate){const m=lastPal();if(!m||!VC.on)return;vcSet('speaking',t('solSpeaking'));await play(m.fo,rate||1);if(VC.on&&VC.state==='speaking')vcListen()}
+function vcAfterReply(){vcRender();vcSpeak()}
+async function vcListen(){
+ if(!VC.on)return;if(!canRec()){vcSet('idle',t('micNo'));return}
+ vcSet('listening',t('yourTurn'));
+ let res;try{res=await recordVoice(l=>{$('vcLvl').style.width=Math.round(l*100)+'%'})}catch(e){vcSet('idle',t('micNo'));return}
+ $('vcLvl').style.width='0';if(!VC.on)return;
+ if(!res.spoke){if(VC.retry<1){VC.retry++;vcSet('listening',t('notHeard'));setTimeout(vcListen,600);return}vcSet('idle',t('tapToTalk'));return}
+ VC.retry=0;vcSet('thinking',t('solThinking'));
+ let heard='';try{heard=(await stt(res.blob)).trim()}catch(e){vcSet('idle',t('sttFail'));return}
+ if(!heard){vcSet('idle',t('notHeard'));return}
+ $('vcYou').textContent=heard;talkTurn(heard);
+}
+async function vcOpen(){
+ const sc=SCEN().find(x=>x.v===T.scen)||SCEN()[0];$('vcScen').textContent=sc.t+' · '+$('tLevel').value;
+ $('vcAva').innerHTML=SOLJA(120);['vcRepL','vcSlowL','vcTrL','vcEndL'].forEach((id,i)=>$(id).textContent=[t('repeat'),t('slowT'),t('trans'),t('endT')][i]);$('vcTrI').textContent=LANG==='en'?'EN':'DA';
+ VC.on=true;VC.retry=0;$('voice').hidden=false;vcRender();
+ if(!spaceUp){vcSet('thinking',t('waking'));const ok=await wakeSpace();if(!VC.on)return;if(!ok){vcSet('idle',t('voiceNeed'));return}applyLang()}
+ if(!lastPal()){vcSet('thinking',t('solThinking'));await talkTurn(null)}else vcSpeak();
+}
+function vcClose(){VC.on=false;stopAudio();if(REC)REC.stop();$('voice').hidden=true;vcSet('idle','');renderTalk()}
+$('vcBtn').onclick=vcOpen;$('vcClose').onclick=vcClose;$('vcEnd').onclick=vcClose;
+$('vcRep').onclick=()=>{if(REC)REC.stop();vcSpeak()};$('vcSlow').onclick=()=>{if(REC)REC.stop();vcSpeak(.7)};
+$('vcTrBtn').onclick=()=>{VC.tr=!VC.tr;vcRender()};
+$('vcMic').onclick=()=>{if(VC.state==='listening'){REC&&REC.stop();return}if(VC.state==='thinking')return;stopAudio();VC.retry=0;vcListen()};
 
 /* ================= fremskridt / statistik ================= */
 const COV=[[0,0],[10,20],[50,38],[100,48],[300,60],[1000,74],[3000,87],[6000,92]];
@@ -863,7 +1072,7 @@ function renderStats(){
  <div class="panel"><h3>${t('activity')}</h3><p>${n30?t('acc30',Math.round(ok30/n30*100)):'&nbsp;'}</p><div class="heat">${heat}</div></div>
  <div class="wh"><div class="h2" style="font-size:20px">${t('wordList',arr.length)}</div><button class="btn sm" id="revS">${dueList().length?t('review',dueList().length):t('practice')}</button></div>
  <ul class="wl">${sorted.map(o=>{const it=itemOf(o.fo),r=Math.round(cardR(o.c,now)*100),dd=Math.ceil((o.c.due-now)/864e5);
-  return `<li><div class="t"><b>${esc(o.fo)}</b><span>${esc(glo(it))}${it&&it.pr?' · '+esc(it.pr):''}</span></div>${VOICE?`<button class="spk" style="width:40px;height:40px" data-say="${esc(o.fo)}" aria-label="Lyt">${ICON.spk}</button>`:''}<div class="due ${dd<=0?'now':''}">${!o.c.reps||dd<=0?t('dueNow'):t('inDays',dd)}<div class="rb"><i style="width:${r}%"></i></div></div></li>`}).join('')}</ul>
+  return `<li><div class="t"><b>${esc(o.fo)}</b><span>${esc(glo(it))}${it&&it.pr?' · '+esc(it.pr):''}</span></div>${hasAudio(o.fo)?`<button class="spk" style="width:40px;height:40px" data-say="${esc(o.fo)}" aria-label="Lyt">${ICON.spk}</button>`:''}<div class="due ${dd<=0?'now':''}">${!o.c.reps||dd<=0?t('dueNow'):t('inDays',dd)}<div class="rb"><i style="width:${r}%"></i></div></div></li>`}).join('')}</ul>
  ${methodHtml()}`;
  wireSpk($('stats'));$('revS').onclick=startReview;
 }
@@ -880,13 +1089,17 @@ function openSettings(){
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
  <label class="tog" style="margin-top:10px"><input type="checkbox" id="sUnlock">${t('setUnlock')}</label>
- <label class="f">${t('setVoice')}</label><p class="lead">${VOICE?t('voiceYes'):t('voiceNo')}</p>
+ <label class="tog" style="margin-top:12px"><input type="checkbox" id="sAuto">${t('setAuto')}</label>
+ <label class="f">${t('setSpace')}</label><p class="lead" style="margin-bottom:6px">${t('spaceHelp')}</p>
+ <input type="url" id="sSpace" placeholder="${DEF_SPACE}" autocapitalize="off" spellcheck="false"><div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sSpTest">${t('spaceTest')}</button><span class="lead" id="sSpSt" style="margin:0">${spaceUp?t('spaceUp'):t('spaceDown')}</span></div>
  <label class="f">${t('backup')}</label><div class="hrow"><button class="btn sm" id="sCopy">${t('copy')}</button><button class="btn sm ghost" id="sRestore">${t('restore')}</button></div>
  <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
  <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
  ${methodHtml()}`);
  const si=$('sInst');if(si)si.onclick=openInstall;
- $('sLang').value=LANG;$('sGoal').value=String(P.goal);$('sRet').value=String(P.ret);$('sUnlock').checked=!!P.unlockAll;
+ $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
+ $('sSpace').value=P.space||'';$('sSpace').onchange=e=>{P.space=e.target.value.trim();save();spaceUp=false};
+ $('sSpTest').onclick=async()=>{$('sSpSt').textContent='…';const ok=await wakeSpace(()=>{$('sSpSt').textContent=t('waking')});$('sSpSt').textContent=ok?t('spaceUp'):t('spaceDown');applyLang()};$('sGoal').value=String(P.goal);$('sRet').value=String(P.ret);$('sUnlock').checked=!!P.unlockAll;
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
  $('sGoal').onchange=e=>{P.goal=+e.target.value;save();renderTop()};
  $('sRet').onchange=e=>{P.ret=+e.target.value;save()};
@@ -956,6 +1169,7 @@ function refresh(){renderTop();if(VIEW==='Learn')renderLearn();else if(VIEW==='R
 
 applyLang();refresh();
 if(!P.lang)onboarding();
+pingSpace(8000).then(ok=>{if(ok){applyLang();refresh()}});
 }
 </script>
 </body>
