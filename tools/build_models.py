@@ -47,30 +47,59 @@ wdir = os.path.join(OUT, 'whisper-fo'); tmp = '/tmp/whisper_onnx'
 shutil.rmtree(wdir, ignore_errors=True); shutil.rmtree(tmp, ignore_errors=True)
 subprocess.run(['optimum-cli', 'export', 'onnx', '--model', best, '--task', 'automatic-speech-recognition-with-past', '--opset', '17', tmp], check=True)
 from onnxruntime.quantization import quantize_dynamic, QuantType
-os.makedirs(os.path.join(wdir, 'onnx'), exist_ok=True)
-for name in ['encoder_model', 'decoder_model_merged']:
-    quantize_dynamic(os.path.join(tmp, name + '.onnx'), os.path.join(wdir, 'onnx', name + '_quantized.onnx'),
-                     weight_type=QuantType.QUInt8, per_channel=False, extra_options={'EnableSubgraph': True})  # også inde i If-grenene
-for f in glob.glob(os.path.join(tmp, '*.json')) + glob.glob(os.path.join(tmp, '*.txt')):
-    shutil.copy(f, wdir)
-with open(os.path.join(wdir, 'tosa.json'), 'w') as f:
-    json.dump({'source': best, 'score_on_app_audio': round(small[best][0], 3), 'all': {k: round(v[0], 3) for k, v in results.items()}}, f)
-
-# tjek den kvantiserede model med onnxruntime
-for f in glob.glob(os.path.join(wdir, 'onnx', '*.onnx')):
-    mb = os.path.getsize(f) / 1e6; print(f'{mb:6.1f} MB {os.path.basename(f)}', flush=True)
-    assert mb < 95, 'for stor til GitHub'
 from optimum.onnxruntime import ORTModelForSpeechSeq2Seq
 from transformers import AutoProcessor
-try:
-    proc = AutoProcessor.from_pretrained(wdir)
-    ort_model = ORTModelForSpeechSeq2Seq.from_pretrained(wdir, subfolder='onnx', encoder_file_name='encoder_model_quantized.onnx',
-                                                         decoder_file_name='decoder_model_merged_quantized.onnx', use_merged=True)
-    asr = pipeline('automatic-speech-recognition', model=ort_model, tokenizer=proc.tokenizer, feature_extractor=proc.feature_extractor)
+proc = AutoProcessor.from_pretrained(tmp)
+
+def variant(name, fn):
+    d = f'/tmp/wv_{name}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    for f in glob.glob(os.path.join(tmp, '*.json')) + glob.glob(os.path.join(tmp, '*.txt')):
+        shutil.copy(f, d)
+    for m in ['encoder_model', 'decoder_model_merged']:
+        fn(os.path.join(tmp, m + '.onnx'), os.path.join(d, m + '_quantized.onnx'))
+    return d
+
+def q_all(src, dst, per_channel=False):
+    quantize_dynamic(src, dst, weight_type=QuantType.QUInt8, per_channel=per_channel, extra_options={'EnableSubgraph': True})
+def q_gather(src, dst):
+    quantize_dynamic(src, dst, weight_type=QuantType.QUInt8, op_types_to_quantize=['Gather'], extra_options={'EnableSubgraph': True})
+def q4_gather(src, dst):
+    import onnx
+    from onnxruntime.quantization.matmul_4bits_quantizer import MatMul4BitsQuantizer
+    mid = dst + '.mid.onnx'
+    q = MatMul4BitsQuantizer(onnx.load(src), block_size=32, is_symmetric=True); q.process()
+    q.model.save_model_to_file(mid, use_external_data_format=False)
+    q_gather(mid, dst); os.remove(mid)
+
+def score(d):
+    m = ORTModelForSpeechSeq2Seq.from_pretrained(d, encoder_file_name='encoder_model_quantized.onnx',
+                                                 decoder_file_name='decoder_model_merged_quantized.onnx', use_merged=True)
+    asr = pipeline('automatic-speech-recognition', model=m, tokenizer=proc.tokenizer, feature_extractor=proc.feature_extractor)
     sc = [similarity(t, asr({'raw': a, 'sampling_rate': 16000})['text']) for t, a in audio.items()]
-    print(f'Whisper int8 (ONNX) på appens lyd: {sum(sc)/len(sc):.0%}', flush=True)
-except Exception as e:
-    print('Kunne ikke teste int8 i Python:', str(e)[:300], flush=True)
+    return sum(sc) / len(sc)
+
+variants = {'A int8 alt': lambda s_, d_: q_all(s_, d_), 'B int8 pr. kanal': lambda s_, d_: q_all(s_, d_, True),
+            'C 4-bit vægte + int8 ordbog': q4_gather, 'D kun ordbog int8': q_gather}
+res = {}
+for name, fn in variants.items():
+    try:
+        d = variant(name.split()[0], fn)
+        mb = max(os.path.getsize(f) for f in glob.glob(d + '/*.onnx')) / 1e6
+        tot = sum(os.path.getsize(f) for f in glob.glob(d + '/*.onnx')) / 1e6
+        sc = score(d)
+        res[name] = (sc, mb, tot, d)
+        print(f'{name:30} {sc:.0%}  største fil {mb:.0f} MB, i alt {tot:.0f} MB', flush=True)
+    except Exception as e:
+        print(f'{name:30} FEJL: {str(e)[:200]}', flush=True)
+ok = {k: v for k, v in res.items() if v[1] < 95}
+win = max(ok, key=lambda k: (round(ok[k][0], 2), -ok[k][2]))
+print('VALGT KOMPRIMERING:', win, flush=True)
+shutil.rmtree(wdir, ignore_errors=True); os.makedirs(os.path.join(wdir, 'onnx'))
+for f in glob.glob(ok[win][3] + '/*'):
+    shutil.copy(f, os.path.join(wdir, 'onnx' if f.endswith('.onnx') else '', os.path.basename(f)))
+with open(os.path.join(wdir, 'tosa.json'), 'w') as f:
+    json.dump({'source': best, 'fp32_score': round(small[best][0], 3), 'compression': win,
+               'variants': {k: round(v[0], 3) for k, v in res.items()}}, f, ensure_ascii=False)
 
 if os.environ.get('BUILD', 'all') == 'whisper':
     sys.exit(0)

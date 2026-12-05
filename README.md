@@ -26,7 +26,7 @@ Taleøvelser med udtaletjek og stemmesamtalen med Sólja bruger to modeller, der
 - **Stemme:** Meta MMS-TTS færøsk (`facebook/mms-tts-fao`, CC-BY-NC 4.0 – ikke kommerciel brug), konverteret til ONNX
 - **Ører:** færøsk Whisper-talegenkendelse (Ravnur-data), konverteret til ONNX int8
 
-Workflowet **Byg modeller til telefonen** vælger den bedste lille færøske Whisper (målt på appens egne lydfiler), konverterer begge modeller, tester dem og lægger dem i `www/models/`. Brugeren henter dem én gang i appen (ca. 200 MB, Indstillinger → *Sóljas stemme og ører*), og derefter virker de offline. APK'en henter dem fra GitHub Pages, så selve APK-filen forbliver lille.
+Workflowet **Byg modeller til telefonen** vælger den bedste lille færøske Whisper (målt på appens egne lydfiler), konverterer begge modeller, tester dem og lægger dem i `www/models/`. Brugeren henter dem én gang i appen (ca. 180 MB, Indstillinger → *Sóljas stemme og ører*), og derefter virker de offline. APK'en henter dem fra GitHub Pages, så selve APK-filen forbliver lille.
 
 ## AI (Sólja)
 Bruger den eksisterende worker `habla-ai.kronborgnielsen.workers.dev` (gratis Cloudflare Workers AI). Ingen opsætning.

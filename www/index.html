@@ -409,10 +409,10 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  instSet:'Installér som app',appLang:'SPROG I APPEN',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
- voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 200 MB, én gang)',waking:'Starter Sóljas stemme …',
+ voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
  solSpeaking:'Sólja taler …',yourTurn:'Din tur – tal færøsk',solThinking:'Sólja tænker …',notHeard:'Jeg hørte ikke noget – prøv igen',tapToTalk:'Tryk på mikrofonen for at svare',
  repeat:'Gentag',slowT:'Langsomt',trans:'Oversæt',endT:'Afslut',hearFix:'Hør det korrekt',sayAfter:'Sig det efter',
- setSpace:'Sóljas stemme og ører',spaceHelp:'Færøsk stemme og talegenkendelse, der kører direkte på telefonen – uden server. Giver taleøvelser med udtaletjek og stemmesamtale med Sólja. Hentes én gang (ca. 200 MB, helst på wifi) og virker derefter offline.',spaceUp:'Klar – virker offline',spaceDown:'Ikke hentet endnu',spaceTest:'Hent nu',dlT:'Henter …',dlFail:'Download fejlede – prøv igen, gerne på wifi',dlCached:'Hentet – starter, når du bruger den',
+ setSpace:'Sóljas stemme og ører',spaceHelp:'Færøsk stemme og talegenkendelse, der kører direkte på telefonen – uden server. Giver taleøvelser med udtaletjek og stemmesamtale med Sólja. Hentes én gang (ca. 180 MB, helst på wifi) og virker derefter offline.',spaceUp:'Klar – virker offline',spaceDown:'Ikke hentet endnu',spaceTest:'Hent nu',dlT:'Henter …',dlFail:'Download fejlede – prøv igen, gerne på wifi',dlCached:'Hentet – starter, når du bruger den',hearSol:'Hør Sólja',
  setAuto:'Læs færøsk op automatisk',readAll:'Læs hele teksten op',stopT:'Stop',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
@@ -455,10 +455,10 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  instSet:'Install as app',appLang:'APP LANGUAGE',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
- voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 200 MB, once)',waking:'Starting Sólja\'s voice …',
+ voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
  solSpeaking:'Sólja is speaking …',yourTurn:'Your turn – speak Faroese',solThinking:'Sólja is thinking …',notHeard:'I didn\'t hear anything – try again',tapToTalk:'Tap the microphone to reply',
  repeat:'Repeat',slowT:'Slowly',trans:'Translate',endT:'End',hearFix:'Hear it correctly',sayAfter:'Say it after me',
- setSpace:'Sólja\'s voice and ears',spaceHelp:'Faroese voice and speech recognition that run right on your phone – no server. Enables speaking exercises with pronunciation checks and voice chat with Sólja. Downloaded once (about 200 MB, preferably on wifi), then works offline.',spaceUp:'Ready – works offline',spaceDown:'Not downloaded yet',spaceTest:'Download now',dlT:'Downloading …',dlFail:'Download failed – try again, preferably on wifi',dlCached:'Downloaded – starts when you use it',
+ setSpace:'Sólja\'s voice and ears',spaceHelp:'Faroese voice and speech recognition that run right on your phone – no server. Enables speaking exercises with pronunciation checks and voice chat with Sólja. Downloaded once (about 180 MB, preferably on wifi), then works offline.',spaceUp:'Ready – works offline',spaceDown:'Not downloaded yet',spaceTest:'Download now',dlT:'Downloading …',dlFail:'Download failed – try again, preferably on wifi',dlCached:'Downloaded – starts when you use it',hearSol:'Hear Sólja',
  setAuto:'Read Faroese aloud automatically',readAll:'Read the whole text aloud',stopT:'Stop',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
  tipT:'Tip'}};
 let LANG='da';
@@ -1062,8 +1062,8 @@ function dlHtml(){
  const st=engReady()?t('spaceUp'):ENG.loading?t('dlT'):ENG.err?t('dlFail'):P.models?t('dlCached'):t('spaceDown');
  return `<div class="osbox" style="margin-top:6px"><p class="lead" style="margin:0 0 10px">${t('spaceHelp')}</p>
   ${engReady()?'':`<div class="cov" style="height:12px;margin-bottom:8px"><i data-engpct style="width:${ENG.pct}%"></i></div>`}
-  <div class="hrow" style="align-items:center;margin-top:0">${engReady()?'':`<button class="btn sm" id="dlBtn" ${ENG.loading?'disabled':''}>${ENG.loading?`<span data-engtxt>${ENG.pct}%</span>`:t('spaceTest')}</button>`}<span class="lead" style="margin:0">${st}</span></div></div>`}
-function wireDl(){const b=$('dlBtn');if(b)b.onclick=()=>{b.disabled=true;b.innerHTML=`<span data-engtxt>${ENG.pct}%</span>`;loadEngines().then(()=>{if(!$('sheet').hidden&&$('dlBtn'))openVoiceDl()}).catch(()=>{if(!$('sheet').hidden)openVoiceDl()})}}
+  <div class="hrow" style="align-items:center;margin-top:0">${engReady()?`<button class="btn sm" id="dlHear">▶ ${t('hearSol')}</button>`:''}${engReady()?'':`<button class="btn sm" id="dlBtn" ${ENG.loading?'disabled':''}>${ENG.loading?`<span data-engtxt>${ENG.pct}%</span>`:t('spaceTest')}</button>`}<span class="lead" style="margin:0">${st}</span></div></div>`}
+function wireDl(){const h=$('dlHear');if(h)h.onclick=async()=>{h.disabled=true;await play('Hey! Eg eiti Sólja. Hvussu hevur tú tað?');h.disabled=false};const b=$('dlBtn');if(b)b.onclick=()=>{b.disabled=true;b.innerHTML=`<span data-engtxt>${ENG.pct}%</span>`;loadEngines().then(()=>{if(!$('sheet').hidden&&$('dlBtn'))openVoiceDl()}).catch(()=>{if(!$('sheet').hidden)openVoiceDl()})}}
 function openVoiceDl(){openSheet(t('setSpace'),dlHtml());wireDl()}
 
 /* ================= stemmesamtale ================= */

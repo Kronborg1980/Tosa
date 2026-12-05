@@ -40,10 +40,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add www/models
           if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
           git commit -m "Modeller til telefonen opdateret [automatisk]"
+          git pull --rebase origin main
           git push
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/${{ github.repository }}/pages/builds || true
