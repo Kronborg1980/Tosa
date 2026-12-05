@@ -21,5 +21,5 @@ jobs:
           key: hf-eval-stt-v1
       - run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          pip install torch==2.3.1 transformers==4.41.2 "numpy<2" scipy onnx==1.16.1 onnxruntime==1.18.1 "optimum[exporters]==1.20.0" "datasets==2.19.2" soundfile librosa --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.3.1 transformers==4.41.2 "numpy<2" scipy onnx==1.16.1 onnxruntime==1.18.1 "optimum[exporters]==1.20.0" "datasets==2.19.2" "pyarrow<17" soundfile librosa --extra-index-url https://download.pytorch.org/whl/cpu
       - run: python tools/eval_stt.py

@@ -348,7 +348,7 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
   <div class="vtop"><button class="x" id="vcClose" aria-label="Luk"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
    <div class="scen" id="vcScen"></div><div class="ava" id="vcAva"></div><div class="vstat" id="vcStatus"></div><div class="lvlbar" style="background:rgba(255,255,255,.25)"><i id="vcLvl"></i></div></div>
   <div class="vbody"><div class="vline" id="vcLine"></div><div class="vtr" id="vcTr" hidden></div><div class="nw" id="vcNw"></div>
-   <div class="vyou" id="vcYou"></div><div id="vcFix"></div><div class="sugg" id="vcSugg"></div></div>
+   <div class="vyou" id="vcYou"></div><div id="vcFix"></div><div class="sugg" id="vcSugg"></div><div class="vtr" id="vcTm" style="font-size:12px;text-align:center;margin-top:auto"></div></div>
   <div class="vctrl">
    <button class="vc" id="vcRep"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></i><span id="vcRepL"></span></button>
    <button class="vc" id="vcSlow"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16c0-4 3-7 7-7s6 3 6 5h2a2 2 0 0 1 0 4H6a2 2 0 0 1-2-2zm9-9a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/></svg></i><span id="vcSlowL"></span></button>
@@ -415,7 +415,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
  apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
- instSet:'Installér som app',appLang:'SPROG I APPEN',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
+ instSet:'Installér som app',appLang:'SPROG I APPEN',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
  voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
@@ -461,7 +461,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
  apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
- instSet:'Install as app',appLang:'APP LANGUAGE',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
+ instSet:'Install as app',appLang:'APP LANGUAGE',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
  voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
@@ -592,16 +592,16 @@ function ttsIds(x){const v=ENG.tts.meta.vocab,ids=[];for(const c of x.toLowerCas
 function wavBlob(f32,sr){const n=f32.length,b=new ArrayBuffer(44+n*2),d=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
  for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,f32[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
-async function ttsBlob(x){
- const{ort,sess,meta}=ENG.tts,sr=meta.sr;
- const clean=String(x).trim().replace(/^[–—-]\s*/,'').replace(/["“”]/g,'').replace(/\s+/g,' ').toLowerCase();
- const sents=clean.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0,6),pieces=[];
- for(const st of sents){const ids=ttsIds(meta.prefix+st),n=ids.length;
-  const out=await sess.run({input_ids:new ort.Tensor('int64',BigInt64Array.from(ids,v=>BigInt(v)),[1,n]),attention_mask:new ort.Tensor('int64',new BigInt64Array(n).fill(1n),[1,n])});
-  const w=out.waveform.data,ld=out.log_duration.data;let fr=0;for(let i=0;i<meta.n_prefix;i++)fr+=Math.ceil(Math.exp(ld[i])/meta.rate);
-  const seg=w.slice(fr*meta.hop),f=Math.floor(sr*.015);for(let i=0;i<f&&i<seg.length;i++)seg[i]*=i/f;pieces.push(seg,new Float32Array(Math.floor(sr*.18)))}
- let len=0;pieces.forEach(p=>len+=p.length);const all=new Float32Array(len);let o=0,mx=1e-6;pieces.forEach(p=>{all.set(p,o);o+=p.length});
- for(const v of all)mx=Math.max(mx,Math.abs(v));for(let i=0;i<all.length;i++)all[i]=all[i]/mx*.9;return wavBlob(all,sr)}
+const ttsClean=x=>String(x).trim().replace(/^[–—-]\s*/,'').replace(/["“”]/g,'').replace(/\s+/g,' ').toLowerCase();
+const ttsSplit=x=>ttsClean(x).split(/(?<=[.!?])\s+/).filter(Boolean).slice(0,8);
+async function ttsSentence(st){
+ const{ort,sess,meta}=ENG.tts,sr=meta.sr,ids=ttsIds(meta.prefix+st),n=ids.length;
+ const out=await sess.run({input_ids:new ort.Tensor('int64',BigInt64Array.from(ids,v=>BigInt(v)),[1,n]),attention_mask:new ort.Tensor('int64',new BigInt64Array(n).fill(1n),[1,n])});
+ const w=out.waveform.data,ld=out.log_duration.data;let fr=0;for(let i=0;i<meta.n_prefix;i++)fr+=Math.ceil(Math.exp(ld[i])/meta.rate);
+ const seg=w.slice(fr*meta.hop),f=Math.floor(sr*.015);for(let i=0;i<f&&i<seg.length;i++)seg[i]*=i/f;
+ let mx=1e-6;for(const v of seg)mx=Math.max(mx,Math.abs(v));const pad=Math.floor(sr*.12),o=new Float32Array(seg.length+pad);for(let i=0;i<seg.length;i++)o[i]=seg[i]/mx*.9;
+ return wavBlob(o,sr)}
+async function ttsBlob(x){const parts=[];for(const st of ttsSplit(x))parts.push(await ttsSentence(st));return new Blob(parts,{type:'audio/wav'})}
 async function loadSTT(onP){
  const T=await import(TFJS_URL);T.env.allowRemoteModels=false;T.env.allowLocalModels=true;T.env.localModelPath=MODEL_BASE;T.env.useBrowserCache=!navigator.serviceWorker||!navigator.serviceWorker.controller; /* APK: ingen service worker → transformers.js gemmer selv */
  try{T.env.backends.onnx.wasm.numThreads=1}catch(e){}
@@ -624,8 +624,13 @@ async function audioURL(x){const k=audioKey(x);if(blobs.has(k))return blobs.get(
  else return null;
  if(!r.ok)return null;const u=URL.createObjectURL(await r.blob());blobs.set(k,u);return u}
 function stopAudio(){playTok++;try{curA&&curA.pause()}catch(e){}curA=null;try{speechSynthesis.cancel()}catch(e){}}
+function playBlob(u,rate,tok){return new Promise(res=>{if(tok!==playTok)return res();const a=new Audio(u);curA=a;a.playbackRate=rate||1;try{a.preservesPitch=true}catch(e){}a.onended=a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,25000)})}
 async function play(x,rate){
  stopAudio();const tok=playTok;
+ if(!AIDX.has(audioKey(x))&&ENG.tts&&!blobs.has(audioKey(x))){ /* genereret tale: start med første sætning, lav resten imens */
+  try{const ss=ttsSplit(x);let next=ttsSentence(ss[0]);const all=[];
+   for(let i=0;i<ss.length;i++){const b=await next;all.push(b);if(i+1<ss.length)next=ttsSentence(ss[i+1]);if(tok!==playTok)return;await playBlob(URL.createObjectURL(b),rate,tok);if(tok!==playTok)return}
+   blobs.set(audioKey(x),URL.createObjectURL(new Blob(all,{type:'audio/wav'})));return}catch(e){console.error('tts',e)}}
  try{const u=await audioURL(x);if(tok!==playTok)return;
   if(u){await new Promise(res=>{const a=new Audio(u);curA=a;a.playbackRate=rate||1;try{a.preservesPitch=true}catch(e){}a.onended=a.onerror=()=>res();a.play().catch(()=>res());setTimeout(res,30000)});return}
  }catch(e){}
@@ -650,9 +655,14 @@ async function recordVoice(onLevel){
   mr.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());try{ac&&ac.close()}catch(e){}REC=null;resolve({blob:new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'}),spoke,ms:Date.now()-t0})};
   mr.onerror=e=>{finish();reject(e)};
   REC={stop:finish};mr.start(250);
-  if(an){const buf=new Float32Array(an.fftSize);const tick=()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);onLevel&&onLevel(Math.min(1,rms*12));
-   const now=Date.now();if(rms>0.02){spoke=true;quietSince=0}else if(spoke){quietSince=quietSince||now;if(now-quietSince>1300)return finish()}
-   if(now-t0>15000||(!spoke&&now-t0>8000))return finish();raf=requestAnimationFrame(tick)};tick()}
+  if(an){const buf=new Float32Array(an.fftSize),cal=[];let thr=0.02,loud=0;
+   /* tilpasser sig telefonens mikrofon: måler baggrundsstøj de første 0,4 s */
+   const tick=()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length),now=Date.now();
+    if(now-t0<400){cal.push(rms);raf=requestAnimationFrame(tick);return}
+    if(cal.length){cal.sort((a,b)=>a-b);thr=Math.min(.06,Math.max(.006,cal[Math.floor(cal.length/2)]*3));cal.length=0}
+    onLevel&&onLevel(Math.min(1,rms/(thr*4)));
+    if(rms>thr){loud++;if(loud>=3){spoke=true;quietSince=0}}else{loud=0;if(spoke){quietSince=quietSince||now;if(now-quietSince>1100)return finish()}}
+    if(now-t0>14000||(!spoke&&now-t0>8000))return finish();raf=requestAnimationFrame(tick)};tick()}
   else setTimeout(finish,6000);
  });
 }
@@ -987,7 +997,7 @@ function openStory(i){
 
 /* ================= tal med Sólja ================= */
 const TK='tosa-talk1';
-const VC={on:false,state:'idle',tr:false,retry:0};
+const VC={on:false,state:'idle',tr:false,retry:0,tm:{}};
 let T={scen:'fri',msgs:[],sugg:[]};
 try{const s=JSON.parse(localStorage.getItem(TK)||'null');if(s&&Array.isArray(s.msgs))T=s}catch(e){}
 const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}};
@@ -1027,7 +1037,7 @@ Teach with research-based principles:
 3. Short explicit feedback: set "fixed" to the learner's sentence corrected in Faroese and "note" to ONE short, kind explanation in ${L} of the rule. Ignore missing accents and small typos. Only meaningful mistakes. No mistakes: empty strings and "good": true.
 4. Output: ask open questions that need a full sentence (not yes/no). If the learner writes in ${L} or English or is unsure, put the Faroese sentence in "fixed", start "note" with a short "Say it in Faroese" in ${L}, and ask them to write it.
 5. Praise briefly and concretely when the learner uses something new correctly.
-6. ${VC.on?'This is a SPOKEN conversation: max 2 short sentences, no emojis, no lists. The learner\'s message is a speech-recognition transcript (lowercase, no punctuation). If a word looks garbled it may be a pronunciation problem: give the correct sentence in "fixed" and a short pronunciation tip in "note".':'Max 2-3 short sentences.'} Always end with one question. Stay in role.
+6. ${VC.on?'This is a SPOKEN conversation: max 2 short sentences, no emojis, no lists. The learner\'s message comes from a small on-device speech recognizer and is often garbled (lowercase, no punctuation, wrong or merged words). Guess what the learner most likely meant from the conversation and your previous question, and answer that. If you cannot guess at all, kindly ask them to repeat in simple Faroese (e.g. "Orsaka, kanst tú siga tað aftur?"). Only correct real grammar or vocabulary mistakes, never recognizer noise; if a key word is garbled, give the correct sentence in "fixed" and a short pronunciation tip in "note".':'Max 2-3 short sentences.'} Always end with one question. Stay in role.
 "tr": ${L} translation of your reply. "suggestions": 2-3 short Faroese replies the learner could give, at ${lvl}. "focus": if the learner made a grammar mistake, a short tag in ${L} (e.g. "verb ending: eg tosi"), otherwise "". "new_words": [{"fo":"Faroese word","tr":"${L} translation"}].
 ${u==null?'The conversation has not started: greet briefly and open the situation with an easy question. "good": false, "fixed"/"note"/"focus" empty.':''}
 Conversation:
@@ -1050,7 +1060,7 @@ async function talkTurn(u){
   save();
   T.msgs.push({role:'pal',fo:String(r.fo),tr:String(r.tr||''),nw});if(T.msgs.length>60)T.msgs=T.msgs.slice(-60);
   T.sugg=Array.isArray(r.suggestions)?r.suggestions.slice(0,3).map(String):[];saveT();renderTalk();
-  if(VC.on)vcAfterReply();else if($('tSpk').checked&&hasAudio(r.fo))say(String(r.fo));
+  if(VC.on){if(VC.tAi){VC.tm.ai=(Date.now()-VC.tAi)/1000;VC.tAi=0;vcTimes()}vcAfterReply()}else if($('tSpk').checked&&hasAudio(r.fo))say(String(r.fo));
  }catch(e){if(u!=null){T.msgs.pop();if(!VC.on){$('tIn').value=u;grow()}}renderTalk();
   if(VC.on){vcSet('idle',t('noReply'));return}
   tErr(e&&e.code==='offline'?t('offline'):e&&e.code==='rate_limited'?t('busy'):t('noReply'))}
@@ -1090,7 +1100,9 @@ function vcRender(){
   else if(me.good)F.appendChild(el('div','okm',t('noErr')))}
  const S=$('vcSugg');S.innerHTML='';(T.sugg||[]).forEach(x=>{const b=el('button',null,x);b.onclick=async()=>{if(REC)REC.stop();vcSet('speaking',t('sayAfter'));await play(x,.9);if(VC.on)vcListen()};S.appendChild(b)});
 }
-async function vcSpeak(rate){const m=lastPal();if(!m||!VC.on)return;vcSet('speaking',t('solSpeaking'));await play(m.fo,rate||1);if(VC.on&&VC.state==='speaking')vcListen()}
+async function vcSpeak(rate){const m=lastPal();if(!m||!VC.on)return;vcSet('speaking',t('solSpeaking'));const t0=Date.now();await play(m.fo,rate||1);VC.tm.voice=VC.tm.voice||((Date.now()-t0)/1000);vcTimes();
+ if(VC.on&&VC.state==='speaking'){await new Promise(r=>setTimeout(r,350));if(VC.on&&VC.state==='speaking')vcListen()}}
+function vcTimes(){const e=$('vcTm');if(!e)return;const f=x=>x?x.toFixed(1).replace('.',LANG==='da'?',':'.')+' s':'–';e.textContent=`${t('tmHeard')} ${f(VC.tm.stt)} · ${t('tmAi')} ${f(VC.tm.ai)}`}
 function vcAfterReply(){vcRender();vcSpeak()}
 async function vcListen(){
  if(!VC.on)return;if(!canRec()){vcSet('idle',t('micNo'));return}
@@ -1099,9 +1111,9 @@ async function vcListen(){
  $('vcLvl').style.width='0';if(!VC.on)return;
  if(!res.spoke){if(VC.retry<1){VC.retry++;vcSet('listening',t('notHeard'));setTimeout(vcListen,600);return}vcSet('idle',t('tapToTalk'));return}
  VC.retry=0;vcSet('thinking',t('solThinking'));
- let heard='';try{heard=(await stt(res.blob)).trim()}catch(e){console.error('stt',e&&(e.stack||e.message)||e);vcSet('idle',t('sttFail'));return}
+ const ts=Date.now();let heard='';try{heard=(await stt(res.blob)).trim();VC.tm={stt:(Date.now()-ts)/1000};vcTimes()}catch(e){console.error('stt',e&&(e.stack||e.message)||e);vcSet('idle',t('sttFail'));return}
  if(!heard){vcSet('idle',t('notHeard'));return}
- $('vcYou').textContent=heard;talkTurn(heard);
+ $('vcYou').textContent=heard;VC.tAi=Date.now();talkTurn(heard);
 }
 async function vcOpen(){
  const sc=SCEN().find(x=>x.v===T.scen)||SCEN()[0];$('vcScen').textContent=sc.t+' · '+$('tLevel').value;
