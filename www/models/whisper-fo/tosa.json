@@ -1,1 +1,1 @@
-{"source": "carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h", "score_on_app_audio": 0.818, "all": {"carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h": 0.818}}
+{"source": "carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h", "fp32_score": 0.818, "compression": "A int8 alt", "variants": {"A int8 alt": 0.694, "B int8 pr. kanal": 0.596, "C 4-bit vægte + int8 ordbog": 0.656, "D kun ordbog int8": 0.714}}
