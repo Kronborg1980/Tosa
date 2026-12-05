@@ -9,6 +9,7 @@ App til iPhone og Android, der lærer dig at tale færøsk fra dansk eller engel
 - **6 læsetekster** med oversættelse og forståelsesspørgsmål – tryk + for at øve en sætning
 - **Færøsk lyd på alle ord og sætninger** – afspilles automatisk, også ved rigtigt svar
 - **Taleøvelser** – sig sætningen, appen lytter og giver point for udtalen, ord for ord
+- **Login med Google** – fremskridt gemmes i skyen (Firebase) og følger med på tværs af telefon, tablet og computer
 - **Sólja** – AI-tutor (beta): skriv eller tal færøsk med hende, hun svarer med stemme og retter dig
 - **Fremskridt** – ord lært, hukommelse, anslået forståelse, prognose for gentagelser, aktivitet
 
@@ -27,6 +28,19 @@ Taleøvelser med udtaletjek og stemmesamtalen med Sólja bruger to modeller, der
 - **Ører:** færøsk Whisper-talegenkendelse (Ravnur-data), konverteret til ONNX int8
 
 Workflowet **Byg modeller til telefonen** vælger den bedste lille færøske Whisper (målt på appens egne lydfiler), konverterer begge modeller, tester dem og lægger dem i `www/models/`. Brugeren henter dem én gang i appen (ca. 180 MB, Indstillinger → *Sóljas stemme og ører*), og derefter virker de offline. APK'en henter dem fra GitHub Pages, så selve APK-filen forbliver lille.
+
+## Login med Google (Firebase) – opsætning én gang, ca. 10 minutter
+1. **console.firebase.google.com** → *Opret projekt* → navn `tosa` → Google Analytics: fra.
+2. **Build → Authentication → Kom i gang → Sign-in method → Google** → slå til → vælg support-mail → Gem.
+3. **Authentication → Settings → Authorized domains** → *Add domain* → `kronborg1980.github.io`.
+4. **Build → Firestore Database → Opret database** → *Production mode* → placering `eur3 (europe)`. Fanen **Regler**: indsæt indholdet af `firestore.rules` fra dette repo → *Udgiv*.
+5. **Projektindstillinger (tandhjul) → Dine apps → Web `</>`** → navn `Tosa web` → *Registrér*. Kopiér `firebaseConfig`-værdierne ind i `www/firebase-config.js` (eller send dem til Claude).
+6. **Samme sted → Tilføj app → Android**: pakkenavn `dk.kronborg.tosa`, SHA-1:
+   `A6:FF:66:EA:AE:02:E1:EB:C0:F9:A8:E5:CF:15:D2:24:FE:69:6A:07`
+   → *Registrér* → download **google-services.json** → upload den til roden af dette repo (*Add file → Upload files*).
+
+Så bygger GitHub automatisk en APK med native Google-login, og hjemmesiden får login med det samme.
+Apple-login er bygget ind, men kræver en Apple Developer-konto. Sæt `TOSA_APPLE_LOGIN = true` i `www/firebase-config.js`, når Apple er slået til i Firebase.
 
 ## AI (Sólja)
 Bruger den eksisterende worker `habla-ai.kronborgnielsen.workers.dev` (gratis Cloudflare Workers AI). Ingen opsætning.

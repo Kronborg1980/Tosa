@@ -373,6 +373,7 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 <dialog id="dlg"><h3 id="dT"></h3><p id="dP"></p><div class="drow"><button class="btn ghost" id="dNo"></button><button class="btn" id="dYes">OK</button></div></dialog>
 
 <script src="content.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 {
 /* ================= sprog i brugerfladen ================= */
@@ -414,7 +415,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
  apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
- instSet:'Installér som app',appLang:'SPROG I APPEN',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
+ instSet:'Installér som app',appLang:'SPROG I APPEN',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
  voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
@@ -460,7 +461,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
  apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
- instSet:'Install as app',appLang:'APP LANGUAGE',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
+ instSet:'Install as app',appLang:'APP LANGUAGE',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
  voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
@@ -510,7 +511,7 @@ const fresh=()=>({lang:'',goal:30,ret:.9,unlockAll:false,xp:0,streak:0,lastDay:'
 let P=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.xp==='number')P={...fresh(),...s}}catch(e){}
 if(P.lang)LANG=P.lang;
-function save(){P.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function save(){P.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(typeof cloudPush==='function')cloudPush()}
 function addXP(n){const d=day();if(P.today.day!==d)P.today={day:d,xp:0};P.today.xp+=n;P.xp+=n;
  if(P.lastDay!==d){P.streak=P.lastDay===day(1)?P.streak+1:1;P.lastDay=d}}
 const streakNow=()=>P.lastDay===day()||P.lastDay===day(1)?P.streak:0;
@@ -1141,8 +1142,8 @@ function renderStats(){
  <div class="wh"><div class="h2" style="font-size:20px">${t('wordList',arr.length)}</div><button class="btn sm" id="revS">${dueList().length?t('review',dueList().length):t('practice')}</button></div>
  <ul class="wl">${sorted.map(o=>{const it=itemOf(o.fo),r=Math.round(cardR(o.c,now)*100),dd=Math.ceil((o.c.due-now)/864e5);
   return `<li><div class="t"><b>${esc(o.fo)}</b><span>${esc(glo(it))}${it&&it.pr?' · '+esc(it.pr):''}</span></div>${hasAudio(o.fo)?`<button class="spk" style="width:40px;height:40px" data-say="${esc(o.fo)}" aria-label="Lyt">${ICON.spk}</button>`:''}<div class="due ${dd<=0?'now':''}">${!o.c.reps||dd<=0?t('dueNow'):t('inDays',dd)}<div class="rb"><i style="width:${r}%"></i></div></div></li>`}).join('')}</ul>
- ${methodHtml()}`;
- wireSpk($('stats'));$('revS').onclick=startReview;
+ ${CLOUD.on&&!CLOUD.user?`<button class="btn wide ghost" id="statLogin" style="margin-top:14px">${t('gLogin')}</button><p class="lead" style="text-align:center;margin-top:6px">${t('accLead')}</p>`:''}${methodHtml()}`;
+ wireSpk($('stats'));const sl=$('statLogin');if(sl)sl.onclick=()=>login('google');$('revS').onclick=startReview;
 }
 function methodHtml(){return `<details class="g" style="margin-top:18px"><summary>${t('method')}</summary><ul>${t('methodList').map(x=>`<li>${x}</li>`).join('')}</ul></details>`}
 
@@ -1152,7 +1153,8 @@ $('shClose').onclick=()=>{$('sheet').hidden=true;refresh()};
 function openGrammar(){openSheet(t('grammar'),C.grammar.map((g,i)=>`<details class="g"${i===0?' open':''}><summary>${esc(gl(g.t))}</summary>${gl(g.b)}</details>`).join(''))}
 function openSettings(){
  openSheet(t('settings'),`
- ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:4px">${t('instSet')}</button>`}
+ <label class="f" style="margin-top:0">${t('acc')}</label><div id="accBox">${accHtml()}</div>
+ ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:14px">${t('instSet')}</button>`}
  <div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>
  <label class="f">${t('setLang')}</label><select id="sLang"><option value="da">Dansk</option><option value="en">English</option></select>
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
@@ -1164,7 +1166,7 @@ function openSettings(){
  <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
  <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
  ${methodHtml()}`);
- const si=$('sInst');if(si)si.onclick=openInstall;$('sUpd').onclick=()=>{toast(t('updChecking'));checkUpdate(true)};
+ wireAcc();const si=$('sInst');if(si)si.onclick=openInstall;$('sUpd').onclick=()=>{toast(t('updChecking'));checkUpdate(true)};
  $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
  wireDl();
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
@@ -1259,6 +1261,55 @@ function updBanner(){return NATIVE&&NEWVER?`<div class="upd"><div><b>${t('updTit
     Promise.resolve(checkUpdate(true)).finally(()=>setTimeout(()=>{P_.classList.remove('spin');show(0)},700))}else show(0)});
  });
 })();
+
+/* ================= konto + sky (Firebase) =================
+   Web/PWA: Google-login via popup (redirect som reserve). APK: native Google-login (@capacitor-firebase/authentication),
+   hvis google-services.json er lagt i repoet. Fremskridt gemmes i Firestore: users/{uid}. */
+const FB_V='12.6.0',FB=`https://www.gstatic.com/firebasejs/${FB_V}/`;
+const CLOUD={on:!!window.TOSA_FIREBASE,user:null,auth:null,db:null,A:null,F:null,state:'',timer:0};
+async function fbInit(){
+ if(!CLOUD.on||CLOUD.A)return CLOUD.on;
+ const[app,A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+ const a=app.initializeApp(window.TOSA_FIREBASE);CLOUD.A=A;CLOUD.F=F;CLOUD.auth=A.getAuth(a);CLOUD.db=F.getFirestore(a);
+ try{await A.setPersistence(CLOUD.auth,A.browserLocalPersistence)}catch(e){}
+ if(!NATIVE)A.getRedirectResult(CLOUD.auth).catch(()=>{});
+ A.onAuthStateChanged(CLOUD.auth,u=>{CLOUD.user=u;if(u)cloudPull();accRefresh()});
+ return true}
+function nativeAuth(){if(!NATIVE)return null;try{return(window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('FirebaseAuthentication'))}catch(e){return null}}
+async function login(kind){
+ try{await fbInit();const A=CLOUD.A;
+  if(NATIVE){const N=nativeAuth();if(!N)throw new Error('native');
+   const r=kind==='apple'?await N.signInWithApple({skipNativeAuth:true}):await N.signInWithGoogle({skipNativeAuth:true});
+   const c=r&&r.credential;if(!c)throw new Error('cred');
+   const cred=kind==='apple'?new A.OAuthProvider('apple.com').credential({idToken:c.idToken,rawNonce:c.nonce}):A.GoogleAuthProvider.credential(c.idToken,c.accessToken);
+   await A.signInWithCredential(CLOUD.auth,cred);return}
+  const prov=kind==='apple'?new A.OAuthProvider('apple.com'):new A.GoogleAuthProvider();
+  if(kind!=='apple')prov.setCustomParameters({prompt:'select_account'});
+  try{await A.signInWithPopup(CLOUD.auth,prov)}catch(e){if(/popup|cancelled-popup|operation-not-supported/.test(e&&e.code||''))await A.signInWithRedirect(CLOUD.auth,prov);else throw e}
+ }catch(e){console.error('login',e);if(!/cancel|closed/i.test(String(e&&(e.code||e.message))))toast(t('loginFail'))}
+}
+async function logout(){try{if(NATIVE){const N=nativeAuth();N&&await N.signOut().catch(()=>{})}await CLOUD.A.signOut(CLOUD.auth)}catch(e){}CLOUD.user=null;accRefresh()}
+const userDoc=()=>CLOUD.F.doc(CLOUD.db,'users',CLOUD.user.uid);
+async function cloudPull(){
+ try{const snap=await CLOUD.F.getDoc(userDoc());
+  if(snap.exists()){const d=snap.data(),remote=JSON.parse(d.p||'{}');
+   if((remote.updatedAt||0)>(P.updatedAt||0)){const keepLang=P.lang;P={...fresh(),...remote};if(!P.lang)P.lang=keepLang;LANG=P.lang||LANG;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}applyLang();refresh();toast(t('cloudNewer'));CLOUD.state='ok';accRefresh();return}}
+  cloudPush(true)}catch(e){console.error('pull',e);CLOUD.state='fail';accRefresh()}}
+function cloudPush(now){
+ try{if(!CLOUD.user||!CLOUD.F)return}catch(e){return}clearTimeout(CLOUD.timer);
+ CLOUD.timer=setTimeout(async()=>{CLOUD.state='busy';accRefresh();
+  try{await CLOUD.F.setDoc(userDoc(),{p:JSON.stringify(P),updatedAt:P.updatedAt||Date.now(),name:String(CLOUD.user.displayName||'').slice(0,80)});CLOUD.state='ok'}
+  catch(e){console.error('push',e);CLOUD.state='fail'}accRefresh()},now?50:2500)}
+function accHtml(){
+ if(!CLOUD.on)return `<p class="lead">${t('accOff')}</p>`;
+ const u=CLOUD.user;
+ if(u)return `<div class="osbox" style="margin-top:6px;display:flex;gap:12px;align-items:center">${u.photoURL&&/^https:/.test(u.photoURL)?`<img src="${esc(u.photoURL)}" alt="" width="44" height="44" style="border-radius:50%" referrerpolicy="no-referrer">`:''}
+  <div style="flex:1"><b>${esc(t('loggedAs',u.displayName||u.email||''))}</b><div class="lead" style="margin:2px 0 0" id="accSt">${CLOUD.state==='busy'?t('syncing'):CLOUD.state==='fail'?t('syncFail'):t('synced')}</div></div><button class="btn sm ghost" id="accOut">${t('logout')}</button></div>`;
+ return `<p class="lead" style="margin:0 0 8px">${t('accLead')}</p><div class="hrow" style="margin-top:0"><button class="btn sm" id="accG" style="background:#fff;color:#1f1f1f;box-shadow:0 4px 0 var(--greyd);border:2px solid var(--line)"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${t('gLogin')}</button>
+  ${window.TOSA_APPLE_LOGIN?`<button class="btn sm" id="accA" style="background:#000;color:#fff;box-shadow:0 4px 0 #333">${t('aLogin')}</button>`:''}</div>`}
+function wireAcc(){const g=$('accG');if(g)g.onclick=()=>login('google');const a=$('accA');if(a)a.onclick=()=>login('apple');const o=$('accOut');if(o)o.onclick=logout}
+function accRefresh(){const box=$('accBox');if(box){box.innerHTML=accHtml();wireAcc()}}
+if(CLOUD.on)setTimeout(()=>fbInit().catch(e=>console.error('fb',e)),300);
 
 /* ================= navigation ================= */
 let VIEW='Learn';
