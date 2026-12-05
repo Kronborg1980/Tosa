@@ -570,7 +570,8 @@ fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AIDX=new Set(a||[])
    Modellerne bygges af GitHub Actions (tools/build_models.py) og ligger på GitHub Pages. */
 const ORT_URL='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
 const TFJS_URL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2/dist/transformers.min.js';
-const MODEL_BASE=(/github\.io$/.test(location.hostname)||/^localhost$|^127\./.test(location.hostname)?new URL('./',location.href).href:'https://kronborg1980.github.io/Tosa/www/')+'models/';
+const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const MODEL_BASE=(!IS_APP&&(/github\.io$/.test(location.hostname)||/^localhost$|^127\./.test(location.hostname))?new URL('./',location.href).href:'https://kronborg1980.github.io/Tosa/www/')+'models/';
 const ENG={tts:null,stt:null,loading:null,err:'',pct:0};
 const engReady=()=>!!(ENG.tts&&ENG.stt);
 let spaceUp=false; /* = stemmen er klar (navnet er beholdt fra server-versionen) */
@@ -1068,7 +1069,7 @@ function openTalk(ui){const v='u'+ui;show('Talk');if(T.scen!==v){const go=()=>{T
 
 /* ================= hent Sóljas stemme ================= */
 function dlHtml(){
- const st=engReady()?t('spaceUp'):ENG.loading?t('dlT'):ENG.err?t('dlFail'):P.models?t('dlCached'):t('spaceDown');
+ const st=engReady()?t('spaceUp'):ENG.loading?t('dlT'):ENG.err?t('dlFail')+' ('+esc(ENG.err.slice(0,120))+')':P.models?t('dlCached'):t('spaceDown');
  return `<div class="osbox" style="margin-top:6px"><p class="lead" style="margin:0 0 10px">${t('spaceHelp')}</p>
   ${engReady()?'':`<div class="cov" style="height:12px;margin-bottom:8px"><i data-engpct style="width:${ENG.pct}%"></i></div>`}
   <div class="hrow" style="align-items:center;margin-top:0">${engReady()?`<button class="btn sm" id="dlHear">▶ ${t('hearSol')}</button>`:''}${engReady()?'':`<button class="btn sm" id="dlBtn" ${ENG.loading?'disabled':''}>${ENG.loading?`<span data-engtxt>${ENG.pct}%</span>`:t('spaceTest')}</button>`}<span class="lead" style="margin:0">${st}</span></div></div>`}
