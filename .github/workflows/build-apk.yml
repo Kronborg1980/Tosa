@@ -50,6 +50,9 @@ jobs:
       - name: Modeller hentes fra nettet første gang (holder APK'en lille)
         run: rm -rf www/models
 
+      - name: Versionsfil til opdateringstjek i appen
+        run: echo '{"v":"1.${{ github.run_number }}","n":${{ github.run_number }}}' > www/version.json
+
       - name: Synkronisér web-filer og plugins
         run: npx cap sync android
 
