@@ -51,6 +51,9 @@ Hvis Sóljas færøsk er for dårligt, kan modellen skiftes i Habla-repoets `wor
 2. Tryk på **Del**-knappen (firkant med pil op)
 3. Vælg **Føj til hjemmeskærm** → **Tilføj**
 
+## Live-opdatering
+APK'en henter selve appen fra GitHub Pages (`server.url` i `capacitor.config.json`) og gemmer den til offline-brug. Ændringer i `www/` når derfor ud til alle med det samme – ingen ny APK. En ny APK er kun nødvendig ved ændringer i den native del (plugins, ikon, tilladelser); så viser appen selv "Ny version klar".
+
 ## Installér på Android
 **Som web-app:** åbn adressen i **Chrome** → menu ⋮ → **Installér app**.
 **Som APK:** repo → **Releases** → nyeste → download `Tosa.apk` → åbn den og tillad installation fra ukendte kilder.

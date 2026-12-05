@@ -3,5 +3,12 @@
   "appName": "Tosa",
   "webDir": "www",
   "backgroundColor": "#0b5cad",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "url": "https://kronborg1980.github.io/Tosa/www/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  }
 }

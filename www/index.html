@@ -1211,7 +1211,7 @@ const ANDROID=/Android/.test(navigator.userAgent);
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(ONB&&!$('onb').hidden)ONB();if(VIEW==='Learn')renderLearn()});
 window.addEventListener('appinstalled',()=>{deferred=null;P.instHide=true;save();refresh()});
-if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const showInstall=()=>!NATIVE&&!STANDALONE();
 function installBanner(){
  if(!showInstall()||P.instHide)return '';
@@ -1234,7 +1234,9 @@ function openInstall(){
 const REPO_API='https://api.github.com/repos/Kronborg1980/Tosa/releases/latest';
 const APK_URL='https://github.com/Kronborg1980/Tosa/releases/latest/download/Tosa.apk';
 let MYVER=null,NEWVER=null;
-fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{MYVER=v;if(NATIVE)autoCheck()}).catch(()=>{});
+/* APK-version læses fra Android (appen selv hentes live fra hjemmesiden) */
+(async()=>{try{if(NATIVE){const App=(window.Capacitor.Plugins&&window.Capacitor.Plugins.App)||window.Capacitor.registerPlugin('App');const i=await App.getInfo();const n=parseInt(String(i.version||'').split('.').pop(),10)||parseInt(i.build,10);if(n)MYVER={v:'1.'+n,n}}
+ if(!MYVER){const r=await fetch('version.json',{cache:'no-store'});if(r.ok)MYVER=await r.json()}}catch(e){}if(NATIVE&&MYVER)autoCheck()})();
 function toast(m,ms=2600){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),ms)}
 async function checkApk(){
  const r=await fetch(REPO_API,{headers:{accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
@@ -1243,7 +1245,7 @@ async function checkApk(){
 function autoCheck(){if(Date.now()-(P.updSeen||0)<12*36e5)return;checkApk().then(v=>{if(v&&VIEW==='Learn')renderLearn()}).catch(()=>{})}
 function getApk(){toast(t('updGet'),6000);setTimeout(()=>{location.href=APK_URL},400)}
 async function checkUpdate(manual){
- if(NATIVE){try{const v=await checkApk();if(v){if(VIEW==='Learn')renderLearn();ask(t('updTitle'),t('updBody',v.v),getApk);$('dYes').textContent=t('updBtn')}else if(manual)toast(t('updNone'))}catch(e){toast(t('updFail'))}return}
+ if(NATIVE&&MYVER){try{const v=await checkApk();if(v){if(VIEW==='Learn')renderLearn();ask(t('updTitle'),t('updBody',v.v),getApk);$('dYes').textContent=t('updBtn');return}}catch(e){}}
  /* hjemmeside / installeret web-app: hent nyeste filer og genindlæs */
  toast(t('updWeb'));
  try{const reg=await (navigator.serviceWorker&&navigator.serviceWorker.getRegistration());if(reg)await reg.update()}catch(e){}

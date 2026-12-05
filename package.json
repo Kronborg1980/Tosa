@@ -2,11 +2,12 @@
   "name": "tosa",
   "version": "1.0.0",
   "private": true,
-  "description": "Tosa – lær færøsk (Android-app)",
+  "description": "Tosa \u2013 l\u00e6r f\u00e6r\u00f8sk (Android-app)",
   "dependencies": {
     "@capacitor/android": "^8.3.7",
     "@capacitor/core": "^8.3.7",
-    "@capacitor-community/text-to-speech": "^8.0.2"
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/app": "^8.1.2"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
