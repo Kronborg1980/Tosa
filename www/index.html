@@ -686,7 +686,7 @@ let LS=null;
 const multi=it=>strip(it.fo).split(' ').length>=2;
 function kindFor(it,s){
  const m=multi(it),o=[];
- const au=hasAudio(it.fo),sp=spaceUp&&canRec()&&!(LS&&LS.noSpeak);
+ const au=hasAudio(it.fo),sp=m&&spaceUp&&canRec()&&!(LS&&LS.noSpeak); /* udtaletjek kun på sætninger – talegenkendelse af enkeltord er for usikker */
  if(s<1.5){o.push('mc','mc');if(it.pron)o.push('pron','pron');if(au)o.push('listen')}
  else if(s<6){o.push('mcn');if(m)o.push('tiles','tiles');else o.push('mc');if(it.pron)o.push('pron');if(au)o.push('listen','listen');if(sp)o.push('repeat','repeat')}
  else if(s<20){o.push('type',sp?'speak':'say');if(m)o.push('tiles');if(sp)o.push('repeat')}
