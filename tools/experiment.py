@@ -17,21 +17,23 @@ def synth(text, rate=0.9, ns=0.667, nsd=0.8):
     with torch.no_grad():
         return model(**tok(text, return_tensors='pt')).waveform[0].numpy()
 pad = lambda a, s: np.concatenate([np.zeros(int(sr * s), np.float32), a, np.zeros(int(sr * s), np.float32)])
+from fo_audio import FaroeseTTS
+T = FaroeseTTS(rate=0.9, model=model, tok=tok)
+phrases = ['Vit eru','Takk fyri','Góðan morgun','Eg havi tað gott','Hvussu eitur tú?','Tosar tú føroyskt?','Mær dámar fisk',
+           'Hvar er vesið?','Klokkan er trý','Eg eri úr Danmark','Tað regnar','Hon er glað','Eg skilji ikki','Vit síggjast','Gott kvøld']
 variants = {
-  'standard':              lambda w: pad(synth(w), .12),
-  'mellemrum før/efter':   lambda w: pad(synth(' ' + w + ' '), .3),
-  'tankestreg før/efter':  lambda w: pad(synth('– ' + w + ' –'), .3),
-  'i sætning: tað er X':   lambda w: pad(synth('tað er ' + w), .3),
-  'gentaget: X, X':        lambda w: pad(synth(w + ' ' + w), .3),
-  'beskåret start (0.15s)':lambda w: pad(synth(w)[int(sr*.15):], .3),
+  'ord: gammel metode':      (words,   lambda w: pad(T.wave(w, prefix=False), .3)),
+  'ord: forled + klip':      (words,   lambda w: pad(T.wave(w), .3)),
+  'sætning: gammel metode':  (phrases, lambda w: pad(T.wave(w, prefix=False), .3)),
+  'sætning: forled + klip':  (phrases, lambda w: pad(T.wave(w), .3)),
 }
 res = {}
-for name, f in variants.items():
+for name, (items, f) in variants.items():
     scores = []
-    for w in words:
+    for w in items:
         heard = space.transcribe(wav(f(speakable(w))))
-        scores.append(max(space.similarity(w, x) for x in [heard] + heard.split()) if 'sætning' in name or 'gentaget' in name else space.similarity(w, heard))
-        if name in ('mellemrum før/efter', 'i sætning: tað er X'):
+        scores.append(space.similarity(w, heard))
+        if 'klip' in name:
             print(f'  {name:22} {w:10} → {heard!r}')
     res[name] = sum(scores) / len(scores)
     print(f'{name:24} {res[name]:.0%}')
