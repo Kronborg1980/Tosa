@@ -48,13 +48,17 @@ subprocess.run(['optimum-cli', 'export', 'onnx', '--model', best, '--task', 'aut
 from onnxruntime.quantization import quantize_dynamic, QuantType
 os.makedirs(os.path.join(wdir, 'onnx'), exist_ok=True)
 for name in ['encoder_model', 'decoder_model_merged']:
-    quantize_dynamic(os.path.join(tmp, name + '.onnx'), os.path.join(wdir, 'onnx', name + '_quantized.onnx'), weight_type=QuantType.QUInt8)
+    quantize_dynamic(os.path.join(tmp, name + '.onnx'), os.path.join(wdir, 'onnx', name + '_quantized.onnx'),
+                     weight_type=QuantType.QUInt8, per_channel=False, extra_options={'EnableSubgraph': True})  # også inde i If-grenene
 for f in glob.glob(os.path.join(tmp, '*.json')) + glob.glob(os.path.join(tmp, '*.txt')):
     shutil.copy(f, wdir)
 with open(os.path.join(wdir, 'tosa.json'), 'w') as f:
     json.dump({'source': best, 'score_on_app_audio': round(small[best][0], 3), 'all': {k: round(v[0], 3) for k, v in results.items()}}, f)
 
 # tjek den kvantiserede model med onnxruntime
+for f in glob.glob(os.path.join(wdir, 'onnx', '*.onnx')):
+    mb = os.path.getsize(f) / 1e6; print(f'{mb:6.1f} MB {os.path.basename(f)}', flush=True)
+    assert mb < 95, 'for stor til GitHub'
 from optimum.onnxruntime import ORTModelForSpeechSeq2Seq
 from transformers import AutoProcessor
 try:
