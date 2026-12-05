@@ -30,7 +30,8 @@ jobs:
         run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install transformers==4.46.3 "numpy<2" scipy onnx==1.17.0 onnxscript==0.1.0 onnxruntime==1.20.1 "optimum[exporters]==1.23.3"
+          pip install torch==2.5.1 transformers==4.46.3 "numpy<2" scipy onnx==1.17.0 onnxruntime==1.20.1 "optimum[exporters]==1.23.3" --extra-index-url https://download.pytorch.org/whl/cpu
+          python -c "import torch; print('torch', torch.__version__)"
       - name: Byg og test modeller
         run: python tools/build_models.py
       - name: Gem modeller i repoet
