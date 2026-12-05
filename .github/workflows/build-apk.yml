@@ -3,7 +3,10 @@ name: Byg APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md', '.github/workflows/pages.yml']
+    paths-ignore: ['README.md', 'www/content.js', 'space/**', 'tools/**', '.github/workflows/audio.yml']
+  workflow_run:
+    workflows: ['Lav færøsk lyd']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,11 @@ jobs:
 
       - name: Opret Android-projekt
         run: npx cap add android
+
+      - name: Mikrofon-tilladelse (taleøvelser og samtale)
+        run: |
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />#' android/app/src/main/AndroidManifest.xml
+          grep -n "RECORD_AUDIO" android/app/src/main/AndroidManifest.xml
 
       - name: App-ikon og splash
         continue-on-error: true
