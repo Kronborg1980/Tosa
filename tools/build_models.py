@@ -43,6 +43,7 @@ print('VALGT:', best, f'{small[best][0]:.0%}', flush=True)
 
 # ---------- 2) Whisper → ONNX + int8 ----------
 wdir = os.path.join(OUT, 'whisper-fo'); tmp = '/tmp/whisper_onnx'
+# NB: transformers < 4.43 / optimum 1.20, så dekoderen ikke får inputtet cache_position (transformers.js sender det ikke)
 shutil.rmtree(wdir, ignore_errors=True); shutil.rmtree(tmp, ignore_errors=True)
 subprocess.run(['optimum-cli', 'export', 'onnx', '--model', best, '--task', 'automatic-speech-recognition-with-past', '--opset', '17', tmp], check=True)
 from onnxruntime.quantization import quantize_dynamic, QuantType
@@ -71,6 +72,8 @@ try:
 except Exception as e:
     print('Kunne ikke teste int8 i Python:', str(e)[:300], flush=True)
 
+if os.environ.get('BUILD', 'all') == 'whisper':
+    sys.exit(0)
 # ---------- 3) MMS-TTS færøsk → ONNX med varigheder ----------
 from transformers import VitsModel, AutoTokenizer
 tok = AutoTokenizer.from_pretrained('facebook/mms-tts-fao')
@@ -90,7 +93,7 @@ onnx_path = '/tmp/tts.onnx'
 torch.onnx.export(W(model), (ex.input_ids, ex.attention_mask), onnx_path, input_names=['input_ids', 'attention_mask'],
                   output_names=['waveform', 'log_duration'],
                   dynamic_axes={'input_ids': {1: 'n'}, 'attention_mask': {1: 'n'}, 'waveform': {1: 'L'}, 'log_duration': {2: 'n'}},
-                  opset_version=17, do_constant_folding=True, dynamo=False)
+                  opset_version=17, do_constant_folding=True)
 import onnxruntime as ort
 sess = ort.InferenceSession(onnx_path)
 hop = int(np.prod(model.config.upsample_rates)); sr = model.config.sampling_rate

@@ -872,7 +872,7 @@ function showEx(){
    mic.classList.remove('on');$('slvl').style.width='0';
    if(!res.spoke){st.textContent=t('notHeard');return}
    st.textContent=t('checking');mic.disabled=true;
-   let heard='';try{heard=await stt(res.blob)}catch(er){mic.disabled=false;st.textContent=t('sttFail');return}
+   let heard='';try{heard=await stt(res.blob)}catch(er){console.error('stt',er&&(er.stack||er.message)||er);mic.disabled=false;st.textContent=t('sttFail');return}
    mic.disabled=false;tries++;
    const sc=pronScore(it.fo,heard),pct=Math.round(sc.score*100),good=sc.score>=.8,okish=sc.score>=.6;
    st.textContent='';
@@ -1089,7 +1089,7 @@ async function vcListen(){
  $('vcLvl').style.width='0';if(!VC.on)return;
  if(!res.spoke){if(VC.retry<1){VC.retry++;vcSet('listening',t('notHeard'));setTimeout(vcListen,600);return}vcSet('idle',t('tapToTalk'));return}
  VC.retry=0;vcSet('thinking',t('solThinking'));
- let heard='';try{heard=(await stt(res.blob)).trim()}catch(e){vcSet('idle',t('sttFail'));return}
+ let heard='';try{heard=(await stt(res.blob)).trim()}catch(e){console.error('stt',e&&(e.stack||e.message)||e);vcSet('idle',t('sttFail'));return}
  if(!heard){vcSet('idle',t('notHeard'));return}
  $('vcYou').textContent=heard;talkTurn(heard);
 }

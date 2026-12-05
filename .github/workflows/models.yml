@@ -25,16 +25,16 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-models-phone-v1
+          key: hf-models-phone-v2
       - name: Installér
         run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install torch==2.5.1 transformers==4.46.3 "numpy<2" scipy onnx==1.17.0 onnxruntime==1.20.1 "optimum[exporters]==1.23.3" --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.3.1 transformers==4.41.2 "numpy<2" scipy onnx==1.16.1 onnxruntime==1.18.1 "optimum[exporters]==1.20.0" --extra-index-url https://download.pytorch.org/whl/cpu
           python -c "import torch; print('torch', torch.__version__)"
       - name: Byg og test modeller
         env:
           WHISPER_CANDIDATES: carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h
+          BUILD: whisper
         run: python tools/build_models.py
       - name: Gem modeller i repoet
         run: |
