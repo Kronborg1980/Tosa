@@ -14,17 +14,13 @@ App til iPhone og Android, der lærer dig at tale færøsk fra dansk eller engel
 - `www/index.html` – appen
 - `www/content.js` – alt indhold (ord, udtale, grammatik, tekster). Ret her for at tilføje eller rette ord.
 - `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` – gør appen installerbar og offline på iPhone og Android
-- `.github/workflows/pages.yml` – udgiver web-appen på **https://kronborg1980.github.io/tosa/** ved hvert push
+- `index.html` (roden) – sender videre til appen, så den ligger på **https://kronborg1980.github.io/tosa/** via GitHub Pages
 - `.github/workflows/build-apk.yml` – bygger `Tosa.apk` ved hvert push til `main` og lægger den under **Releases**
 - `keystore/debug.keystore` – fast signeringsnøgle kun til Tosa, så nye APK-versioner kan installeres oven i de gamle
 
 ## AI (Sólja)
 Bruger den eksisterende worker `habla-ai.kronborgnielsen.workers.dev` (gratis Cloudflare Workers AI). Ingen opsætning.
 Hvis Sóljas færøsk er for dårligt, kan modellen skiftes i Habla-repoets `worker/wrangler.toml` (fx `@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
-
-## Opsætning (én gang)
-GitHub → repoet → **Settings → Pages** → under *Build and deployment* vælg **Source: GitHub Actions**.
-Gå så til **Actions** → *Udgiv web-app* → **Run workflow**. Efter et minut ligger appen på https://kronborg1980.github.io/tosa/
 
 ## Installér på iPhone / iPad
 1. Åbn https://kronborg1980.github.io/tosa/ i **Safari**
