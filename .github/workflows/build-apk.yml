@@ -3,7 +3,7 @@ name: Byg APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md']
+    paths-ignore: ['README.md', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

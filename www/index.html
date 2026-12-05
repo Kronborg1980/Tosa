@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b5cad">
 <title>Tosa – lær færøsk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tosa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -225,6 +232,17 @@ dialog{border:0;border-radius:20px;max-width:400px;width:92vw;background:var(--b
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 .drow{display:flex;gap:10px;margin-top:16px}.drow .btn{flex:1}
+/* installér */
+.inst{display:flex;align-items:center;gap:12px;background:var(--pri);color:#fff;border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:14px}
+.inst div{flex:1;font-size:14px}.inst b{display:block;font-size:16px;font-weight:900}
+.inst .btn{background:#fff;color:var(--pri);box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:42px;padding:8px 14px;font-size:15px}
+.inst .x{color:#fff;width:36px;height:36px}
+.osbox{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.osbox h3{margin:0 0 8px;font:900 18px Nunito,system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+.osbox ol{margin:0;padding-left:22px}.osbox li{margin:7px 0}
+.osbox.mine{border-color:var(--pri)}
+.url{display:block;font-weight:900;color:var(--pri);word-break:break-all;background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0;text-decoration:none}
+.kbd{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:8px;padding:0 6px;min-width:26px;height:26px;vertical-align:middle;font-weight:900}
 /* onboarding */
 #onb .lbody{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:10px}
 #onb h1{font:900 34px/1.05 Nunito,system-ui,sans-serif;color:var(--pri);margin:8px 0 0}
@@ -324,6 +342,13 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
   '<b>Aktiv genkaldelse:</b> fra genkendelse til selv at skrive og sige ordene, i takt med at de sidder bedre.','<b>Udtale fra dag ét:</b> færøsk staves ikke som det udtales, så du lærer reglerne tidligt.',
   '<b>Forståeligt input:</b> korte tekster og samtale med Sólja lige over dit niveau.'],
  onbH:'Lær at tale færøsk',onbP:'Vælg det sprog, du vil lære færøsk fra.',onbGo:'Kom i gang',noVoice:'Udtale',
+ instT:'Installér Tosa',instB:'Læg Tosa på din telefon',instS:'Som en rigtig app – virker også offline',instBtn:'Sådan',instNow:'Installér nu',
+ instIntro:'Tosa kan installeres som app på både iPhone og Android direkte fra hjemmesiden – gratis og uden App Store.',instUrl:'Åbn denne adresse på telefonen:',
+ iosT:'iPhone og iPad',iosSteps:['Åbn adressen i <b>Safari</b>.','Tryk på <b>Del</b>-knappen <span class="kbd">⬆︎</span> nederst (eller øverst på iPad).','Rul ned og vælg <b>Føj til hjemmeskærm</b>.','Tryk <b>Tilføj</b> øverst til højre. Tosa ligger nu på din hjemmeskærm.'],
+ andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
+ apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
+ instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
+ instSet:'Installér som app',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
  unit:'UNIT',start:'START',locked:'locked',talkNode:'Chat with Sólja',grammar:'Grammar',review:n=>'Review '+n+' words',practice:'Practise weakest words',
@@ -356,6 +381,13 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
   '<b>Active recall:</b> from recognising words to writing and saying them yourself as they stick.','<b>Pronunciation from day one:</b> Faroese isn\'t spoken as it\'s spelled, so you learn the rules early.',
   '<b>Comprehensible input:</b> short texts and chats with Sólja just above your level.'],
  onbH:'Learn to speak Faroese',onbP:'Choose the language you want to learn Faroese from.',onbGo:'Get started',noVoice:'Pronunciation',
+ instT:'Install Tosa',instB:'Put Tosa on your phone',instS:'Like a real app – works offline too',instBtn:'How',instNow:'Install now',
+ instIntro:'Tosa can be installed as an app on both iPhone and Android straight from the website – free, no App Store needed.',instUrl:'Open this address on your phone:',
+ iosT:'iPhone and iPad',iosSteps:['Open the address in <b>Safari</b>.','Tap the <b>Share</b> button <span class="kbd">⬆︎</span> at the bottom (top on iPad).','Scroll down and choose <b>Add to Home Screen</b>.','Tap <b>Add</b> in the top right. Tosa is now on your home screen.'],
+ andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
+ apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
+ instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
+ instSet:'Install as app',
  tipT:'Tip'}};
 let LANG='da';
 const t=(k,...a)=>{const v=S[LANG][k];return typeof v==='function'?v(...a):v};
@@ -496,7 +528,7 @@ function applyLang(){
 const OFF=[0,56,84,56,0,-56,-84,-56];
 function renderLearn(){
  const cur=P.unlockAll?LESSONS.length:unlockedIdx(),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
- let h=`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
+ let h=installBanner()+`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
   <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}<button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`;
  let k=0;
  UNITS.forEach((u,ui)=>{
@@ -509,7 +541,7 @@ function renderLearn(){
  });
  h+=`<p class="foot">Tosa · ${ALL.length} ${LANG==='en'?'words and phrases':'ord og sætninger'} · FSRS</p>`;
  $('learn').innerHTML=h;
- const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;
+ const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;wireInstall();
  $('learn').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i<=cur)startLesson(LESSONS[i])});
  $('learn').querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('locked'))openTalk(+b.dataset.talk)});
 }
@@ -836,6 +868,7 @@ $('shClose').onclick=()=>{$('sheet').hidden=true;refresh()};
 function openGrammar(){openSheet(t('grammar'),C.grammar.map((g,i)=>`<details class="g"${i===0?' open':''}><summary>${esc(gl(g.t))}</summary>${gl(g.b)}</details>`).join(''))}
 function openSettings(){
  openSheet(t('settings'),`
+ ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:4px">${t('instSet')}</button>`}
  <label class="f">${t('setLang')}</label><select id="sLang"><option value="da">Dansk</option><option value="en">English</option></select>
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
@@ -845,6 +878,7 @@ function openSettings(){
  <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
  <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
  ${methodHtml()}`);
+ const si=$('sInst');if(si)si.onclick=openInstall;
  $('sLang').value=LANG;$('sGoal').value=String(P.goal);$('sRet').value=String(P.ret);$('sUnlock').checked=!!P.unlockAll;
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
  $('sGoal').onchange=e=>{P.goal=+e.target.value;save();renderTop()};
@@ -864,6 +898,34 @@ function onboarding(){
   $('onbBody').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;draw()});
   $('onbGo').onclick=()=>{P.lang=LANG;save();$('onb').hidden=true;applyLang();refresh()}};
  $('onb').hidden=false;draw();
+}
+
+/* ================= installér (PWA) ================= */
+const SITE='https://kronborg1980.github.io/tosa/';
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ANDROID=/Android/.test(navigator.userAgent);
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(VIEW==='Learn')renderLearn()});
+window.addEventListener('appinstalled',()=>{deferred=null;P.instHide=true;save();refresh()});
+if(!NATIVE&&'serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const showInstall=()=>!NATIVE&&!STANDALONE();
+function installBanner(){
+ if(!showInstall()||P.instHide)return '';
+ return `<div class="inst">${ICON.star.replace(/32/g,'26')}<div><b>${t('instB')}</b>${t('instS')}</div><button class="btn" id="instBtn">${deferred?t('instNow'):t('instBtn')}</button><button class="x" id="instX" aria-label="Skjul">✕</button></div>`;
+}
+function wireInstall(){const b=$('instBtn');if(b)b.onclick=()=>deferred?promptInstall():openInstall();const x=$('instX');if(x)x.onclick=()=>{P.instHide=true;save();renderLearn()}}
+async function promptInstall(){if(!deferred){openInstall();return}deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;refresh()}
+function openInstall(){
+ const onSite=/github\.io$/.test(location.hostname),list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ const ios=`<div class="osbox ${IOS?'mine':''}"><h3>${t('iosT')}</h3>${list(t('iosSteps'))}</div>`;
+ const and=`<div class="osbox ${ANDROID?'mine':''}"><h3>${t('andT')}</h3>${deferred?`<button class="btn wide" id="instNow2" style="margin-bottom:8px">${t('instNow')}</button>`:''}${list(t('andSteps'))}</div>`;
+ const apk=`<div class="osbox"><h3>${t('apkT')}</h3>${list(t('apkSteps'))}</div>`;
+ openSheet(t('instT'),`${STANDALONE()||NATIVE?`<p class="tipbox" style="margin-top:0">${t('instDone')}</p>`:''}<p>${t('instIntro')}</p>
+  ${onSite?'':`<p style="margin-bottom:0">${t('instUrl')}</p><a class="url" href="${SITE}" target="_blank" rel="noopener">${SITE.replace('https://','')}</a>`}
+  ${ANDROID?and+ios:ios+and}${apk}<p class="lead">${t('instNote')}</p>`);
+ const n=$('instNow2');if(n)n.onclick=promptInstall;
 }
 
 /* ================= navigation ================= */
