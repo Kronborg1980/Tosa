@@ -18,7 +18,7 @@ audio = {t: decode(open(os.path.join(ROOT, 'www', 'audio', key(t) + '.mp3'), 'rb
 
 # ---------- 1) vælg Whisper ----------
 from transformers import pipeline, WhisperForConditionalGeneration
-CANDS = os.environ.get('WHISPER_CANDIDATES', 'davidilag/whisper-base-fo,carlosdanielhernandezmena/whisper-base-faroese-8k-steps-100h,davidilag/whisper-tiny-fo-100h-5k-steps,carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h').split(',')
+CANDS = os.environ.get('WHISPER_CANDIDATES', 'carlosdanielhernandezmena/whisper-base-faroese-8k-steps-100h,carlosdanielhernandezmena/whisper-tiny-faroese-8k-steps-100h').split(',')
 results = {}
 for c in CANDS:
     try:
@@ -36,7 +36,9 @@ for c in CANDS:
     except Exception as e:
         print(f'{c:70} FEJL: {str(e)[:120]}', flush=True)
 small = {c: r for c, r in results.items() if r[1] <= 100}
-best = max(small, key=lambda c: small[c][0])
+top = max(r[0] for r in small.values())
+# mindste model inden for 2 procentpoint af den bedste (hurtigere og mindre at hente på telefonen)
+best = min((c for c in small if small[c][0] >= top - 0.02), key=lambda c: (small[c][1], -small[c][0]))
 print('VALGT:', best, f'{small[best][0]:.0%}', flush=True)
 
 # ---------- 2) Whisper → ONNX + int8 ----------

@@ -17,22 +17,16 @@ App til iPhone og Android, der lærer dig at tale færøsk fra dansk eller engel
 - `www/content.js` – alt indhold (ord, udtale, grammatik, tekster). Ret her for at tilføje eller rette ord.
 - `www/manifest.webmanifest`, `www/sw.js`, `www/icons/` – gør appen installerbar og offline på iPhone og Android
 - `index.html` (roden) – sender videre til appen, så den ligger på **https://kronborg1980.github.io/Tosa/** via GitHub Pages
+- `www/models/` – stemme og talegenkendelse til telefonen (bygges af workflowet *Byg modeller til telefonen*)
 - `.github/workflows/build-apk.yml` – bygger `Tosa.apk` ved hvert push til `main` og lægger den under **Releases**
 - `keystore/debug.keystore` – fast signeringsnøgle kun til Tosa, så nye APK-versioner kan installeres oven i de gamle
 
-## Stemme-server (Sólja taler og lytter) – opsætning én gang, ca. 10 minutter
-Lydfilerne til alle ord og sætninger laves automatisk af GitHub (workflow *Lav færøsk lyd*) og kræver intet.
-Taleøvelser med udtaletjek og stemmesamtalen med Sólja kræver en lille gratis server på Hugging Face:
+## Sóljas stemme og ører – kører på telefonen, gratis
+Taleøvelser med udtaletjek og stemmesamtalen med Sólja bruger to modeller, der kører direkte i appen (ingen server):
+- **Stemme:** Meta MMS-TTS færøsk (`facebook/mms-tts-fao`, CC-BY-NC 4.0 – ikke kommerciel brug), konverteret til ONNX
+- **Ører:** færøsk Whisper-talegenkendelse (Ravnur-data), konverteret til ONNX int8
 
-1. Opret en gratis konto på **huggingface.co** (brugernavnet bruges i adressen).
-2. Klik **New → Space**. Navn: `tosa-tale` · SDK: **Docker** · Template: **Blank** · Hardware: **CPU basic (gratis)** · **Public** → *Create Space*.
-3. Gå til fanen **Files → Add file → Upload files** og upload de 4 filer fra mappen `space/` i dette repo: `Dockerfile`, `app.py`, `requirements.txt` og `README.md`. Klik *Commit*.
-4. Vent 10–15 minutter, mens den bygger (status skifter fra *Building* til *Running*).
-5. Adressen er `https://BRUGERNAVN-tosa-tale.hf.space`. Hedder du `kronborg1980` på Hugging Face, finder appen den selv. Ellers: Tosa → Indstillinger → *Stemme-server* → indsæt adressen → *Test forbindelsen*.
-
-Serveren går i dvale efter 2 døgn uden brug. Første gang derefter tager det op til et minut at vække den – appen viser "Vækker Sólja".
-
-**Modeller:** færøsk tale: Meta MMS-TTS (`facebook/mms-tts-fao`, CC-BY-NC 4.0 – må ikke bruges kommercielt). Færøsk talegenkendelse: Ravnur-projektet / Reykjavík University (`wav2vec2-large-xlsr-53-faroese-100h`, CC-BY 4.0).
+Workflowet **Byg modeller til telefonen** vælger den bedste lille færøske Whisper (målt på appens egne lydfiler), konverterer begge modeller, tester dem og lægger dem i `www/models/`. Brugeren henter dem én gang i appen (ca. 200 MB, Indstillinger → *Sóljas stemme og ører*), og derefter virker de offline. APK'en henter dem fra GitHub Pages, så selve APK-filen forbliver lille.
 
 ## AI (Sólja)
 Bruger den eksisterende worker `habla-ai.kronborgnielsen.workers.dev` (gratis Cloudflare Workers AI). Ingen opsætning.

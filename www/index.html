@@ -409,10 +409,10 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  instSet:'Installér som app',appLang:'SPROG I APPEN',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
- voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Kræver stemme-serveren – se Indstillinger',waking:'Vækker Sólja … første gang kan tage op til et minut',
+ voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 200 MB, én gang)',waking:'Starter Sóljas stemme …',
  solSpeaking:'Sólja taler …',yourTurn:'Din tur – tal færøsk',solThinking:'Sólja tænker …',notHeard:'Jeg hørte ikke noget – prøv igen',tapToTalk:'Tryk på mikrofonen for at svare',
  repeat:'Gentag',slowT:'Langsomt',trans:'Oversæt',endT:'Afslut',hearFix:'Hør det korrekt',sayAfter:'Sig det efter',
- setSpace:'Stemme-server (Hugging Face)',spaceHelp:'Giver Sólja stemme og gør taleøvelser og stemmesamtale mulige. Opsætning: se README i repoet.',spaceUp:'Vågen – færøsk stemme og talegenkendelse virker',spaceDown:'Ikke fundet eller sover endnu',spaceTest:'Test forbindelsen',
+ setSpace:'Sóljas stemme og ører',spaceHelp:'Færøsk stemme og talegenkendelse, der kører direkte på telefonen – uden server. Giver taleøvelser med udtaletjek og stemmesamtale med Sólja. Hentes én gang (ca. 200 MB, helst på wifi) og virker derefter offline.',spaceUp:'Klar – virker offline',spaceDown:'Ikke hentet endnu',spaceTest:'Hent nu',dlT:'Henter …',dlFail:'Download fejlede – prøv igen, gerne på wifi',dlCached:'Hentet – starter, når du bruger den',
  setAuto:'Læs færøsk op automatisk',readAll:'Læs hele teksten op',stopT:'Stop',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
@@ -455,10 +455,10 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  instSet:'Install as app',appLang:'APP LANGUAGE',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
- voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Needs the voice server – see Settings',waking:'Waking Sólja … the first time can take up to a minute',
+ voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 200 MB, once)',waking:'Starting Sólja\'s voice …',
  solSpeaking:'Sólja is speaking …',yourTurn:'Your turn – speak Faroese',solThinking:'Sólja is thinking …',notHeard:'I didn\'t hear anything – try again',tapToTalk:'Tap the microphone to reply',
  repeat:'Repeat',slowT:'Slowly',trans:'Translate',endT:'End',hearFix:'Hear it correctly',sayAfter:'Say it after me',
- setSpace:'Voice server (Hugging Face)',spaceHelp:'Gives Sólja a voice and enables speaking exercises and voice chat. Setup: see the README in the repo.',spaceUp:'Awake – Faroese voice and speech recognition work',spaceDown:'Not found or still asleep',spaceTest:'Test connection',
+ setSpace:'Sólja\'s voice and ears',spaceHelp:'Faroese voice and speech recognition that run right on your phone – no server. Enables speaking exercises with pronunciation checks and voice chat with Sólja. Downloaded once (about 200 MB, preferably on wifi), then works offline.',spaceUp:'Ready – works offline',spaceDown:'Not downloaded yet',spaceTest:'Download now',dlT:'Downloading …',dlFail:'Download failed – try again, preferably on wifi',dlCached:'Downloaded – starts when you use it',
  setAuto:'Read Faroese aloud automatically',readAll:'Read the whole text aloud',stopT:'Stop',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
  tipT:'Tip'}};
 let LANG='da';
@@ -556,16 +556,61 @@ let VOICE=null;
 const audioKey=x=>{const s=String(x).trim().replace(/^[–—-]\s*/,'').replace(/\s+/g,' ');let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 let AIDX=new Set();
 fetch('audio/index.json').then(r=>r.ok?r.json():[]).then(a=>{AIDX=new Set(a||[]);if(typeof refresh==='function')refresh()}).catch(()=>{});
-const DEF_SPACE='https://kronborg1980-tosa-tale.hf.space';
-const SPACE=()=>String((P&&P.space)||DEF_SPACE).replace(/\/+$/,'');
-let spaceUp=false;
-async function pingSpace(ms=6000){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms);const r=await fetch(SPACE()+'/',{signal:c.signal});clearTimeout(tm);const d=await r.json();spaceUp=!!(d&&d.ok);}catch(e){spaceUp=false}return spaceUp}
-async function wakeSpace(onWait){if(await pingSpace(5000))return true;onWait&&onWait();const end=Date.now()+100000;while(Date.now()<end){await new Promise(r=>setTimeout(r,5000));if(await pingSpace(8000))return true}return false}
+/* ---- Sóljas stemme og ører: kører direkte på telefonen (ingen server) ----
+   Stemme: Meta MMS-TTS færøsk (ONNX, onnxruntime-web). Ører: færøsk Whisper (int8, transformers.js).
+   Modellerne bygges af GitHub Actions (tools/build_models.py) og ligger på GitHub Pages. */
+const ORT_URL='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+const TFJS_URL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2/dist/transformers.min.js';
+const MODEL_BASE=(/github\.io$/.test(location.hostname)||/^localhost$|^127\./.test(location.hostname)?new URL('./',location.href).href:'https://kronborg1980.github.io/Tosa/www/')+'models/';
+const ENG={tts:null,stt:null,loading:null,err:'',pct:0};
+const engReady=()=>!!(ENG.tts&&ENG.stt);
+let spaceUp=false; /* = stemmen er klar (navnet er beholdt fra server-versionen) */
+async function cachedFetch(url){
+ try{const c=await caches.open('tosa-big-v1');const hit=await c.match(url);if(hit)return hit;const r=await fetch(url);if(r.status===200)c.put(url,r.clone()).catch(()=>{});return r}catch(e){return fetch(url)}}
+async function fetchProg(url,onBytes){
+ const r=await cachedFetch(url);if(!r.ok)throw new Error(url.split('/').pop()+' '+r.status);
+ if(!r.body||!r.body.getReader){const b=new Uint8Array(await r.arrayBuffer());onBytes(b.length);return b}
+ const rd=r.body.getReader(),chunks=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);n+=value.length;onBytes(value.length)}
+ const out=new Uint8Array(n);let o=0;for(const c of chunks){out.set(c,o);o+=c.length}return out}
+async function loadTTS(onP){
+ const meta=await(await fetch(MODEL_BASE+'tts/meta.json')).json();let got=0;const buf=new Uint8Array(meta.size);let o=0;
+ for(const p of meta.parts){const b=await fetchProg(MODEL_BASE+'tts/'+p,n=>{got+=n;onP&&onP(got/meta.size)});buf.set(b,o);o+=b.length}
+ const ort=await import(ORT_URL+'ort.min.mjs');ort.env.wasm.wasmPaths=ORT_URL;ort.env.wasm.numThreads=1;
+ const sess=await ort.InferenceSession.create(buf,{executionProviders:['wasm']});ENG.tts={ort,sess,meta};
+}
+function ttsIds(x){const v=ENG.tts.meta.vocab,ids=[];for(const c of x.toLowerCase())if(Object.prototype.hasOwnProperty.call(v,c))ids.push(v[c]);const out=new Array(ids.length*2+1).fill(0);ids.forEach((id,i)=>out[i*2+1]=id);return out}
+function wavBlob(f32,sr){const n=f32.length,b=new ArrayBuffer(44+n*2),d=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.max(-1,Math.min(1,f32[i]))*32767,true);return new Blob([b],{type:'audio/wav'})}
+async function ttsBlob(x){
+ const{ort,sess,meta}=ENG.tts,sr=meta.sr;
+ const clean=String(x).trim().replace(/^[–—-]\s*/,'').replace(/["“”]/g,'').replace(/\s+/g,' ').toLowerCase();
+ const sents=clean.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0,6),pieces=[];
+ for(const st of sents){const ids=ttsIds(meta.prefix+st),n=ids.length;
+  const out=await sess.run({input_ids:new ort.Tensor('int64',BigInt64Array.from(ids,v=>BigInt(v)),[1,n]),attention_mask:new ort.Tensor('int64',new BigInt64Array(n).fill(1n),[1,n])});
+  const w=out.waveform.data,ld=out.log_duration.data;let fr=0;for(let i=0;i<meta.n_prefix;i++)fr+=Math.ceil(Math.exp(ld[i])/meta.rate);
+  const seg=w.slice(fr*meta.hop),f=Math.floor(sr*.015);for(let i=0;i<f&&i<seg.length;i++)seg[i]*=i/f;pieces.push(seg,new Float32Array(Math.floor(sr*.18)))}
+ let len=0;pieces.forEach(p=>len+=p.length);const all=new Float32Array(len);let o=0,mx=1e-6;pieces.forEach(p=>{all.set(p,o);o+=p.length});
+ for(const v of all)mx=Math.max(mx,Math.abs(v));for(let i=0;i<all.length;i++)all[i]=all[i]/mx*.9;return wavBlob(all,sr)}
+async function loadSTT(onP){
+ const T=await import(TFJS_URL);T.env.allowRemoteModels=false;T.env.allowLocalModels=true;T.env.localModelPath=MODEL_BASE;T.env.useBrowserCache=!navigator.serviceWorker||!navigator.serviceWorker.controller; /* APK: ingen service worker → transformers.js gemmer selv */
+ try{T.env.backends.onnx.wasm.numThreads=1}catch(e){}
+ const files={};ENG.stt=await T.pipeline('automatic-speech-recognition','whisper-fo',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.file&&p.total){files[p.file]=[p.loaded||0,p.total];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1]}onP&&onP(a/b)}}});
+}
+function loadEngines(onP){
+ if(engReady())return Promise.resolve(true);if(ENG.loading)return ENG.loading;
+ const prog=()=>{ENG.pct=Math.round(((ENG.ps||0)*.4+(ENG.pt||0)*.6)*100);onP&&onP(ENG.pct);document.querySelectorAll('[data-engpct]').forEach(e=>{e.style.width=ENG.pct+'%'});document.querySelectorAll('[data-engtxt]').forEach(e=>e.textContent=ENG.pct+'%')};
+ ENG.err='';ENG.loading=(async()=>{
+  if(!ENG.stt)await loadSTT(x=>{ENG.ps=x;prog()});ENG.ps=1;prog();
+  if(!ENG.tts)await loadTTS(x=>{ENG.pt=x;prog()});ENG.pt=1;prog();
+  spaceUp=true;P.models=true;save();ENG.loading=null;try{applyLang();refresh()}catch(e){}return true})()
+  .catch(e=>{ENG.err=String(e&&e.message||e);ENG.loading=null;try{refresh()}catch(x){}throw e});
+ return ENG.loading}
 const hasAudio=x=>AIDX.has(audioKey(x))||spaceUp||!!VOICE;
 const blobs=new Map();let curA=null,playTok=0;
 async function audioURL(x){const k=audioKey(x);if(blobs.has(k))return blobs.get(k);let r;
  if(AIDX.has(k))r=await fetch('audio/'+k+'.mp3');
- else if(spaceUp)r=await fetch(SPACE()+'/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:String(x),rate:.9})});
+ else if(ENG.tts){const u=URL.createObjectURL(await ttsBlob(x));blobs.set(k,u);return u}
  else return null;
  if(!r.ok)return null;const u=URL.createObjectURL(await r.blob());blobs.set(k,u);return u}
 function stopAudio(){playTok++;try{curA&&curA.pause()}catch(e){}curA=null;try{speechSynthesis.cancel()}catch(e){}}
@@ -601,7 +646,13 @@ async function recordVoice(onLevel){
   else setTimeout(finish,6000);
  });
 }
-async function stt(blob){const r=await fetch(SPACE()+'/stt',{method:'POST',body:blob});const d=await r.json();if(d.error)throw d;return String(d.text||'')}
+async function stt(blob){
+ if(!ENG.stt)throw{code:'noeng'};
+ const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();const buf=await ac.decodeAudioData(await blob.arrayBuffer());try{ac.close()}catch(e){}
+ const off=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*16000)),16000),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+ const data=(await off.startRendering()).getChannelData(0);
+ let out;try{out=await ENG.stt(data,{language:'faroese',task:'transcribe'})}catch(e){out=await ENG.stt(data)}
+ return String(out&&out.text||'').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim()}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const simil=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.length)};
 function pronScore(target,heard){
@@ -654,7 +705,7 @@ function renderTop(){
 function applyLang(){
  document.documentElement.lang=LANG;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- $('tTrL').textContent=t('showTr');$('tSpkL').textContent=t('setAuto').replace(/ automatisk| automatically/,'');$('vcB').textContent=t('voiceBtn');$('vcS').textContent=spaceUp?t('voiceSub'):t('voiceNeed');$('tBeta').textContent=t('talkBeta');$('tIn').placeholder=t('talkPh');$('dNo').textContent=t('cancel');
+ $('tTrL').textContent=t('showTr');$('tSpkL').textContent=t('setAuto').replace(/ automatisk| automatically/,'');$('vcB').textContent=t('voiceBtn');$('vcS').textContent=engReady()?t('voiceSub'):ENG.loading?t('dlT')+' '+ENG.pct+'%':P.models?t('voiceSub'):t('voiceNeed');$('tBeta').textContent=t('talkBeta');$('tIn').placeholder=t('talkPh');$('dNo').textContent=t('cancel');
  $('tScen').innerHTML=SCEN().map(s=>`<option value="${s.v}">${esc(s.t)}</option>`).join('');$('tScen').value=T.scen;
  $('lClose').setAttribute('aria-label','Luk');$('shClose').setAttribute('aria-label','Luk');$('tSend').setAttribute('aria-label','Send');
 }
@@ -686,7 +737,7 @@ let LS=null;
 const multi=it=>strip(it.fo).split(' ').length>=2;
 function kindFor(it,s){
  const m=multi(it),o=[];
- const au=hasAudio(it.fo),sp=m&&spaceUp&&canRec()&&!(LS&&LS.noSpeak); /* udtaletjek kun på sætninger – talegenkendelse af enkeltord er for usikker */
+ const au=hasAudio(it.fo),sp=m&&!!ENG.stt&&canRec()&&!(LS&&LS.noSpeak); /* udtaletjek kun på sætninger – talegenkendelse af enkeltord er for usikker */
  if(s<1.5){o.push('mc','mc');if(it.pron)o.push('pron','pron');if(au)o.push('listen')}
  else if(s<6){o.push('mcn');if(m)o.push('tiles','tiles');else o.push('mc');if(it.pron)o.push('pron');if(au)o.push('listen','listen');if(sp)o.push('repeat','repeat')}
  else if(s<20){o.push('type',sp?'speak':'say');if(m)o.push('tiles');if(sp)o.push('repeat')}
@@ -714,7 +765,7 @@ function startReview(){
  if(items.length>=4)q.splice(Math.min(5,q.length),0,{k:'match',items:pick(items,4)});
  run({L:null,items,q,review:true});
 }
-function run(o){
+function run(o){if(P.models&&!engReady())loadEngines().catch(()=>{});
  const pool=[...new Map([...o.items,...(o.L?o.L.unit.L.flatMap(l=>l.w.map(w=>ITEMS[w[0]])):[]),...cardsArr().map(x=>itemOf(x.fo)).filter(Boolean)].map(x=>[x.fo,x])).values()];
  LS={...o,pool,q:o.q.slice(0,22),i:0,good:0,wrong:0,nN:0,okN:0,graded:new Set(),start:Date.now()};
  LS.total=LS.q.length;
@@ -754,7 +805,7 @@ function wireOpts(B,e,onPick){B.querySelectorAll('.opt').forEach(b=>b.onclick=()
 function showEx(){
  bar();const e=LS.q[LS.i],B=$('lBody');LS.ans=null;e.res=null;e.t0=Date.now();
  if(e.k==='listen'&&!hasAudio(e.it.fo))e.k='mc';
- if((e.k==='repeat'||e.k==='speak')&&!(spaceUp&&canRec()&&!LS.noSpeak))e.k=e.k==='repeat'?'mcn':'say';
+ if((e.k==='repeat'||e.k==='speak')&&!(ENG.stt&&canRec()&&!LS.noSpeak))e.k=e.k==='repeat'?'mcn':'say';
  if(e.k==='tiles'&&!multi(e.it))e.k='mcn';
  const it=e.it;
  if(e.k==='intro'){
@@ -1006,6 +1057,15 @@ $('tLevel').onchange=()=>{P.level=$('tLevel').value;save()};
 $('tScen').onchange=()=>{const v=$('tScen').value;if(T.msgs.length)ask(t('newTalkQ'),t('newTalkP'),()=>{T={scen:v,msgs:[],sugg:[]};saveT();renderTalk()},()=>{$('tScen').value=T.scen});else{T.scen=v;saveT();renderTalk()}};
 function openTalk(ui){const v='u'+ui;show('Talk');if(T.scen!==v){const go=()=>{T={scen:v,msgs:[],sugg:[]};$('tScen').value=v;saveT();renderTalk()};if(T.msgs.length)ask(t('newTalkQ'),t('newTalkP'),go);else go()}}
 
+/* ================= hent Sóljas stemme ================= */
+function dlHtml(){
+ const st=engReady()?t('spaceUp'):ENG.loading?t('dlT'):ENG.err?t('dlFail'):P.models?t('dlCached'):t('spaceDown');
+ return `<div class="osbox" style="margin-top:6px"><p class="lead" style="margin:0 0 10px">${t('spaceHelp')}</p>
+  ${engReady()?'':`<div class="cov" style="height:12px;margin-bottom:8px"><i data-engpct style="width:${ENG.pct}%"></i></div>`}
+  <div class="hrow" style="align-items:center;margin-top:0">${engReady()?'':`<button class="btn sm" id="dlBtn" ${ENG.loading?'disabled':''}>${ENG.loading?`<span data-engtxt>${ENG.pct}%</span>`:t('spaceTest')}</button>`}<span class="lead" style="margin:0">${st}</span></div></div>`}
+function wireDl(){const b=$('dlBtn');if(b)b.onclick=()=>{b.disabled=true;b.innerHTML=`<span data-engtxt>${ENG.pct}%</span>`;loadEngines().then(()=>{if(!$('sheet').hidden&&$('dlBtn'))openVoiceDl()}).catch(()=>{if(!$('sheet').hidden)openVoiceDl()})}}
+function openVoiceDl(){openSheet(t('setSpace'),dlHtml());wireDl()}
+
 /* ================= stemmesamtale ================= */
 function vcSet(st,txt){VC.state=st;$('voice').dataset.st=st;$('vcStatus').textContent=txt||'';$('vcMicL').textContent=st==='listening'?t('stopT'):(LANG==='en'?'Talk':'Tal')}
 function lastPal(){for(let i=T.msgs.length-1;i>=0;i--)if(T.msgs[i].role==='pal')return T.msgs[i];return null}
@@ -1037,7 +1097,7 @@ async function vcOpen(){
  const sc=SCEN().find(x=>x.v===T.scen)||SCEN()[0];$('vcScen').textContent=sc.t+' · '+$('tLevel').value;
  $('vcAva').innerHTML=SOLJA(120);['vcRepL','vcSlowL','vcTrL','vcEndL'].forEach((id,i)=>$(id).textContent=[t('repeat'),t('slowT'),t('trans'),t('endT')][i]);$('vcTrI').textContent=LANG==='en'?'EN':'DA';
  VC.on=true;VC.retry=0;$('voice').hidden=false;vcRender();
- if(!spaceUp){vcSet('thinking',t('waking'));const ok=await wakeSpace();if(!VC.on)return;if(!ok){vcSet('idle',t('voiceNeed'));return}applyLang()}
+ if(!engReady()){if(!P.models){vcClose();openVoiceDl();return}vcSet('thinking',t('waking'));try{await loadEngines()}catch(e){if(VC.on)vcSet('idle',t('dlFail'));return}if(!VC.on)return}
  if(!lastPal()){vcSet('thinking',t('solThinking'));await talkTurn(null)}else vcSpeak();
 }
 function vcClose(){VC.on=false;stopAudio();if(REC)REC.stop();$('voice').hidden=true;vcSet('idle','');renderTalk()}
@@ -1090,16 +1150,14 @@ function openSettings(){
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
  <label class="tog" style="margin-top:10px"><input type="checkbox" id="sUnlock">${t('setUnlock')}</label>
  <label class="tog" style="margin-top:12px"><input type="checkbox" id="sAuto">${t('setAuto')}</label>
- <label class="f">${t('setSpace')}</label><p class="lead" style="margin-bottom:6px">${t('spaceHelp')}</p>
- <input type="url" id="sSpace" placeholder="${DEF_SPACE}" autocapitalize="off" spellcheck="false"><div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sSpTest">${t('spaceTest')}</button><span class="lead" id="sSpSt" style="margin:0">${spaceUp?t('spaceUp'):t('spaceDown')}</span></div>
+ <label class="f">${t('setSpace')}</label>${dlHtml()}
  <label class="f">${t('backup')}</label><div class="hrow"><button class="btn sm" id="sCopy">${t('copy')}</button><button class="btn sm ghost" id="sRestore">${t('restore')}</button></div>
  <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
  <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
  ${methodHtml()}`);
  const si=$('sInst');if(si)si.onclick=openInstall;
  $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
- $('sSpace').value=P.space||'';$('sSpace').onchange=e=>{P.space=e.target.value.trim();save();spaceUp=false};
- $('sSpTest').onclick=async()=>{$('sSpSt').textContent='…';const ok=await wakeSpace(()=>{$('sSpSt').textContent=t('waking')});$('sSpSt').textContent=ok?t('spaceUp'):t('spaceDown');applyLang()};$('sGoal').value=String(P.goal);$('sRet').value=String(P.ret);$('sUnlock').checked=!!P.unlockAll;
+ wireDl();
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
  $('sGoal').onchange=e=>{P.goal=+e.target.value;save();renderTop()};
  $('sRet').onchange=e=>{P.ret=+e.target.value;save()};
@@ -1169,7 +1227,7 @@ function refresh(){renderTop();if(VIEW==='Learn')renderLearn();else if(VIEW==='R
 
 applyLang();refresh();
 if(!P.lang)onboarding();
-pingSpace(8000).then(ok=>{if(ok){applyLang();refresh()}});
+if(P.models)setTimeout(()=>loadEngines().catch(()=>{}),1500);
 }
 </script>
 </body>
