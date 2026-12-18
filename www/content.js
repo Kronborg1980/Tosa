@@ -311,6 +311,70 @@ units: [
   tip:['"Stødd" = størrelse. "Royna" = prøve.','"Stødd" = size. "Royna" = try.'],
   w:[['Hvørja stødd brúkar tú?','Hvilken størrelse bruger du?','What size do you take?','KVØR-ja STØD BRUU-kar tuu'],['Tú kanst royna tað har','Du kan prøve det der','You can try it on over there','tuu kanst ROI-na tea HEAR'],['Tað er ein góð gáva','Det er en god gave','That\'s a nice gift','tea eer ain GOU GOA-va'],['Tað verður fimmti krónur','Det bliver halvtreds kroner','That\'ll be fifty krónur','tea VER-ur FIM-ti KROU-nur'],['Vilt tú hava kvittan?','Vil du have en kvittering?','Would you like a receipt?','vilt tuu HEA-va KVIT-tan'],['Takk fyri og góða ferð!','Tak og god rejse!','Thank you and have a good trip!','tahk FEE-ri o GOU-a FEER']]}
 ]}
+,
+{work:true, role:'all', level:2, c:'#5f3dc4', sh:'#3f2687', t:['Small talk med gæsten','Small talk with guests'], d:['Niveau 2 · Hvor kommer I fra, turen og vejret','Level 2 · Where from, the trip and the weather'],
+ scen:'ROLEPLAY: you are a friendly Faroese guest on MS Norröna chatting with a staff member (the learner) about where you are from, your trip and the weather', L:[
+ {t:['Hvor kommer I fra?','Where are you from?'],
+  tip:['Et lille spørgsmål til gæsten gør en stor forskel. "Tit" = I (flere personer).','A small question to the guest makes a big difference. "Tit" = you (several people).'],
+  w:[['Hvaðani eru tit?','Hvor er I fra?','Where are you from?','KVEA-a-ni EE-ru teet'],['Eru tit í frítíð?','Er I på ferie?','Are you on holiday?','EE-ru teet uj FRUJ-tuj'],['Hevur ferðin verið góð?','Har turen været god?','Has the trip been good?','HEE-vur FEE-rin VEE-ri GOU'],['Hvussu leingi verða tit í Føroyum?','Hvor længe bliver I på Færøerne?','How long are you staying in the Faroes?','KVUSS-u LAIN-chi VER-a teet uj FØ-roi-yun'],['Hava tit verið í Føroyum áður?','Har I været på Færøerne før?','Have you been to the Faroes before?','HEA-va teet VEE-ri uj FØ-roi-yun OA-vur'],['Eg arbeiði her umborð','Jeg arbejder her om bord','I work here on board','ee AR-bai-ji heer UM-bor']]},
+ {t:['Vejret og turen','The weather and the trip'],
+  tip:['Vejret er altid et godt emne på Færøerne – og på færgen.','The weather is always a good topic in the Faroes – and on the ferry.'],
+  w:[['Veðrið er gott í dag','Vejret er godt i dag','The weather is good today','VEG-ri eer GOHT uj DEA'],['Sjógvurin er stillur í dag','Havet er roligt i dag','The sea is calm today','SHEG-vu-rin eer STID-lur uj DEA'],['Tað blæsur nógv í dag','Det blæser meget i dag','It\'s very windy today','tea BLEA-sur NEGV uj DEA'],['Njót ferðina!','Nyd turen!','Enjoy the trip!','NJOUT FEE-ri-na'],['Tað var hugnaligt at tosa við teg','Det var hyggeligt at snakke med dig','It was nice talking to you','tea vear HUG-na-lit at TOO-sa vee TEE'],['Hav tað gott!','Ha\' det godt!','Take care!','heav tea GOHT']]}
+]},
+
+{work:true, role:'all', level:2, c:'#0c8599', sh:'#075e6b', t:['Vis vej og sig tider','Directions and times'], d:['Niveau 2 · Dæk, elevator, trappe og ankomsttider','Level 2 · Decks, lift, stairs and arrival times'],
+ scen:'ROLEPLAY: you are a Faroese passenger on MS Norröna asking the staff member (the learner) where things are on the ship and when you arrive in Tórshavn', L:[
+ {t:['Vis vej','Show the way'],
+  tip:['Bydeform: <b>tak</b> (tag), <b>gakk</b> (gå), <b>fylg</b> (følg) – korte og venlige.','Imperatives: <b>tak</b> (take), <b>gakk</b> (go), <b>fylg</b> (follow) – short and friendly.'],
+  w:[['Vesið er beint fram til vinstru','Toilettet er ligeud til venstre','The toilet is straight ahead on the left','VEE-si eer baint FRAM til VINS-tru'],['Tað er á dekki fimm','Det er på dæk 5','It\'s on deck five','tea eer oa DEH-chi FIMM'],['Tak lyftuna upp','Tag elevatoren op','Take the lift up','teak LIF-tu-na UPP'],['Gakk niður trappuna','Gå ned ad trappen','Go down the stairs','gakk NEE-vur TRAP-pu-na'],['Eg skal vísa tær vegin','Jeg skal vise dig vejen','I\'ll show you the way','ee skeal VUJ-sa tear VEE-in'],['Fylg við mær','Følg med mig','Follow me','filg vee MEAR']]},
+ {t:['Tider','Times'],
+  tip:['"Til Tórshavnar" – stednavne får ofte en endelse efter "til".','"Til Tórshavnar" – place names often get an ending after "til".'],
+  w:[['Vit koma til Tórshavnar klokkan tíggju','Vi ankommer til Tórshavn kl. 10','We arrive in Tórshavn at ten','veet KOO-ma til TOURS-hau-nar KLOH-kan TUDJ-u'],['Skipið fer klokkan átta','Skibet sejler kl. 8','The ship leaves at eight','SHEE-pi feer KLOH-kan OH-ta'],['Um tveir tímar','Om to timer','In two hours','um TVAIR TUJ-mar'],['Í morgin um morgunin','I morgen tidlig','Tomorrow morning','uj MOR-in um MOR-u-nin'],['Matstovan opnar klokkan sjey','Restauranten åbner kl. 7','The restaurant opens at seven','MEA-stoo-van OP-nar KLOH-kan SHEI'],['Hon letur aftur klokkan tíggju','Den lukker kl. 10','It closes at ten','hoon LEE-tur AF-tur KLOH-kan TUDJ-u']]}
+]},
+
+{work:true, role:'all', level:2, c:'#a61e4d', sh:'#701233', t:['Problemer og klager','Problems and complaints'], d:['Niveau 2 · Lyt, beklag og løs det','Level 2 · Listen, apologise and fix it'],
+ scen:'ROLEPLAY: you are a slightly annoyed Faroese guest on MS Norröna or at Hotel Hafnia with a small problem (cold food, cabin not cleaned, long wait). The learner is the staff member who must listen, apologise and solve it. Become friendly when they handle it well', L:[
+ {t:['Lyt og beklag','Listen and apologise'],
+  tip:['Rækkefølgen ved en klage: spørg, beklag, løs. "Orsaka" virker altid.','The order for a complaint: ask, apologise, fix. "Orsaka" always works.'],
+  w:[['Hvat er galið?','Hvad er der galt?','What\'s wrong?','kveat eer GEA-li'],['Tað er leiðinligt at hoyra','Det er kedeligt at høre','I\'m sorry to hear that','tea eer LAI-in-lit at HOI-ra'],['Orsaka, tað er mín feilur','Undskyld, det er min fejl','Sorry, that\'s my mistake','OR-sa-ka tea eer MUJN FAI-lur'],['Eg loysi tað beinanvegin','Jeg ordner det med det samme','I\'ll fix it right away','ee LOI-si tea BAI-nan-vee-in'],['Eg skal kalla á ein starvsfelaga','Jeg henter en kollega','I\'ll get a colleague','ee skeal KAD-la oa ain STARVS-fee-la-a'],['Vit fáa tað í lag','Vi får det ordnet','We\'ll sort it out','veet FOA-a tea uj LEAG']]},
+ {t:['Løs det','Fix it'],
+  tip:['Afslut altid med at tjekke, at gæsten er tilfreds.','Always finish by checking that the guest is happy.'],
+  w:[['Gott, at tú sigur frá','Godt at du siger det','Good that you let us know','goht at tuu SEE-yur FROA'],['Eg skilji','Jeg forstår','I understand','ee SHIL-yi'],['Tað tekur um tíggju minuttir','Det tager omkring ti minutter','It takes about ten minutes','tea TEE-kur um TUDJ-u mi-NUT-tir'],['Vit hava ikki fleiri','Vi har ikke flere','We have no more','veet HEA-va IH-chi FLAI-ri'],['Takk fyri, at tú bíðaði','Tak fordi du ventede','Thanks for waiting','tahk FEE-ri at tuu BUJ-a-i'],['Ert tú nøgdur nú?','Er du tilfreds nu?','Are you happy with it now?','ert tuu NØG-dur NUU']]}
+]},
+
+{work:true, role:'waiter', level:2, c:'#e8590c', sh:'#a63c05', t:['Menuen','The menu'], d:['Niveau 2 · Retter, drikkevarer og særlige ønsker','Level 2 · Dishes, drinks and special requests'],
+ scen:'ROLEPLAY: you are a Faroese guest in the restaurant asking the waiter (the learner) about the menu: starters, fish, lamb, dessert, wine and allergies', L:[
+ {t:['Retter','Dishes'],
+  tip:['"Rættur" = ret. Forrættur, høvuðsrættur og eftirmatur = forret, hovedret og dessert.','"Rættur" = dish. Forrættur, høvuðsrættur, eftirmatur = starter, main, dessert.'],
+  w:[['forrættur','forret','starter','FOR-rat-tur'],['høvuðsrættur','hovedret','main course','HØ-vus-rat-tur'],['eftirmatur','dessert','dessert','EF-tir-mea-tur'],['suppa','suppe','soup','SUP-pa'],['laksur','laks','salmon','LAK-sur'],['toskur','torsk','cod','TOS-kur'],['seyðakjøt','fårekød','lamb / mutton','SEI-ja-chøt'],['salat','salat','salad','sa-LEAT']]},
+ {t:['Drikkevarer','Drinks'],
+  tip:['Vín er intetkøn: eitt glas av hvítvíni.','Vín (wine) is neuter: eitt glas av hvítvíni.'],
+  w:[['hvítvín','hvidvin','white wine','KVUJT-vujn'],['reyðvín','rødvin','red wine','REI-vujn'],['sodavatn','sodavand','soft drink','SOO-da-vahtn'],['djús','juice','juice','djuus'],['Eitt glas av vatni','Et glas vand','A glass of water','aiht GLEAS av VAHT-ni'],['te við mjólk','te med mælk','tea with milk','TEE vee MJÖLK']]},
+ {t:['Særlige ønsker','Special requests'],
+  tip:['Spørg altid om allergier, før du anbefaler en ret.','Always ask about allergies before you recommend a dish.'],
+  w:[['Hvussu vilt tú hava kjøtið?','Hvordan vil du have kødet?','How would you like the meat?','KVUSS-u vilt tuu HEA-va CHØ-ti'],['Tað er sterkt','Det er stærkt','It\'s spicy','tea eer STERKT'],['Vilt tú hava breyð afturat?','Vil du have brød til?','Would you like bread with it?','vilt tuu HEA-va BREI AF-tu-reat'],['Hesin rætturin er vegetariskur','Denne ret er vegetarisk','This dish is vegetarian','HEE-sin RAH-tu-rin eer ve-ge-TEA-ris-kur'],['Tað er uttan gluten','Det er uden gluten','It\'s gluten-free','tea eer UT-tan GLUU-ten'],['Her er barnamatseðilin','Her er børnemenuen','Here is the children\'s menu','heer eer BAD-na-mea-see-lin']]}
+]},
+
+{work:true, role:'clean', level:2, c:'#2f9e44', sh:'#1f6e2f', t:['Rengøring 2','Housekeeping 2'], d:['Niveau 2 · Hittegods, affald og aftaler','Level 2 · Lost property, rubbish and arrangements'],
+ scen:'ROLEPLAY: you are a Faroese guest returning to your cabin on MS Norröna while housekeeping (the learner) is finishing. You have forgotten something in the cabin', L:[
+ {t:['I kahytten','In the cabin'],
+  tip:['"Kann eg koma inn?" – spørg altid, før du går ind.','"Kann eg koma inn?" – always ask before you go in.'],
+  w:[['Kann eg koma inn?','Må jeg komme ind?','May I come in?','kann ee KOO-ma IN'],['Tað er reint','Det er rent','It\'s clean','tea eer RAINT'],['Skal eg tøma ruskspannin?','Skal jeg tømme skraldespanden?','Shall I empty the bin?','skeal ee TØ-ma RUSK-span-nin'],['Eg komi aftur um ein tíma','Jeg kommer igen om en time','I\'ll come back in an hour','ee KOO-mi AF-tur um ain TUJ-ma'],['Hevur tú gloymt nakað?','Har du glemt noget?','Have you forgotten something?','HEE-vur tuu GLOIMT NEA-ka'],['Vit hava funnið hetta','Vi har fundet det her','We found this','veet HEA-va FUN-ni HEH-ta']]}
+]},
+
+{work:true, role:'reception', level:2, c:'#d9480f', sh:'#9c3209', t:['Reception 2','Reception 2'], d:['Niveau 2 · Ventetid, bagage og ekstra ønsker','Level 2 · Waiting, luggage and extra requests'],
+ scen:'ROLEPLAY: you are a Faroese guest arriving early at Hotel Brandan in Tórshavn. Your room is not ready yet. The learner is the receptionist', L:[
+ {t:['Når værelset ikke er klar','When the room isn\'t ready'],
+  tip:['"Við í prísinum" = med i prisen (inkluderet).','"Við í prísinum" = included in the price.'],
+  w:[['Herbergið er ikki klárt enn','Værelset er ikke klar endnu','The room isn\'t ready yet','HER-ber-chi eer IH-chi KLOART ENN'],['Tú kanst seta taskuna her','Du kan stille tasken her','You can leave your bag here','tuu kanst SEE-ta TAS-ku-na HEER'],['Vilt tú hava eitt annað herbergi?','Vil du have et andet værelse?','Would you like another room?','vilt tuu HEA-va aiht AN-na HER-ber-chi'],['Morgunmaturin er við í prísinum','Morgenmaden er inkluderet','Breakfast is included','MOR-un-mea-tu-rin eer VEE uj PRUJ-si-nun'],['Takk fyri, at tú bíðaði','Tak fordi du ventede','Thanks for waiting','tahk FEE-ri at tuu BUJ-a-i'],['Vælkomin á Hotel Brandan','Velkommen til Hotel Brandan','Welcome to Hotel Brandan','VEAL-koo-min oa ho-TEL BRAN-dan']]}
+]},
+
+{work:true, role:'shop', level:2, c:'#9c36b5', sh:'#6c2580', t:['Butik 2','Shop 2'], d:['Niveau 2 · Færøske varer og bytte','Level 2 · Faroese products and exchanges'],
+ scen:'ROLEPLAY: you are a tourist-friendly Faroese customer in the shop on MS Norröna asking about Faroese wool sweaters and whether you can exchange them. The learner is the shop assistant', L:[
+ {t:['Færøske varer','Faroese products'],
+  tip:['"Troyggja" = trøje. En færøsk troyggja er en populær gave.','"Troyggja" = sweater. A Faroese sweater is a popular gift.'],
+  w:[['Hetta er gjørt í Føroyum','Det er lavet på Færøerne','This is made in the Faroes','HEH-ta eer CHØRT uj FØ-roi-yun'],['Ullin er úr Føroyum','Ulden er fra Færøerne','The wool is from the Faroes','UD-lin eer uur FØ-roi-yun'],['Ein føroysk troyggja','En færøsk trøje','A Faroese sweater','ain FØ-roisk TROI-dja'],['Tú kanst býta tað innan fjúrtan dagar','Du kan bytte det inden 14 dage','You can exchange it within 14 days','tuu kanst BUJ-ta tea IN-nan FJÜR-tan DEA-var'],['Tað er ein góð gáva','Det er en god gave','That\'s a nice gift','tea eer ain GOU GOA-va'],['Kann eg pakka tað inn?','Skal jeg pakke det ind?','Shall I gift-wrap it?','kann ee PAH-ka tea IN']]}
+]}
 
 ],
 
