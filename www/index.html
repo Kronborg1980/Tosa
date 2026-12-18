@@ -429,7 +429,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  forecast:'Gentagelser de næste 7 dage',fcP:'Planlagt af FSRS-algoritmen, så du gentager lige før du glemmer.',activity:'Aktivitet – sidste 4 uger',acc30:p=>'Præcision sidste 30 dage: '+p+'%',
  wordList:n=>n+' ord og sætninger',dueNow:'NU',inDays:n=>n===1?'i morgen':'om '+n+' d',noWords:'Ingen ord endnu',noWordsP:'Gennemfør en lektion, så samles dine ord her og gentages med spaced repetition.',
  days:['søn','man','tir','ons','tor','fre','lør'],today:'i dag',
- setLang:'Sprog i appen',setGoal:'Dagens mål (XP)',setRet:'Mål for hukommelse',retHelp:'Højere = flere gentagelser, men du husker mere. 90% er det mest effektive.',
+ setLang:'Sprog i appen',setTheme:'Udseende',thAuto:'Automatisk (som telefonen)',thLight:'Lys',thDark:'Mørk',setGoal:'Dagens mål (XP)',setRet:'Mål for hukommelse',retHelp:'Højere = flere gentagelser, men du husker mere. 90% er det mest effektive.',
  setUnlock:'Lås alle lektioner op',setVoice:'Færøsk stemme',voiceYes:'Fundet på enheden – du kan lytte til ordene.',voiceNo:'Ingen færøsk stemme på enheden. Brug udtale-guiden i hver lektion.',
  backup:'Backup',copy:'Kopiér backup',copied:'Kopieret!',restore:'Gendan fra backup',restoreOk:'Gendannet!',restoreBad:'Ugyldig backup',pasteHere:'Indsæt backup her …',
  reset:'Nulstil alt fremskridt',resetQ:'Nulstil alt?',resetP:'Alle ord, XP og streaks slettes.',method:'Sådan lærer Tosa dig færøsk',
@@ -478,7 +478,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  forecast:'Reviews in the next 7 days',fcP:'Scheduled by the FSRS algorithm so you review just before you forget.',activity:'Activity – last 4 weeks',acc30:p=>'Accuracy last 30 days: '+p+'%',
  wordList:n=>n+' words and phrases',dueNow:'NOW',inDays:n=>n===1?'tomorrow':'in '+n+'d',noWords:'No words yet',noWordsP:'Finish a lesson and your words collect here for spaced repetition.',
  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],today:'today',
- setLang:'App language',setGoal:'Daily goal (XP)',setRet:'Memory target',retHelp:'Higher = more reviews but you remember more. 90% is the most efficient.',
+ setLang:'App language',setTheme:'Appearance',thAuto:'Automatic (like your phone)',thLight:'Light',thDark:'Dark',setGoal:'Daily goal (XP)',setRet:'Memory target',retHelp:'Higher = more reviews but you remember more. 90% is the most efficient.',
  setUnlock:'Unlock all lessons',setVoice:'Faroese voice',voiceYes:'Found on this device – you can listen to words.',voiceNo:'No Faroese voice on this device. Use the pronunciation guide in each lesson.',
  backup:'Backup',copy:'Copy backup',copied:'Copied!',restore:'Restore from backup',restoreOk:'Restored!',restoreBad:'Invalid backup',pasteHere:'Paste backup here …',
  reset:'Reset all progress',resetQ:'Reset everything?',resetP:'All words, XP and streaks will be deleted.',method:'How Tosa teaches you Faroese',
@@ -1318,6 +1318,7 @@ function openSettings(){
  ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:14px">${t('instSet')}</button>`}
  <div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>
  <label class="f">${t('setRole')}</label><select id="sRole">${ROLES.map(r=>`<option value="${r.v}">${esc(LANG==='en'?r.en:r.da)}</option>`).join('')}</select>
+ <label class="f">${t('setTheme')}</label><select id="sTheme"><option value="auto">${t('thAuto')}</option><option value="light">${t('thLight')}</option><option value="dark">${t('thDark')}</option></select>
  <label class="f">${t('setLang')}</label><select id="sLang"><option value="da">Dansk</option><option value="en">English</option></select>
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
@@ -1332,6 +1333,7 @@ function openSettings(){
  $('sRole').value=P.role||'all';$('sRole').onchange=e=>setRole(e.target.value);
  $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
  wireDl();
+ $('sTheme').value=P.theme||'auto';$('sTheme').onchange=e=>{P.theme=e.target.value;save();applyTheme()};
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
  $('sGoal').onchange=e=>{P.goal=+e.target.value;save();renderTop()};
  $('sRet').onchange=e=>{P.ret=+e.target.value;save()};
@@ -1463,7 +1465,7 @@ const userDoc=()=>CLOUD.F.doc(CLOUD.db,'users',CLOUD.user.uid);
 async function cloudPull(){
  try{const snap=await CLOUD.F.getDoc(userDoc());
   if(snap.exists()){const d=snap.data(),remote=JSON.parse(d.p||'{}');
-   if((remote.updatedAt||0)>(P.updatedAt||0)){const keepLang=P.lang;P={...fresh(),...remote};if(!P.lang)P.lang=keepLang;LANG=P.lang||LANG;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}applyLang();refresh();toast(t('cloudNewer'));CLOUD.state='ok';accRefresh();return}}
+   if((remote.updatedAt||0)>(P.updatedAt||0)){const keepLang=P.lang;P={...fresh(),...remote};if(!P.lang)P.lang=keepLang;LANG=P.lang||LANG;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}applyTheme();applyLang();refresh();toast(t('cloudNewer'));CLOUD.state='ok';accRefresh();return}}
   cloudPush(true)}catch(e){console.error('pull',e);CLOUD.state='fail';accRefresh()}}
 function cloudPush(now){
  try{if(!CLOUD.user||!CLOUD.F)return}catch(e){return}clearTimeout(CLOUD.timer);
@@ -1489,6 +1491,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 function refresh(){renderTop();if(VIEW==='Learn')renderLearn();else if(VIEW==='Read')renderRead();else if(VIEW==='Talk')renderTalk();else renderStats()}
 
 applyLang();refresh();
+function applyTheme(){const th=P.theme;if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;else delete document.documentElement.dataset.theme}
+applyTheme();
 if(!P.lang)onboarding();
 if(P.models)setTimeout(()=>loadEngines().catch(()=>{}),1500);
 }
