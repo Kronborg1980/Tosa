@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "959433484707",
+    "project_id": "tosa-53bb9",
+    "storage_bucket": "tosa-53bb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:959433484707:android:1d78cfe7389ca5cd901216",
+        "android_client_info": {
+          "package_name": "dk.kronborg.tosa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "959433484707-ub2jgof6677j0b2q9p87ga4e868vvjnl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTV7tF_UpQqbXEZe2S8n7iapEnxiXUTbM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "959433484707-ub2jgof6677j0b2q9p87ga4e868vvjnl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
