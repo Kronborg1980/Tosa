@@ -98,6 +98,18 @@ nav button[aria-current=page]{color:var(--pri)}
 .intro .gl{font-size:20px;margin-top:16px;color:var(--mute);font-weight:800}
 .tipbox{background:light-dark(#fff6d6,#2e2610);border-radius:16px;padding:12px 14px;font-size:15px;text-align:left;margin-top:20px}
 .tipbox b{font-weight:900}
+.gold{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:light-dark(#fff6d6,#2e2610);border:2px solid light-dark(#f2d675,#5a4a14);border-bottom-width:4px;border-radius:18px;padding:12px 14px;margin:14px 0 4px;color:inherit;font:inherit;cursor:pointer}
+.gold .gi{font-size:26px;line-height:1;flex:none}
+.gold small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:light-dark(#8a6400,#e0b84a)}
+.gold b{display:block;font-size:16px;font-weight:900;margin:2px 0}
+.gold span{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.tcat{border-radius:14px;color:#fff;padding:8px 12px;font-weight:900;margin:18px 0 6px;font-size:15px}
+.tip{border-bottom:1px solid var(--line);padding:10px 2px}
+.tip b{display:block;font-weight:900;font-size:16px}
+.tip p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.tfo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tfo button{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px 4px 6px;font:inherit;font-size:14px;font-weight:800;color:inherit;cursor:pointer;text-align:left}
+.tfo button i{font-style:normal;font-weight:600;color:var(--mute)}
 .opts{display:grid;gap:10px}
 .opt{text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;min-height:56px}
 .opt[aria-pressed=true]{border-color:var(--sky);background:light-dark(#ddf0ff,#0f2a3d);color:light-dark(#0e5d99,#8fd0ff)}
@@ -395,7 +407,7 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 /* ================= sprog i brugerfladen ================= */
 const S={
 da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'Dage i træk',xp:'XP i alt',goal:'Dagens mål',settings:'Indstillinger',
- unit:'ENHED',start:'START',locked:'låst',talkNode:'Snak med Sólja',grammar:'Grammatik',review:n=>'Gentag '+n+' ord',practice:'Øv svageste ord',
+ unit:'ENHED',start:'START',locked:'låst',talkNode:'Snak med Sólja',grammar:'Grammatik',goldT:'Guldkorn',goldDay:'DAGENS GULDKORN',goldSub:'Små, praktiske råd om god service – og hvad du kan sige på færøsk.',goldMore:'Se alle guldkorn',review:n=>'Gentag '+n+' ord',practice:'Øv svageste ord',
  hiFirst:'Hey! Klar til din første lektion?',hiGoal:'Frálíkt! Dagens mål er nået',hiLeft:n=>n+' XP til dagens mål',
  hiStreak:n=>n+' dag'+(n>1?'e':'')+' i træk – hold den kørende',hiNoStreak:'Lidt hver dag slår meget en gang om ugen',
  newWord:'NYT ORD',newPhrase:'NY SÆTNING',meaning:'Hvad betyder det?',howSay:'Hvordan siger man det på færøsk?',howPron:'Hvordan udtales det?',
@@ -444,7 +456,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  setAuto:'Læs færøsk op automatisk',readAll:'Læs hele teksten op',stopT:'Stop',instHere:'Installér Tosa på din telefon',instOther:'Se guide til andre telefoner',
  tipT:'Tip'},
 en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'Day streak',xp:'Total XP',goal:'Daily goal',settings:'Settings',
- unit:'UNIT',start:'START',locked:'locked',talkNode:'Chat with Sólja',grammar:'Grammar',review:n=>'Review '+n+' words',practice:'Practise weakest words',
+ unit:'UNIT',start:'START',locked:'locked',talkNode:'Chat with Sólja',grammar:'Grammar',goldT:'Service tips',goldDay:'TIP OF THE DAY',goldSub:'Small, practical tips for great service – and what to say in Faroese.',goldMore:'See all tips',review:n=>'Review '+n+' words',practice:'Practise weakest words',
  hiFirst:'Hey! Ready for your first lesson?',hiGoal:'Frálíkt! Daily goal reached',hiLeft:n=>n+' XP to your daily goal',
  hiStreak:n=>n+' day'+(n>1?'s':'')+' in a row – keep it going',hiNoStreak:'A little every day beats a lot once a week',
  newWord:'NEW WORD',newPhrase:'NEW PHRASE',meaning:'What does it mean?',howSay:'How do you say it in Faroese?',howPron:'How is it pronounced?',
@@ -766,7 +778,7 @@ function renderLearn(){
  const firstOpen=w=>{const i=LESSONS.findIndex(L=>!!L.unit.work===w&&!isDone(L.id));return i<0?LESSONS.length:i};
  const curW=firstOpen(true),curG=firstOpen(false),secCur=L=>P.unlockAll?LESSONS.length:(L.unit.work?curW:curG),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
  let h=updBanner()+installBanner()+`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
-  <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}<button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`;
+  <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}<button class="btn sm ghost" id="goldBtn">⭐ ${t('goldT')}</button><button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`+goldCard();
  let k=0,num=0,lastWork=null;
  unitOrder().forEach(ui=>{const u=UNITS[ui];num++;
   if(!!u.work!==lastWork){lastWork=!!u.work;h+=`<div class="sechead"><b>${u.work?t('workH'):t('genH')}</b>${u.work?`<span>${esc(roleName(P.role||'all'))} · <button class="linkbtn" id="roleBtn" style="color:var(--pri)">${t('roleChange')}</button></span>`:''}</div>`}
@@ -780,7 +792,7 @@ function renderLearn(){
  });
  h+=`<p class="foot">Tosa · ${ALL.length} ${LANG==='en'?'words and phrases':'ord og sætninger'} · FSRS</p>`;
  $('learn').innerHTML=h;
- const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;const rb=$('roleBtn');if(rb)rb.onclick=openRole;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
+ const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;$('goldBtn').onclick=()=>openTips();const gc=$('goldCard');if(gc)gc.onclick=()=>openTips(gc.dataset.i);const rb=$('roleBtn');if(rb)rb.onclick=openRole;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
  $('learn').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,L=LESSONS[i];if(isDone(L.id)||i<=secCur(L))startLesson(L)});
  $('learn').querySelectorAll('[data-pim]').forEach(b=>b.onclick=()=>openPimList(+b.dataset.pim));
  $('learn').querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('locked'))openTalk(+b.dataset.talk)});
@@ -989,8 +1001,8 @@ function finish(){
  const graded=LS.graded.size,acc=LS.nN?Math.round(LS.okN/LS.nN*100):100;
  $('lBar').style.width='100%';
  $('lBody').innerHTML=`<div class="done">${PUFFIN(120)}<h2>${LS.wrong===0?t('perfect'):L?t('lessonDone'):t('reviewDone')}</h2><p style="color:var(--mute)">${streakNow()>before?t('streakNow',streakNow()):t('keepGoing')}</p>
- <div class="cards"><div class="sc"><small>XP</small><b>+${xp}</b></div><div class="sc g"><small>${t('accuracy')}</small><b>${acc}%</b></div><div class="sc b"><small>${t('words')}</small><b>${graded}</b></div></div></div>`;
- $('lFoot').className='lfoot';$('lFin').innerHTML='';const b=document.createElement('button');b.className='btn wide';b.textContent=t('cont');b.onclick=closeLesson;$('lFin').appendChild(b);
+ <div class="cards"><div class="sc"><small>XP</small><b>+${xp}</b></div><div class="sc g"><small>${t('accuracy')}</small><b>${acc}%</b></div><div class="sc b"><small>${t('words')}</small><b>${graded}</b></div></div>${tipBox()}</div>`;
+ wireSpk($('lBody'));$('lFoot').className='lfoot';$('lFin').innerHTML='';const b=document.createElement('button');b.className='btn wide';b.textContent=t('cont');b.onclick=closeLesson;$('lFin').appendChild(b);
 }
 function closeLesson(){$('lesson').hidden=true;LS=null;refresh()}
 $('lClose').onclick=()=>{if(LS&&LS.i>0&&LS.i<LS.q.length)ask(t('stopQ'),t('stopP'),closeLesson);else closeLesson()};
@@ -1261,6 +1273,21 @@ function methodHtml(){return `<details class="g" style="margin-top:18px"><summar
 /* ================= grammatik + indstillinger ================= */
 function openSheet(title,html){$('shTitle').textContent=title;$('shBody').innerHTML=html;$('sheet').hidden=false}
 $('shClose').onclick=()=>{$('sheet').hidden=true;refresh()};
+/* ================= guldkorn (servicetips) ================= */
+const TIPS=C.tips||[],TCATS=C.tipCats||[];
+function tipOfDay(){if(!TIPS.length)return -1;const n=Math.floor(Date.now()/864e5);return (n*7)%TIPS.length}
+function strip2(h){return String(h).replace(/<[^>]+>/g,'')}
+function goldCard(){const i=tipOfDay();if(i<0)return '';const x=TIPS[i];
+ return `<button class="gold" id="goldCard" data-i="${i}"><span class="gi">⭐</span><div><small>${t('goldDay')}</small><b>${esc(gl(x.t))}</b><span>${esc(strip2(gl(x.b)))}</span></div></button>`}
+function tipFo(x){return (x.fo||[]).length?`<div class="tfo">${x.fo.map(f=>{const it=ITEMS[f];return `<button ${hasAudio(f)?`data-say="${esc(f)}"`:''}>${hasAudio(f)?ICON.spk.replace(/24/g,'16'):''}${esc(f)}${it?` <i>${esc(glo(it))}</i>`:''}</button>`}).join('')}</div>`:''}
+function tipBox(){if(!TIPS.length)return '';const x=TIPS[Math.random()*TIPS.length|0];
+ return `<div class="tipbox"><b>⭐ ${esc(gl(x.t))}</b><br>${gl(x.b)}${tipFo(x)}</div>`}
+function openTips(hi){
+ openSheet('⭐ '+t('goldT'),`<p class="lead">${t('goldSub')}</p>`+TCATS.map(c=>{const list=TIPS.map((x,i)=>[x,i]).filter(([x])=>x.k===c.k);if(!list.length)return '';
+  return `<div class="tcat" style="background:${c.c}">${esc(gl(c.t))}</div>`+list.map(([x,i])=>`<div class="tip" id="tip${i}"${String(i)===String(hi)?' style="background:light-dark(#fff6d6,#2e2610);border-radius:12px;padding:10px"':''}><b>${esc(gl(x.t))}</b><p>${gl(x.b)}</p>${tipFo(x)}</div>`).join('')}).join(''));
+ wireSpk($('shBody'));
+ if(hi!=null){const el=$('tip'+hi);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),60)}
+}
 function openGrammar(){openSheet(t('grammar'),C.grammar.map((g,i)=>`<details class="g"${i===0?' open':''}><summary>${esc(gl(g.t))}</summary>${gl(g.b)}</details>`).join(''))}
 function openSettings(){
  openSheet(t('settings'),`
