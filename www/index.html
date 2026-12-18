@@ -277,6 +277,12 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 .upd div{flex:1;font-size:14px}.upd b{display:block;font-size:16px;font-weight:900}
 .upd .btn{background:#fff;color:var(--okd);box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:42px;padding:8px 14px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;z-index:40;max-width:90vw;text-align:center}
+/* arbejde */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 -8px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.sechead b{font:900 14px Nunito,system-ui,sans-serif;letter-spacing:.5px;color:var(--mute)}.sechead span{font-size:14px;font-weight:800}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px}
+.roles button{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:14px;padding:12px 8px;font-size:16px;font-weight:900}
+.roles button[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
 /* installér */
 .inst{display:flex;align-items:center;gap:12px;background:var(--pri);color:#fff;border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:14px}
 .inst div{flex:1;font-size:14px}.inst b{display:block;font-size:16px;font-weight:900}
@@ -415,7 +421,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  andT:'Android',andSteps:['Åbn adressen i <b>Chrome</b>.','Tryk på menuen <span class="kbd">⋮</span> øverst til højre.','Vælg <b>Installér app</b> (eller <b>Føj til startskærm</b>).','Tryk <b>Installér</b>. Tosa ligger nu blandt dine apps.'],
  apkT:'Android – som APK-fil',apkSteps:['Gå til <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> og åbn filen.','Tillad installation fra ukendte kilder, hvis telefonen spørger.'],
  instNote:'Dit fremskridt gemmes på telefonen. Skifter du telefon eller fra hjemmeside til app, så flyt det med <b>Backup</b> i indstillingerne.',instDone:'Tosa kører som installeret app.',
- instSet:'Installér som app',appLang:'SPROG I APPEN',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
+ instSet:'Installér som app',appLang:'SPROG I APPEN',workH:'TIL ARBEJDET',genH:'FÆRØSK FOR ALLE',workTag:'arbejde',roleChange:'skift job',roleQ:'HVAD ARBEJDER DU MED?',roleSub:'Appen starter med det, du skal sige på jobbet – på Norröna, Hotel Hafnia, Hotel Brandan og andre steder.',setRole:'Mit job',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
  voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
@@ -461,7 +467,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  andT:'Android',andSteps:['Open the address in <b>Chrome</b>.','Tap the menu <span class="kbd">⋮</span> in the top right.','Choose <b>Install app</b> (or <b>Add to Home screen</b>).','Tap <b>Install</b>. Tosa is now with your apps.'],
  apkT:'Android – as an APK file',apkSteps:['Go to <b>github.com/Kronborg1980/Tosa</b> → <b>Releases</b>.','Download <b>Tosa.apk</b> and open it.','Allow installing from unknown sources if your phone asks.'],
  instNote:'Your progress is saved on the phone. If you change phones, or move from the website to the app, bring it along with <b>Backup</b> in Settings.',instDone:'Tosa is running as an installed app.',
- instSet:'Install as app',appLang:'APP LANGUAGE',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
+ instSet:'Install as app',appLang:'APP LANGUAGE',workH:'FOR WORK',genH:'FAROESE FOR EVERYONE',workTag:'work',roleChange:'change job',roleQ:'WHAT IS YOUR JOB?',roleSub:'The app starts with what you need to say at work – on Norröna, at Hotel Hafnia, Hotel Brandan and elsewhere.',setRole:'My job',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
  voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
@@ -498,8 +504,15 @@ const SOLJA=(n=64)=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hi
 /* ================= indhold ================= */
 const C=window.TOSA;
 const UNITS=C.units;
-const LESSONS=[];UNITS.forEach((u,ui)=>u.L.forEach((l,li)=>LESSONS.push({id:`u${ui}l${li}`,ui,li,unit:u,...l})));
-const ITEMS={};LESSONS.forEach(l=>l.w.forEach(w=>{if(!ITEMS[w[0]])ITEMS[w[0]]={fo:w[0],da:w[1],en:w[2],pr:w[3],lid:l.id,pron:!!l.unit.pron}}));
+const ALL_LESSONS=[];UNITS.forEach((u,ui)=>u.L.forEach((l,li)=>ALL_LESSONS.push({id:`u${ui}l${li}`,ui,li,unit:u,...l})));
+/* roller i servicefaget – arbejdsenhederne for ens rolle kommer først */
+const ROLES=[{v:'all',da:'Flere / alle',en:'Several / all'},{v:'waiter',da:'Tjener',en:'Waiter'},{v:'bar',da:'Bartender',en:'Bartender'},{v:'clean',da:'Rengøring',en:'Housekeeping'},{v:'reception',da:'Reception',en:'Reception'},{v:'shop',da:'Butik',en:'Shop'}];
+const roleName=v=>{const r=ROLES.find(x=>x.v===v)||ROLES[0];return LANG==='en'?r.en:r.da};
+function unitOrder(){const r=(typeof P!=='undefined'&&P.role)||'all',w=[],g=[];
+ UNITS.forEach((u,i)=>{if(u.work){if(u.role==='all'||r==='all'||u.role===r)w.push(i)}else g.push(i)});return w.concat(g)}
+const LESSONS=[];
+function buildLessons(){LESSONS.length=0;unitOrder().forEach(ui=>UNITS[ui].L.forEach((l,li)=>LESSONS.push(ALL_LESSONS.find(x=>x.ui===ui&&x.li===li))))}
+const ITEMS={};ALL_LESSONS.forEach(l=>l.w.forEach(w=>{if(!ITEMS[w[0]])ITEMS[w[0]]={fo:w[0],da:w[1],en:w[2],pr:w[3],lid:l.id,pron:!!l.unit.pron}}));
 const ALL=Object.values(ITEMS);
 const itemOf=fo=>ITEMS[fo]||(P.cards[fo]&&P.cards[fo].x?{fo,...P.cards[fo].x}:null);
 const glo=it=>it?(it[LANG]||it.da||it.en||''):'';
@@ -511,6 +524,7 @@ const fresh=()=>({lang:'',goal:30,ret:.9,unlockAll:false,xp:0,streak:0,lastDay:'
 let P=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.xp==='number')P={...fresh(),...s}}catch(e){}
 if(P.lang)LANG=P.lang;
+buildLessons();
 function save(){P.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(typeof cloudPush==='function')cloudPush()}
 function addXP(n){const d=day();if(P.today.day!==d)P.today={day:d,xp:0};P.today.xp+=n;P.xp+=n;
  if(P.lastDay!==d){P.streak=P.lastDay===day(1)?P.streak+1:1;P.lastDay=d}}
@@ -733,13 +747,15 @@ function applyLang(){
 /* ================= læringssti ================= */
 const OFF=[0,56,84,56,0,-56,-84,-56];
 function renderLearn(){
- const cur=P.unlockAll?LESSONS.length:unlockedIdx(),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
+ const firstOpen=w=>{const i=LESSONS.findIndex(L=>!!L.unit.work===w&&!isDone(L.id));return i<0?LESSONS.length:i};
+ const curW=firstOpen(true),curG=firstOpen(false),secCur=L=>P.unlockAll?LESSONS.length:(L.unit.work?curW:curG),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
  let h=updBanner()+installBanner()+`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
   <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}<button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`;
- let k=0;
- UNITS.forEach((u,ui)=>{
-  h+=`<div class="unit" style="background:${u.c}"><small>${t('unit')} ${ui+1}</small><b>${esc(gl(u.t))}</b><p>${esc(gl(u.d))}</p></div><div class="path">`;
-  u.L.forEach((l,li)=>{const idx=LESSONS.findIndex(x=>x.ui===ui&&x.li===li),L=LESSONS[idx];
+ let k=0,num=0,lastWork=null;
+ unitOrder().forEach(ui=>{const u=UNITS[ui];num++;
+  if(!!u.work!==lastWork){lastWork=!!u.work;h+=`<div class="sechead"><b>${u.work?t('workH'):t('genH')}</b>${u.work?`<span>${esc(roleName(P.role||'all'))} · <button class="linkbtn" id="roleBtn" style="color:var(--pri)">${t('roleChange')}</button></span>`:''}</div>`}
+  h+=`<div class="unit" style="background:${u.c}"><small>${t('unit')} ${num}${u.work?' · '+t('workTag'):''}</small><b>${esc(gl(u.t))}</b><p>${esc(gl(u.d))}</p></div><div class="path">`;
+  u.L.forEach((l,li)=>{const idx=LESSONS.findIndex(x=>x.ui===ui&&x.li===li),L=LESSONS[idx],cur=secCur(L);
    const st=isDone(L.id)?'done':idx===cur?'cur':idx<cur?'done':'locked';
    h+=`<div class="step" style="transform:translateX(${OFF[k++%8]}px)"><button class="node ${st}" data-l="${idx}" style="background:${u.c};box-shadow:0 6px 0 ${u.sh}" aria-label="${esc(gl(L.t))}${st==='locked'?' ('+t('locked')+')':''}">${st==='cur'?`<span class="bubble">${t('start')}</span>`:''}${st==='done'?ICON.check:st==='locked'?ICON.lock:ICON.star}</button><div class="nlabel">${esc(gl(L.t))}</div></div>`});
   const allDone=P.unlockAll||u.L.every((l,li)=>isDone(`u${ui}l${li}`));
@@ -747,8 +763,8 @@ function renderLearn(){
  });
  h+=`<p class="foot">Tosa · ${ALL.length} ${LANG==='en'?'words and phrases':'ord og sætninger'} · FSRS</p>`;
  $('learn').innerHTML=h;
- const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
- $('learn').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i<=cur)startLesson(LESSONS[i])});
+ const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;const rb=$('roleBtn');if(rb)rb.onclick=openRole;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
+ $('learn').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,L=LESSONS[i];if(isDone(L.id)||i<=secCur(L))startLesson(L)});
  $('learn').querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('locked'))openTalk(+b.dataset.talk)});
 }
 
@@ -967,7 +983,7 @@ function ask(ti,p,yes,no){$('dYes').textContent='OK';$('dT').textContent=ti;$('d
 /* ================= læs ================= */
 function renderRead(){
  let h=`<div class="h2">${t('readTitle')}</div><p class="lead">${t('readLead')}</p><div class="stories">`;
- C.stories.forEach((s,i)=>{h+=`<button class="story ${P.read[i]?'read':''}" data-s="${i}"><span class="lvl">${P.read[i]?ICON.check.replace(/32/g,'22'):s.lvl}</span><div><b>${esc(gl(s.t))}</b><span>${s.lvl} · ${t('sentences',s.s.length)}</span></div></button>`});
+ C.stories.forEach((s,i)=>{const rk=s.t[0];h+=`<button class="story ${P.read[rk]?'read':''}" data-s="${i}"><span class="lvl">${P.read[rk]?ICON.check.replace(/32/g,'22'):s.lvl}</span><div><b>${esc(gl(s.t))}</b><span>${s.lvl} · ${t('sentences',s.s.length)}${s.work?' · '+t('workTag'):''}</span></div></button>`});
  $('read').innerHTML=h+'</div>';
  $('read').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>openStory(+b.dataset.s));
 }
@@ -990,7 +1006,7 @@ function openStory(i){
   if(Object.keys(ans).length===s.q.length)$('chk').disabled=false})});
  const fin=$('lFin');$('lFoot').className='lfoot';fin.innerHTML='';
  const b=document.createElement('button');b.className='btn wide';b.id='chk';b.textContent=t('finish');b.disabled=true;fin.appendChild(b);
- b.onclick=()=>{const firstTime=!P.read[i];if(firstTime){P.read[i]=1;addXP(6)}logTime(Math.min(1800,(Date.now()-t0)/1000));save();renderTop();
+ b.onclick=()=>{const rk=s.t[0],firstTime=!P.read[rk];if(firstTime){P.read[rk]=1;addXP(6)}logTime(Math.min(1800,(Date.now()-t0)/1000));save();renderTop();
   B.innerHTML=`<div class="done">${PUFFIN(110)}<h2>${t('storyDone')}</h2><div class="cards"><div class="sc"><small>XP</small><b>+${firstTime?6:0}</b></div><div class="sc g"><small>${t('accuracy')}</small><b>${Math.round(Object.values(ans).filter(Boolean).length/s.q.length*100)}%</b></div></div></div>`;
   fin.innerHTML='';const c=document.createElement('button');c.className='btn wide';c.textContent=t('cont');c.onclick=closeLesson;fin.appendChild(c)};
 }
@@ -1169,6 +1185,7 @@ function openSettings(){
  <label class="f" style="margin-top:0">${t('acc')}</label><div id="accBox">${accHtml()}</div>
  ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:14px">${t('instSet')}</button>`}
  <div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>
+ <label class="f">${t('setRole')}</label><select id="sRole">${ROLES.map(r=>`<option value="${r.v}">${esc(LANG==='en'?r.en:r.da)}</option>`).join('')}</select>
  <label class="f">${t('setLang')}</label><select id="sLang"><option value="da">Dansk</option><option value="en">English</option></select>
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
@@ -1180,6 +1197,7 @@ function openSettings(){
  <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
  ${methodHtml()}`);
  wireAcc();const si=$('sInst');if(si)si.onclick=openInstall;$('sUpd').onclick=()=>{toast(t('updChecking'));checkUpdate(true)};
+ $('sRole').value=P.role||'all';$('sRole').onchange=e=>setRole(e.target.value);
  $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
  wireDl();
  $('sLang').onchange=e=>{LANG=P.lang=e.target.value;save();applyLang();openSettings()};
@@ -1194,6 +1212,9 @@ $('gearBtn').onclick=openSettings;
 $('lgBtn').onclick=()=>{LANG=P.lang=LANG==='en'?'da':'en';save();applyLang();refresh()};
 
 /* ================= velkomst ================= */
+function rolesHtml(){return `<div class="roles">${ROLES.map(r=>`<button data-role="${r.v}" aria-pressed="${(P.role||'all')===r.v}">${esc(LANG==='en'?r.en:r.da)}</button>`).join('')}</div>`}
+function setRole(v){P.role=v;save();buildLessons()}
+function openRole(){openSheet(t('setRole'),`<p class="lead">${t('roleSub')}</p>${rolesHtml()}`);$('shBody').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{setRole(b.dataset.role);$('sheet').hidden=true;refresh()})}
 function onboarding(){
  const list=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  const draw=()=>{
@@ -1203,10 +1224,12 @@ function onboarding(){
   $('onbBody').innerHTML=`${PUFFIN(96)}<h1>Tosa</h1><p style="font-size:18px;font-weight:800;margin:0">${t('onbH')}</p>
   <div class="lab">${t('appLang')}</div>
   <div class="langs"><button data-lg="da" aria-pressed="${LANG==='da'}" style="${LANG==='da'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">Dansk<small>Appen på dansk – lær færøsk fra dansk</small></button><button data-lg="en" aria-pressed="${LANG==='en'}" style="${LANG==='en'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">English<small>App in English – learn Faroese from English</small></button></div>
+  <div class="lab">${t('roleQ')}</div>${rolesHtml()}<p class="lead" style="max-width:420px;margin:0">${t('roleSub')}</p>
   <button class="btn wide" id="onbGo" style="max-width:420px;margin-top:8px">${t('onbGo')}</button>
   ${inst}
   <details class="g"><summary>${t('method')}</summary><ul>${t('methodList').map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
   $('onbBody').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lg;document.documentElement.lang=LANG;draw()});
+  $('onbBody').querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{P.role=b.dataset.role;buildLessons();draw()});
   const oi=$('onbInst');if(oi)oi.onclick=promptInstall;
   const oa=$('onbAll');if(oa)oa.onclick=()=>{P.lang=LANG;save();$('onb').hidden=true;applyLang();refresh();openInstall()};
   $('onbGo').onclick=()=>{P.lang=LANG;save();$('onb').hidden=true;applyLang();refresh()}};

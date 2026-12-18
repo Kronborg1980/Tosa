@@ -224,11 +224,134 @@ units: [
   tip:['Ólavsøka fejres 28.–29. juli med kædedans og kvad i Tórshavn.','Ólavsøka is celebrated on 28–29 July with chain dancing and ballads in Tórshavn.']},
  {t:['Natur og mad','Nature and food'],w:[['skerpikjøt','skærpekød','wind-dried mutton','SHER-pi-chøt'],['ræst kjøt','gæret kød','fermented meat','RAST chøt'],['seyður','får','sheep','SEI-jur'],['fuglur','fugl','bird','FUK-lur'],['lundi','lunde','puffin','LUN-di'],['grind','grindehval','pilot whale','grint']],
   tip:['Der er flere får end mennesker på Færøerne – navnet betyder måske "fåreøerne".','There are more sheep than people in the Faroes – the name may mean "sheep islands".']}
+]},
+/* ================= TIL ARBEJDET (servicefag) =================
+   role: all | waiter | bar | clean | reception | shop */
+{work:true, role:'all', c:'#0b7a75', sh:'#06514e', t:['Tag imod gæsten','Welcoming guests'], d:['Goddag, velkommen og farvel – til alle gæster','Hello, welcome and goodbye – for every guest'],
+ scen:'ROLEPLAY: you are a Faroese guest arriving at the information desk on MS Norröna (Smyril Line). The learner is the staff member who greets and helps you. Ask one simple question, then say goodbye', L:[
+ {t:['Velkommen','Welcome'],
+  tip:['"Vælkomin" passer til én gæst og til en hel gruppe. Smil og sig det først – det er det, gæsten husker.','"Vælkomin" works for one guest and for a whole group. Smile and say it first – that is what the guest remembers.'],
+  w:[['Góðan dag','Goddag','Good day','GOU-an DEA'],['Gott kvøld','Godaften','Good evening','goht KVØL'],['Vælkomin!','Velkommen!','Welcome!','VEAL-koo-min'],['Hjartaliga vælkomin','Hjertelig velkommen','A warm welcome','CHAR-ta-li-a VEAL-koo-min'],['Vælkomin umborð á Norrønu','Velkommen om bord på Norröna','Welcome aboard Norröna','VEAL-koo-min UM-bor oa NOR-rø-nu'],['Vælkomin á Hotel Hafnia','Velkommen til Hotel Hafnia','Welcome to Hotel Hafnia','VEAL-koo-min oa ho-TEL HAF-ni-a']]},
+ {t:['Kan jeg hjælpe?','Can I help?'],
+  tip:['Færøsk har intet "De". Man siger <b>tú</b> til én person – også til gæster – og <b>tit / tykkum</b> til flere.','Faroese has no formal "you". Say <b>tú</b> to one person – guests too – and <b>tit / tykkum</b> to several.'],
+  w:[['Hvat kann eg hjálpa tær við?','Hvad kan jeg hjælpe dig med?','How can I help you?','kveat kann ee CHOL-pa tear vee'],['Kann eg hjálpa tykkum?','Kan jeg hjælpe jer?','Can I help you (all)?','kann ee CHOL-pa TICH-chun'],['Eitt augnablik, takk','Et øjeblik, tak','One moment, please','aiht OIK-na-bleek tahk'],['Sjálvandi!','Selvfølgelig!','Of course!','SHOL-van-di'],['Ger so væl','Værsgo','Here you are','cheer so VEAL'],['Einki at takka fyri','Selv tak','You\'re welcome','AIN-chi at TAH-ka FEE-ri']]},
+ {t:['Farvel og god tur','Goodbye and safe travels'],
+  tip:['"Góða ferð" bruges, når gæsten skal videre – perfekt på færgen og i lufthavnen.','"Góða ferð" is used when the guest is travelling on – perfect on the ferry and at the airport.'],
+  w:[['Takk fyri vitjanina','Tak for besøget','Thank you for visiting','tahk FEE-ri VICH-a-ni-na'],['Góða ferð!','God rejse!','Have a good trip!','GOU-a FEER'],['Hav ein góðan dag!','Hav en god dag!','Have a nice day!','heav ain GOU-an DEA'],['Góða nátt og sov væl','Godnat og sov godt','Good night, sleep well','GOU-a NOHT o soov VEAL'],['Góða dvøl!','Godt ophold!','Enjoy your stay!','GOU-a DVØL'],['Vælkomin aftur!','Velkommen igen!','Welcome back!','VEAL-koo-min AF-tur']]},
+ {t:['Når du ikke forstår','When you don\'t understand'],
+  tip:['Det er helt i orden at sige, at du kun taler lidt færøsk. Gæsterne sætter pris på, at du prøver.','It is fine to say you only speak a little Faroese. Guests appreciate that you try.'],
+  w:[['Orsaka, eg skilji ikki','Undskyld, jeg forstår ikke','Sorry, I don\'t understand','OR-sa-ka ee SHIL-yi IH-chi'],['Kanst tú siga tað aftur?','Kan du sige det igen?','Can you say that again?','kanst tuu SEE-ja tea AF-tur'],['Tosar tú danskt?','Taler du dansk?','Do you speak Danish?','TOO-sar tuu DANSKT'],['Tosar tú enskt?','Taler du engelsk?','Do you speak English?','TOO-sar tuu ENSKT'],['Eg tosi bara eitt sindur føroyskt','Jeg taler kun lidt færøsk','I only speak a little Faroese','ee TOO-si BEA-ra aiht SIN-dur FØ-roiskt'],['Eg skal hoyra eftir','Jeg skal høre efter','I\'ll check','ee skeal HOI-ra EF-tir']]}
+]},
+
+{work:true, role:'all', c:'#1864ab', sh:'#0f4277', t:['Tal og betaling','Numbers and paying'], d:['Tæl til 100, sig priser og tag imod betaling','Count to 100, say prices and take payment'],
+ scen:'ROLEPLAY: you are a Faroese guest paying at a counter on MS Norröna. Ask the price, choose how to pay and ask for a receipt. The learner is the staff member', L:[
+ {t:['Tæl til 10','Count to 10'],
+  tip:['Når man tæller, bruger man: ein, tveir, tríggir, fýra … Til ting i intetkøn (fx øl, herbergi) hedder 1–3 <b>eitt, tvey, trý</b>.','When counting, use: ein, tveir, tríggir, fýra … For neuter things (e.g. øl, herbergi) 1–3 are <b>eitt, tvey, trý</b>.'],
+  w:[['ein','en','one','ain'],['tveir','to','two','tvair'],['tríggir','tre','three','TRUDJ-ir'],['fýra','fire','four','FUJ-ra'],['fimm','fem','five','fimm'],['seks','seks','six','seks'],['sjey','syv','seven','shei'],['átta','otte','eight','OH-ta'],['níggju','ni','nine','NUDJ-u'],['tíggju','ti','ten','TUDJ-u']]},
+ {t:['11–20','11–20'],
+  tip:['13–19 ender på <b>-tan</b> eller <b>-jan</b>, ligesom "-ten" på engelsk.','13–19 end in <b>-tan</b> or <b>-jan</b>, like "-teen" in English.'],
+  w:[['ellivu','elleve','eleven','ED-li-vu'],['tólv','tolv','twelve','tölv'],['trettan','tretten','thirteen','TRET-tan'],['fjúrtan','fjorten','fourteen','FJÜR-tan'],['fimtan','femten','fifteen','FIM-tan'],['sekstan','seksten','sixteen','SEKS-tan'],['seytjan','sytten','seventeen','SEI-chan'],['átjan','atten','eighteen','OHT-chan'],['nítjan','nitten','nineteen','NUJT-chan'],['tjúgu','tyve','twenty','CHUU-vu']]},
+ {t:['Tiere og hundrede','Tens and hundreds'],
+  tip:['Færøsk tæller i tiere – meget lettere end dansk "halvtreds". 25 = <b>fimm og tjúgu</b> (som "fem-og-tyve").','Faroese counts in tens. 25 = <b>fimm og tjúgu</b> ("five and twenty").'],
+  w:[['tríati','tredive','thirty','TRUJ-a-ti'],['fjøruti','fyrre','forty','FJØ-ru-ti'],['fimmti','halvtreds','fifty','FIM-ti'],['seksti','tres','sixty','SEKS-ti'],['sjeyti','halvfjerds','seventy','SHEI-ti'],['áttati','firs','eighty','OH-ta-ti'],['níti','halvfems','ninety','NUJ-ti'],['hundrað','hundrede','a hundred','HUN-dra'],['túsund','tusind','a thousand','TUU-sunt']]},
+ {t:['Betaling','Payment'],
+  tip:['"Tað verður …" = "det bliver …" – den mest naturlige måde at sige prisen på ved kassen.','"Tað verður …" = "that\'ll be …" – the most natural way to say the price at the till.'],
+  w:[['Tað kostar hundrað krónur','Det koster hundrede kroner','That costs a hundred krónur','tea KOS-tar HUN-dra KROU-nur'],['Tað verður fimmti krónur','Det bliver halvtreds kroner','That\'ll be fifty krónur','tea VER-ur FIM-ti KROU-nur'],['Vilt tú gjalda við korti?','Vil du betale med kort?','Would you like to pay by card?','vilt tuu CHAL-da vee KOR-ti'],['Kort ella kontant?','Kort eller kontant?','Card or cash?','KORT ED-la kon-TANT'],['Vilt tú hava kvittan?','Vil du have en kvittering?','Would you like a receipt?','vilt tuu HEA-va KVIT-tan'],['Skulu tit gjalda saman ella hvør sær?','Betaler I samlet eller hver for sig?','Paying together or separately?','SKUU-lu teet CHAL-da SEA-man ED-la kvøør SEAR']]}
+]},
+
+{work:true, role:'waiter', c:'#c92a2a', sh:'#8c1c1c', t:['Tjener','Waiter'], d:['Restauranten: bord, bestilling, velbekomme og regning','The restaurant: table, ordering, enjoy your meal and the bill'],
+ scen:'ROLEPLAY: you are a Faroese guest having dinner in the restaurant on MS Norröna (or at Hotel Hafnia / Hotel Brandan). The learner is your waiter. Arrive, get seated, order a drink and food, ask what the chef recommends, and ask for the bill', L:[
+ {t:['Ved bordet','At the table'],
+  tip:['Til et selskab bruger du flertal: <b>tit</b> (I) og <b>vilja</b> (vil): "Hvat vilja tit drekka?"','For a group use the plural: <b>tit</b> (you all) and <b>vilja</b> (want): "Hvat vilja tit drekka?"'],
+  w:[['Hava tit bílagt borð?','Har I bestilt bord?','Have you booked a table?','HEA-va teet BUJ-lakt BOR'],['Hvussu nógv eru tit?','Hvor mange er I?','How many are you?','KVUSS-u negv EE-ru teet'],['Gerið so væl at seta tykkum','Værsgo at sidde ned','Please take a seat','CHEE-ri so VEAL at SEE-ta TICH-chun'],['Her er matseðilin','Her er menukortet','Here is the menu','heer eer MEA-see-lin'],['Hvat vilja tit drekka?','Hvad vil I drikke?','What would you like to drink?','kveat VIL-ja teet DREH-ka'],['Vilja tit bíleggja nú?','Vil I bestille nu?','Would you like to order now?','VIL-ja teet BUJ-led-ja NUU']]},
+ {t:['Velbekomme','Enjoy your meal'],
+  tip:['<b>Væl gagnist!</b> er det færøske "velbekomme". Sig det, når du sætter maden på bordet.','<b>Væl gagnist!</b> is the Faroese "enjoy your meal". Say it as you put the food on the table.'],
+  w:[['Væl gagnist!','Velbekomme!','Enjoy your meal!','veal GAK-nist'],['Ein løta, so kemur maturin','Et øjeblik, så kommer maden','One moment, your food is coming','ain LØ-ta so CHEE-mur MEA-tu-rin'],['Kokkurin mælir við fiskinum','Kokken anbefaler fisken','The chef recommends the fish','KOH-ku-rin MEA-lir vee FIS-chi-nun'],['Hevur tú onkra allergi?','Har du nogen allergier?','Do you have any allergies?','HEE-vur tuu ON-kra AL-ler-gee'],['Smakkaði tað væl?','Smagte det godt?','Did you enjoy it?','SMAH-ka-i tea VEAL'],['Ynskja tit okkurt meira?','Ønsker I noget mere?','Would you like anything else?','INSH-a teet OH-kurt MAI-ra']]},
+ {t:['Kaffe og regning','Coffee and the bill'],
+  tip:['"Takk fyri í kvøld" er en varm afslutning på aftenen.','"Takk fyri í kvøld" is a warm way to end the evening.'],
+  w:[['Vilja tit hava kaffi?','Vil I have kaffe?','Would you like coffee?','VIL-ja teet HEA-va KAF-fi'],['Kann eg taka tallerkin?','Må jeg tage tallerkenen?','May I take your plate?','kann ee TEA-ka TAL-ler-chin'],['Her er rokningin','Her er regningen','Here is the bill','heer eer ROHK-ning-in'],['Skulu tit gjalda saman?','Betaler I samlet?','Are you paying together?','SKUU-lu teet CHAL-da SEA-man'],['Takk fyri í kvøld','Tak for i aften','Thank you for this evening','tahk FEE-ri uj KVØL'],['Vælkomin aftur!','Velkommen igen!','Welcome back!','VEAL-koo-min AF-tur']]}
+]},
+
+{work:true, role:'bar', c:'#862e9c', sh:'#5c1f6b', t:['Bartender','Bartender'], d:['Baren: bestilling, skål og sidste omgang','The bar: orders, cheers and last round'],
+ scen:'ROLEPLAY: you are a Faroese guest in the bar on MS Norröna in the evening. The learner is the bartender. Order drinks, chat briefly, and pay', L:[
+ {t:['Hvad skal det være?','What will it be?'],
+  tip:['<b>Øl</b> er intetkøn: eitt øl, tvey øl. Derfor "stórt ella lítið?" om én øl.','<b>Øl</b> (beer) is neuter: eitt øl, tvey øl – so "stórt ella lítið?" for one beer.'],
+  w:[['Hvat skal tað vera?','Hvad skal det være?','What will it be?','kveat skeal tea VEE-ra'],['Eitt øl, takk','En øl, tak','A beer, please','aiht ØL tahk'],['Stórt ella lítið?','Stor eller lille?','Large or small?','STOURT ED-la LUJ-ti'],['Við ísi?','Med is?','With ice?','vee UJ-si'],['Vilt tú smakka?','Vil du smage?','Would you like a taste?','vilt tuu SMAH-ka'],['Skál!','Skål!','Cheers!','skoal']]},
+ {t:['Sidste omgang','Last round'],
+  tip:['"Samleikaprógv" er det færøske ord for ID-kort. Aldersgrænsen for alkohol er 18 år.','"Samleikaprógv" is the Faroese word for ID card. The age limit for alcohol is 18.'],
+  w:[['Seinasta umfar!','Sidste omgang!','Last round!','SAI-nas-ta UM-far'],['Barrin letur aftur um tíggju minuttir','Baren lukker om ti minutter','The bar closes in ten minutes','BAR-rin LEE-tur AF-tur um TUDJ-u mi-NUT-tir'],['Kann eg síggja samleikaprógv?','Må jeg se ID?','May I see your ID?','kann ee SUDJ-a SAM-lai-ka-pregv'],['Tú mást vera átjan ár','Du skal være 18 år','You must be eighteen','tuu MOAST VEE-ra OHT-chan OAR'],['Eg kann ikki selja tær meira','Jeg kan ikke sælge dig mere','I can\'t serve you any more','ee kann IH-chi SEL-ja tear MAI-ra'],['Vatn er ókeypis','Vand er gratis','Water is free','VAHTN eer OU-chei-pis']]}
+]},
+
+{work:true, role:'clean', c:'#2b8a3e', sh:'#1b5e29', t:['Rengøring','Housekeeping'], d:['Kahytter og værelser: høflig, kort og venlig','Cabins and rooms: polite, short and friendly'],
+ scen:'ROLEPLAY: you are a Faroese guest in your cabin on MS Norröna (or a room at Hotel Hafnia). The learner is from housekeeping and knocks on the door. Answer, ask for clean towels, and thank them', L:[
+ {t:['Ved døren','At the door'],
+  tip:['Bank på, vent, og start altid med en hilsen. "Orsaka órógvið" = undskyld forstyrrelsen.','Knock, wait, and always start with a greeting. "Orsaka órógvið" = sorry to disturb.'],
+  w:[['Góðan morgun, kann eg reingera nú?','Godmorgen, må jeg gøre rent nu?','Good morning, may I clean now?','GOU-an MOR-un kann ee RAIN-chee-ra NUU'],['Skal eg koma aftur seinni?','Skal jeg komme igen senere?','Shall I come back later?','skeal ee KOO-ma AF-tur SAIN-ni'],['Orsaka órógvið','Undskyld forstyrrelsen','Sorry to disturb','OR-sa-ka OU-reg-vi'],['Ynskir tú nýggj handklæði?','Ønsker du nye håndklæder?','Would you like fresh towels?','INSH-ir tuu NUDJ HAND-klea-i'],['Eg skifti handklæðini','Jeg skifter håndklæderne','I\'ll change the towels','ee SHIF-ti HAND-klea-i-ni'],['Káetan er reingjørd','Kahytten er gjort ren','The cabin has been cleaned','KOA-e-tan eer RAIN-chørd']]},
+ {t:['Ting i værelset','Things in the room'],
+  tip:['Mange ord ligner dansk: handklæði (håndklæde), sápa (sæbe).','Many words resemble Scandinavian: handklæði (towel), sápa (soap).'],
+  w:[['handklæði','håndklæde','towel','HAND-klea-i'],['sápa','sæbe','soap','SOA-pa'],['vesipappír','toiletpapir','toilet paper','VEE-si-pap-pujr'],['ruskspann','skraldespand','bin','RUSK-spann'],['støvsúgvari','støvsuger','vacuum cleaner','STØV-sig-va-ri'],['Ikki órógva','Forstyr ikke','Do not disturb','IH-chi OU-reg-va']]}
+]},
+
+{work:true, role:'reception', c:'#e67700', sh:'#a35400', t:['Reception','Reception'], d:['Check-ind, nøglekort, morgenmad og information','Check-in, key cards, breakfast and information'],
+ scen:'ROLEPLAY: you are a Faroese guest checking in at the reception of Hotel Hafnia in Tórshavn (or the information desk on MS Norröna). The learner is the receptionist. Give your name, ask about breakfast and Wi-Fi', L:[
+ {t:['Check-ind','Check-in'],
+  tip:['Værelsesnumre siges som tal i intetkøn: herbergi <b>tvey</b> hundrað og tólv (212).','Room numbers use the neuter: herbergi <b>tvey</b> hundrað og tólv (212).'],
+  w:[['Hevur tú bílagt herbergi?','Har du bestilt værelse?','Do you have a reservation?','HEE-vur tuu BUJ-lakt HER-ber-chi'],['Hvat er navnið?','Hvad er navnet?','What is the name?','kveat eer NAU-ni'],['Kann eg síggja passið?','Må jeg se passet?','May I see your passport?','kann ee SUDJ-a PAS-si'],['Her er lykilkortið','Her er nøglekortet','Here is your key card','heer eer LEE-chil-kor-ti'],['Tú býrt í herbergi tvey hundrað og tólv','Du bor i værelse 212','You\'re in room 212','tuu BUJRT uj HER-ber-chi TVEI HUN-dra o TÖLV'],['Lyftan er til høgru','Elevatoren er til højre','The lift is on the right','LIF-tan eer til HØK-ru']]},
+ {t:['Information','Information'],
+  tip:['"Klokkan sjey" = klokken syv. Tider siges med intetkøn: klokkan <b>trý</b>.','"Klokkan sjey" = seven o\'clock. Times use the neuter: klokkan <b>trý</b>.'],
+  w:[['Morgunmaturin er frá klokkan sjey til tíggju','Morgenmaden er fra kl. 7 til 10','Breakfast is from 7 to 10','MOR-un-mea-tu-rin eer froa KLOH-kan SHEI til TUDJ-u'],['Tú skalt fara úr herberginum klokkan ellivu','Du skal forlade værelset kl. 11','Check-out is at eleven','tuu skalt FEA-ra uur HER-ber-chi-nun KLOH-kan ED-li-vu'],['Her er loyniorðið til netið','Her er koden til nettet','Here is the Wi-Fi password','heer eer LOI-ni-or-i til NEE-ti'],['Matstovan er á fjórða dekki','Restauranten er på dæk 4','The restaurant is on deck four','MEA-stoo-van eer oa FJOR-a DEH-chi'],['Góða dvøl!','Godt ophold!','Enjoy your stay!','GOU-a DVØL'],['Eg skal hoyra eftir','Jeg skal høre efter','I\'ll check','ee skeal HOI-ra EF-tir']]}
+]},
+
+{work:true, role:'shop', c:'#c2255c', sh:'#87163f', t:['Butik','Shop'], d:['Butikken om bord og i land: hjælp, tilbud og pose','The shop on board and ashore: help, offers and bags'],
+ scen:'ROLEPLAY: you are a Faroese customer in the duty-free shop on MS Norröna. The learner is the shop assistant. Look for a gift, ask about the price and pay', L:[
+ {t:['Kan jeg hjælpe?','Can I help?'],
+  tip:['"Tilboð" = tilbud. "Á tilboði" = på tilbud.','"Tilboð" = offer. "Á tilboði" = on offer.'],
+  w:[['Leitar tú eftir nøkrum?','Leder du efter noget?','Are you looking for something?','LAI-tar tuu EF-tir NØK-run'],['Vit hava tað ikki','Det har vi ikke','We don\'t have that','veet HEA-va tea IH-chi'],['Tað er á tilboði í dag','Det er på tilbud i dag','It\'s on offer today','tea eer oa TIL-bo-i uj DEA'],['Alt í búðini er tollfrítt','Alt i butikken er toldfrit','Everything in the shop is duty-free','ALT uj BUU-i-ni eer TOL-fruht'],['Vilt tú hava ein posa?','Vil du have en pose?','Would you like a bag?','vilt tuu HEA-va ain POO-sa'],['Kann eg pakka tað inn?','Skal jeg pakke det ind?','Shall I gift-wrap it?','kann ee PAH-ka tea IN']]},
+ {t:['Tøj og gaver','Clothes and gifts'],
+  tip:['"Stødd" = størrelse. "Royna" = prøve.','"Stødd" = size. "Royna" = try.'],
+  w:[['Hvørja stødd brúkar tú?','Hvilken størrelse bruger du?','What size do you take?','KVØR-ja STØD BRUU-kar tuu'],['Tú kanst royna tað har','Du kan prøve det der','You can try it on over there','tuu kanst ROI-na tea HEAR'],['Tað er ein góð gáva','Det er en god gave','That\'s a nice gift','tea eer ain GOU GOA-va'],['Tað verður fimmti krónur','Det bliver halvtreds kroner','That\'ll be fifty krónur','tea VER-ur FIM-ti KROU-nur'],['Vilt tú hava kvittan?','Vil du have en kvittering?','Would you like a receipt?','vilt tuu HEA-va KVIT-tan'],['Takk fyri og góða ferð!','Tak og god rejse!','Thank you and have a good trip!','tahk FEE-ri o GOU-a FEER']]}
 ]}
+
 ],
 
 /* ---------- LÆSETEKSTER (forståeligt input) ---------- */
 stories: [
+ {work:true,t:['I restauranten på Norröna','In the restaurant on Norröna'], lvl:'A1', s:[
+  ['– Gott kvøld og vælkomin!','– Godaften og velkommen!','– Good evening and welcome!'],
+  ['– Takk. Vit hava bílagt borð til tvey.','– Tak. Vi har bestilt bord til to.','– Thanks. We have booked a table for two.'],
+  ['– Hvat er navnið?','– Hvad er navnet?','– What is the name?'],
+  ['– Hansen.','– Hansen.','– Hansen.'],
+  ['– Gerið so væl, her er borðið og matseðilin.','– Værsgo, her er bordet og menukortet.','– Here is your table and the menu.'],
+  ['– Hvat vilja tit drekka?','– Hvad vil I drikke?','– What would you like to drink?'],
+  ['– Eitt glas av reyðvíni og eitt vatn, takk.','– Et glas rødvin og et vand, tak.','– A glass of red wine and a water, please.'],
+  ['– Kokkurin mælir við fiskinum í dag.','– Kokken anbefaler fisken i dag.','– The chef recommends the fish today.'],
+  ['– Tá taka vit fiskin.','– Så tager vi fisken.','– Then we\'ll have the fish.'],
+  ['– Væl gagnist!','– Velbekomme!','– Enjoy your meal!']],
+  q:[{q:['Hvor mange gæster er der?','How many guests are there?'],o:[['En','One'],['To','Two'],['Fire','Four']],a:1},
+     {q:['Hvad anbefaler kokken?','What does the chef recommend?'],o:[['Kød','Meat'],['Fisk','Fish'],['Suppe','Soup']],a:1}]},
+ {work:true,t:['I receptionen på Hotel Hafnia','At the reception of Hotel Hafnia'], lvl:'A1', s:[
+  ['– Góðan dag og vælkomin á Hotel Hafnia.','– Goddag og velkommen til Hotel Hafnia.','– Good day and welcome to Hotel Hafnia.'],
+  ['– Góðan dag. Eg havi bílagt eitt herbergi.','– Goddag. Jeg har bestilt et værelse.','– Good day. I have booked a room.'],
+  ['– Hvat er navnið?','– Hvad er navnet?','– What is the name?'],
+  ['– Jensen.','– Jensen.','– Jensen.'],
+  ['– Takk. Tú býrt í herbergi trý hundrað og fimm.','– Tak. Du bor i værelse 305.','– Thanks. You are in room 305.'],
+  ['– Her er lykilkortið.','– Her er nøglekortet.','– Here is your key card.'],
+  ['– Nær er morgunmaturin?','– Hvornår er morgenmaden?','– When is breakfast?'],
+  ['– Frá klokkan sjey til tíggju.','– Fra klokken syv til ti.','– From seven to ten.'],
+  ['– Takk fyri.','– Tak.','– Thank you.'],
+  ['– Einki at takka fyri. Góða dvøl!','– Selv tak. Godt ophold!','– You\'re welcome. Enjoy your stay!']],
+  q:[{q:['Hvilket værelse får gæsten?','Which room does the guest get?'],o:[['212','212'],['305','305'],['503','503']],a:1},
+     {q:['Hvornår er der morgenmad?','When is breakfast?'],o:[['6–9','6–9'],['7–10','7–10'],['8–11','8–11']],a:1}]},
+ {work:true,t:['I baren om bord','In the bar on board'], lvl:'A1', s:[
+  ['– Gott kvøld! Hvat skal tað vera?','– Godaften! Hvad skal det være?','– Good evening! What will it be?'],
+  ['– Tvey øl, takk.','– To øl, tak.','– Two beers, please.'],
+  ['– Stór ella lítil?','– Store eller små?','– Large or small?'],
+  ['– Stór, takk.','– Store, tak.','– Large, please.'],
+  ['– Tað verður hundrað og tjúgu krónur.','– Det bliver hundrede og tyve kroner.','– That\'ll be a hundred and twenty krónur.'],
+  ['– Kann eg gjalda við korti?','– Kan jeg betale med kort?','– Can I pay by card?'],
+  ['– Sjálvandi. Skál og góða ferð!','– Selvfølgelig. Skål og god rejse!','– Of course. Cheers and have a good trip!']],
+  q:[{q:['Hvor mange øl bestiller gæsten?','How many beers does the guest order?'],o:[['En','One'],['To','Two'],['Tre','Three']],a:1},
+     {q:['Hvad koster det?','How much does it cost?'],o:[['100 kr.','100 kr.'],['120 kr.','120 kr.'],['200 kr.','200 kr.']],a:1}]},
  {t:['En dag i Havn','A day in Havn'], lvl:'A1', s:[
   ['Eg eiti Anna.','Jeg hedder Anna.','My name is Anna.'],
   ['Eg búgvi í Tórshavn.','Jeg bor i Tórshavn.','I live in Tórshavn.'],
