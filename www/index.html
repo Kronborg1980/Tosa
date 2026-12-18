@@ -378,7 +378,7 @@ dialog h3{font:900 20px Nunito,system-ui,sans-serif;margin:0 0 6px}
 <div id="pim" class="ov" hidden>
   <div class="lhead"><button class="x" id="pimClose" aria-label="Luk"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="bar"><i id="pimBar"></i></div></div>
   <div class="lbody" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
-   <div class="tag" id="pimTitle"></div><div id="pimMode" style="color:var(--mute);font-weight:900;font-size:14px;letter-spacing:.4px"></div>
+   <div class="tag" id="pimTitle"></div><button class="btn sm ghost" id="pimMic" style="min-height:36px"></button><div id="pimMode" style="color:var(--mute);font-weight:900;font-size:14px;letter-spacing:.4px"></div>
    <div id="pimFo" style="font:900 32px/1.2 Nunito,system-ui,sans-serif;min-height:40px;overflow-wrap:anywhere"></div>
    <div id="pimPr"></div><div id="pimNarr" style="font-size:19px;font-weight:700;color:var(--mute);max-width:520px"></div>
    <div class="lvlbar" style="max-width:220px;width:100%;height:10px"><i id="pimWait" style="background:var(--acc)"></i></div>
@@ -446,7 +446,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  instSet:'Installér som app',appLang:'SPROG I APPEN',pimNode:'Lydlektion',pimT:'Lydlektioner',pimSub:'Pimsleur-stil · håndfri · ca. 6–8 min. Lyt, og sig de færøske sætninger højt i pauserne.',
  pimIntro:x=>'Lydlektion: '+x+'. Lyt godt efter, og sig de færøske ord højt i pauserne.',pimThis:x=>'Sådan siger man: '+x+'.',pimHow:x=>'Hvordan siger man: '+x+'?',
  pimBuild:'Nu bygger vi sætningen op bagfra. Sig efter.',pimSlow:'Én gang til, langsomt.',pimReview:'Lad os gentage det hele.',pimDone:'Godt klaret! Lydlektionen er færdig.',
- pimRepeat:'SIG DET HØJT',pimYour:'DIN TUR – SIG DET PÅ FÆRØSK',pimListen:'LYT',pimPause:'Pause',pimPlay:'Fortsæt',pimStart:'Start',pimBackT:'Tilbage',pimSkipT:'Spring over',workH:'TIL ARBEJDET',genH:'FÆRØSK FOR ALLE',workTag:'arbejde',roleChange:'skift job',roleQ:'HVAD ARBEJDER DU MED?',roleSub:'Appen starter med det, du skal sige på jobbet – på Norröna, Hotel Hafnia, Hotel Brandan og andre steder.',setRole:'Mit job',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
+ pimRepeat:'SIG DET HØJT',pimMicOn:'🎤 Udtaletjek: TIL',pimMicOff:'🎤 Udtaletjek: FRA',pimSayNow:'SIG DET NU – JEG LYTTER',pimHeard:'Jeg hørte',pimGood:'Godt!',pimOk:'Næsten!',pimTry:'Prøv igen – hør det en gang til',pimNoHear:'Jeg hørte ikke noget – tal lidt højere',pimNeedT:'Hent Sóljas ører?',pimNeedP:'Udtaletjek bruger talegenkendelse på telefonen. Den hentes én gang (ca. 180 MB – brug gerne wifi).',pimLoading:'Henter talegenkendelse',pimThink:'Lytter efter…',pimYour:'DIN TUR – SIG DET PÅ FÆRØSK',pimListen:'LYT',pimPause:'Pause',pimPlay:'Fortsæt',pimStart:'Start',pimBackT:'Tilbage',pimSkipT:'Spring over',workH:'TIL ARBEJDET',genH:'FÆRØSK FOR ALLE',workTag:'arbejde',roleChange:'skift job',roleQ:'HVAD ARBEJDER DU MED?',roleSub:'Appen starter med det, du skal sige på jobbet – på Norröna, Hotel Hafnia, Hotel Brandan og andre steder.',setRole:'Mit job',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
  voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
@@ -495,7 +495,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  instSet:'Install as app',appLang:'APP LANGUAGE',pimNode:'Audio lesson',pimT:'Audio lessons',pimSub:'Pimsleur style · hands-free · about 6–8 min. Listen, and say the Faroese phrases out loud in the pauses.',
  pimIntro:x=>'Audio lesson: '+x+'. Listen carefully, and say the Faroese words out loud in the pauses.',pimThis:x=>'Here is how you say: '+x+'.',pimHow:x=>'How do you say: '+x+'?',
  pimBuild:'Now we build the sentence from the end. Repeat after me.',pimSlow:'Once more, slowly.',pimReview:'Let\'s go over everything again.',pimDone:'Well done! The audio lesson is finished.',
- pimRepeat:'SAY IT OUT LOUD',pimYour:'YOUR TURN – SAY IT IN FAROESE',pimListen:'LISTEN',pimPause:'Pause',pimPlay:'Continue',pimStart:'Start',pimBackT:'Back',pimSkipT:'Skip',workH:'FOR WORK',genH:'FAROESE FOR EVERYONE',workTag:'work',roleChange:'change job',roleQ:'WHAT IS YOUR JOB?',roleSub:'The app starts with what you need to say at work – on Norröna, at Hotel Hafnia, Hotel Brandan and elsewhere.',setRole:'My job',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
+ pimRepeat:'SAY IT OUT LOUD',pimMicOn:'🎤 Pronunciation check: ON',pimMicOff:'🎤 Pronunciation check: OFF',pimSayNow:'SAY IT NOW – I AM LISTENING',pimHeard:'I heard',pimGood:'Great!',pimOk:'Almost!',pimTry:'Try again – listen once more',pimNoHear:'I did not hear anything – speak a bit louder',pimNeedT:'Download Sólja\'s ears?',pimNeedP:'Pronunciation check uses speech recognition on your phone. It is downloaded once (about 180 MB – Wi-Fi recommended).',pimLoading:'Downloading speech recognition',pimThink:'Checking…',pimYour:'YOUR TURN – SAY IT IN FAROESE',pimListen:'LISTEN',pimPause:'Pause',pimPlay:'Continue',pimStart:'Start',pimBackT:'Back',pimSkipT:'Skip',workH:'FOR WORK',genH:'FAROESE FOR EVERYONE',workTag:'work',roleChange:'change job',roleQ:'WHAT IS YOUR JOB?',roleSub:'The app starts with what you need to say at work – on Norröna, at Hotel Hafnia, Hotel Brandan and elsewhere.',setRole:'My job',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
  voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
@@ -1137,7 +1137,7 @@ function narr(txt,tok){
 function narrStop(){try{speechSynthesis.cancel()}catch(e){}if(NATIVE){try{const T=window.Capacitor.Plugins.TextToSpeech;T&&T.stop()}catch(e){}}}
 const PIM={L:null,steps:[],i:0,paused:true,tok:0};
 function pimSteps(L){
- const items=L.w.map(w=>ITEMS[w[0]]),S=[],N=txt=>S.push({k:'n',txt}),F=(fo,rate,it)=>S.push({k:'f',fo,rate,it}),W=(fo,label,f=1)=>S.push({k:'w',ms:(1700+520*fo.split(' ').length)*f,label});
+ const items=L.w.map(w=>ITEMS[w[0]]),S=[],N=txt=>S.push({k:'n',txt}),F=(fo,rate,it)=>S.push({k:'f',fo,rate,it}),W=(fo,label,f=1)=>S.push({k:'w',fo,ms:(1700+520*fo.split(' ').length)*f,label});
  const recall=it=>{N(t('pimHow',glo(it)));W(it.fo,t('pimYour'),1.15);F(it.fo,1,it);W(it.fo,t('pimRepeat'),.8)};
  N(t('pimIntro',gl(L.t)));
  items.forEach((it,i)=>{
@@ -1150,38 +1150,61 @@ function pimSteps(L){
  N(t('pimReview'));shuf(items).forEach(recall);N(t('pimDone'));
  return S}
 function pimShow(){
- const s=PIM.steps[PIM.i]||{};$('pimBar').style.width=(PIM.i/PIM.steps.length*100)+'%';
+ const s=PIM.steps[PIM.i]||{};$('pimMic').textContent=pimCheckOn()?t('pimMicOn'):t('pimMicOff');$('pimMic').style.borderColor=pimCheckOn()?'var(--ok)':'';$('pimBar').style.width=(PIM.i/PIM.steps.length*100)+'%';
  $('pimPlay').textContent=PIM.paused?(PIM.i?t('pimPlay'):t('pimStart')):t('pimPause');
  if(s.k==='n'){$('pimNarr').textContent=s.txt;$('pimMode').textContent='';}
  if(s.k==='f'){$('pimMode').textContent=t('pimListen');$('pimFo').textContent=s.fo;$('pimPr').innerHTML=s.it&&s.it.pr?`<span class="pr">${esc(s.it.pr)}</span>`:''}
  if(s.k==='w'){$('pimMode').textContent=s.label;if(s.label===t('pimYour')){$('pimFo').textContent='…';$('pimPr').innerHTML=''}}
 }
+const pimCheckOn=()=>P.pimCheck!==false&&canRec();
+async function pimEnsure(){ /* sørger for talegenkendelse, før lydlektionen starter */
+ if(!pimCheckOn()||engReady())return;
+ if(!P.models){const ok=await new Promise(r=>ask(t('pimNeedT'),t('pimNeedP'),()=>r(true),()=>r(false)));if(!ok){P.pimCheck=false;save();pimShow();return}}
+ $('pimMode').textContent=t('pimLoading');
+ try{await loadEngines(pc=>{$('pimNarr').textContent=t('pimLoading')+' '+pc+'%';$('pimWait').style.width=pc+'%'})}catch(e){toast(t('dlFail'));P.pimCheck=false;save()}
+ $('pimWait').style.width='0';$('pimNarr').textContent='';pimShow()}
+async function pimListen(s,tok){
+ const w=$('pimWait'),nr=$('pimNarr');$('pimMode').textContent=t('pimSayNow');w.style.background='var(--ok)';
+ let rec;try{rec=await recordVoice(l=>{w.style.width=Math.round(l*100)+'%'})}catch(e){w.style.background='var(--acc)';P.pimCheck=false;save();toast(t('micNo')||'Mikrofon');pimShow();return true}
+ w.style.width='0';w.style.background='var(--acc)';if(tok!==PIM.tok||PIM.paused)return false;
+ if(!rec.spoke){nr.textContent=t('pimNoHear');nr.style.color='var(--acc)';await new Promise(r=>setTimeout(r,1300));nr.style.color='';return tok===PIM.tok&&!PIM.paused}
+ nr.textContent=t('pimThink');let heard='';try{heard=await stt(rec.blob)}catch(e){}
+ if(tok!==PIM.tok||PIM.paused)return false;
+ const single=strip(s.fo).split(' ').length<2,sc=pronScore(s.fo,heard).score,pc=Math.round(sc*100),good=single?.6:.7,okish=single?.4:.5;
+ PIM.scores=PIM.scores||[];PIM.scores.push(sc);
+ if(sc>=good){nr.innerHTML=`<span style="color:var(--ok)">✓ ${t('pimGood')} ${pc}%</span>`;$('pimFo').textContent=s.fo}
+ else{nr.innerHTML=`<span style="color:${sc>=okish?'var(--sund)':'var(--acc)'}">${sc>=okish?t('pimOk'):t('pimTry')} · ${pc}%</span><br><small>${t('pimHeard')}: “${esc(heard||'…')}”</small>`;
+  if(sc<okish&&!s.retry){PIM.steps.splice(PIM.i+1,0,{k:'f',fo:s.fo,rate:.8,it:ITEMS[s.fo]},{k:'w',fo:s.fo,ms:s.ms,label:t('pimRepeat'),retry:true})}}
+ await new Promise(r=>setTimeout(r,sc>=good?1100:2400));
+ return tok===PIM.tok&&!PIM.paused}
 async function pimRun(){
  const tok=++PIM.tok;
  while(PIM.i<PIM.steps.length){
   if(PIM.paused||tok!==PIM.tok)return;const s=PIM.steps[PIM.i];pimShow();
   if(s.k==='n')await narr(s.txt);
   else if(s.k==='f'){if(hasAudio(s.fo))await play(s.fo,s.rate);}
+  else if(pimCheckOn()&&engReady()){if(await pimListen(s,tok)===false)return}
   else{const w=$('pimWait'),t0=Date.now();await new Promise(r=>{const f=()=>{if(tok!==PIM.tok||PIM.paused)return r();const p=(Date.now()-t0)/s.ms;w.style.width=Math.min(100,p*100)+'%';if(p>=1)r();else requestAnimationFrame(f)};f()});w.style.width='0'}
   if(tok!==PIM.tok||PIM.paused)return;PIM.i++;
  }
  const L=PIM.L;P.pim=P.pim||{};const first=!P.pim[L.id];P.pim[L.id]=(P.pim[L.id]||0)+1;
  L.w.forEach(w=>{const c=P.cards[w[0]];if(!c||!c.reps)grade(w[0],3)});
  addXP(first?10:5);logTime(Math.round(PIM.steps.length*4));save();renderTop();
- $('pimMode').textContent='';$('pimFo').innerHTML=PUFFIN(100);$('pimPr').innerHTML='';$('pimNarr').textContent=t('pimDone')+` +${first?10:5} XP`;$('pimBar').style.width='100%';
+ $('pimMode').textContent='';$('pimFo').innerHTML=PUFFIN(100);$('pimPr').innerHTML='';$('pimNarr').textContent=t('pimDone')+` +${first?10:5} XP`+(PIM.scores&&PIM.scores.length?` · 🎤 ${Math.round(PIM.scores.reduce((a,b)=>a+b,0)/PIM.scores.length*100)}%`:'');$('pimBar').style.width='100%';
  PIM.paused=true;$('pimPlay').textContent=t('cont');$('pimPlay').onclick=pimClose;
 }
 function pimOpen(L){
- PIM.L=L;PIM.steps=pimSteps(L);PIM.i=0;PIM.paused=true;PIM.tok++;
+ PIM.L=L;PIM.steps=pimSteps(L);PIM.i=0;PIM.scores=[];PIM.paused=true;PIM.tok++;
  $('pimTitle').textContent=t('pimNode')+' · '+gl(L.t);$('pimFo').textContent='';$('pimPr').innerHTML='';$('pimNarr').textContent=t('pimSub');$('pimMode').textContent='';
  $('pimBack').textContent=t('pimBackT');$('pimSkip').textContent=t('pimSkipT');
- $('pimPlay').onclick=()=>{if(PIM.paused){PIM.paused=false;pimShow();pimRun()}else{PIM.paused=true;PIM.tok++;stopAudio();narrStop();pimShow()}};
- $('pimSkip').onclick=()=>{PIM.tok++;stopAudio();narrStop();PIM.i=Math.min(PIM.steps.length-1,PIM.i+1);pimShow();if(!PIM.paused)pimRun()};
- $('pimBack').onclick=()=>{PIM.tok++;stopAudio();narrStop();PIM.i=Math.max(0,PIM.i-1);while(PIM.i>0&&PIM.steps[PIM.i].k==='w')PIM.i--;pimShow();if(!PIM.paused)pimRun()};
+ $('pimPlay').onclick=async()=>{if(PIM.paused){await pimEnsure();PIM.paused=false;pimShow();pimRun()}else{PIM.paused=true;PIM.tok++;stopAudio();narrStop();REC&&REC.stop();pimShow()}};
+ $('pimSkip').onclick=()=>{PIM.tok++;stopAudio();narrStop();REC&&REC.stop();PIM.i=Math.min(PIM.steps.length-1,PIM.i+1);pimShow();if(!PIM.paused)pimRun()};
+ $('pimBack').onclick=()=>{PIM.tok++;stopAudio();narrStop();REC&&REC.stop();PIM.i=Math.max(0,PIM.i-1);while(PIM.i>0&&PIM.steps[PIM.i].k==='w')PIM.i--;pimShow();if(!PIM.paused)pimRun()};
+ $('pimMic').onclick=async()=>{P.pimCheck=!pimCheckOn();if(P.pimCheck&&!canRec()){toast('Mikrofon?');P.pimCheck=false}save();pimShow();if(P.pimCheck&&!PIM.paused){PIM.paused=true;PIM.tok++;stopAudio();narrStop();REC&&REC.stop();REC&&REC.stop();await pimEnsure();PIM.paused=false;pimShow();pimRun()}};
  $('pimWait').style.width='0';$('pim').hidden=false;pimShow();
  try{speechSynthesis.getVoices()}catch(e){}
 }
-function pimClose(){PIM.paused=true;PIM.tok++;stopAudio();narrStop();$('pim').hidden=true;refresh()}
+function pimClose(){PIM.paused=true;PIM.tok++;stopAudio();narrStop();REC&&REC.stop();$('pim').hidden=true;refresh()}
 $('pimClose').onclick=pimClose;
 function openPimList(ui){const u=UNITS[ui];
  openSheet(t('pimT')+' · '+gl(u.t),`<p class="lead">${t('pimSub')}</p><div class="stories">${u.L.map((l,li)=>{const id=`u${ui}l${li}`,d=P.pim&&P.pim[id];return `<button class="story ${d?'read':''}" data-pl="${li}"><span class="lvl">${d?ICON.check.replace(/32/g,'22'):li+1}</span><div><b>${esc(gl(l.t))}</b><span>${l.w.length} ${LANG==='en'?'phrases':'sætninger'}</span></div></button>`}).join('')}</div>`);
