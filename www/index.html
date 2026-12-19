@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -505,7 +505,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  setSpace:'Sólja\'s voice and ears',spaceHelp:'Faroese voice and speech recognition that run right on your phone – no server. Enables speaking exercises with pronunciation checks and voice chat with Sólja. Downloaded once (about 180 MB, preferably on wifi), then works offline.',spaceUp:'Ready – works offline',spaceDown:'Not downloaded yet',spaceTest:'Download now',dlT:'Downloading …',dlFail:'Download failed – try again, preferably on wifi',dlCached:'Downloaded – starts when you use it',hearSol:'Hear Sólja',
  setAuto:'Read Faroese aloud automatically',readAll:'Read the whole text aloud',stopT:'Stop',instHere:'Install Tosa on your phone',instOther:'See guide for other phones',
  tipT:'Tip'}};
-let LANG='da';
+let LANG='en';
 const t=(k,...a)=>{const v=S[LANG][k];return typeof v==='function'?v(...a):v};
 const gl=o=>Array.isArray(o)?(LANG==='en'?o[1]:o[0]):o;
 
@@ -1320,7 +1320,7 @@ function openSettings(){
  <div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>
  <label class="f">${t('setRole')}</label><select id="sRole">${ROLES.map(r=>`<option value="${r.v}">${esc(LANG==='en'?r.en:r.da)}</option>`).join('')}</select>
  <label class="f">${t('setTheme')}</label><select id="sTheme"><option value="auto">${t('thAuto')}</option><option value="light">${t('thLight')}</option><option value="dark">${t('thDark')}</option></select>
- <label class="f">${t('setLang')}</label><select id="sLang"><option value="da">Dansk</option><option value="en">English</option></select>
+ <label class="f">${t('setLang')}</label><select id="sLang"><option value="en">English</option><option value="da">Dansk</option></select>
  <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
  <label class="tog" style="margin-top:10px"><input type="checkbox" id="sUnlock">${t('setUnlock')}</label>
@@ -1358,7 +1358,7 @@ function onboarding(){
   const inst=showInstall()?`<div class="lab">${t('instHere').toUpperCase()}</div>${IOS?ios:ANDROID?and:ios+and}<button class="linkbtn" id="onbAll" style="color:var(--pri)">${t('instOther')}</button>`:'';
   $('onbBody').innerHTML=`${PUFFIN(96)}<h1>Tosa</h1><p style="font-size:18px;font-weight:800;margin:0">${t('onbH')}</p>
   <div class="lab">${t('appLang')}</div>
-  <div class="langs"><button data-lg="da" aria-pressed="${LANG==='da'}" style="${LANG==='da'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">Dansk<small>Appen på dansk – lær færøsk fra dansk</small></button><button data-lg="en" aria-pressed="${LANG==='en'}" style="${LANG==='en'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">English<small>App in English – learn Faroese from English</small></button></div>
+  <div class="langs"><button data-lg="en" aria-pressed="${LANG==='en'}" style="${LANG==='en'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">English<small>App in English – learn Faroese from English</small></button><button data-lg="da" aria-pressed="${LANG==='da'}" style="${LANG==='da'?'border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset':''}">Dansk<small>Appen på dansk – lær færøsk fra dansk</small></button></div>
   <div class="lab">${t('roleQ')}</div>${rolesHtml()}<p class="lead" style="max-width:420px;margin:0">${t('roleSub')}</p>
   <button class="btn wide" id="onbGo" style="max-width:420px;margin-top:8px">${t('onbGo')}</button>
   ${inst}
