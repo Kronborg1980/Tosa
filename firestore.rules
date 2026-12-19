@@ -33,8 +33,9 @@ service cloud.firestore {
     match /config/notify {
       allow read: if true;
       allow write: if isAdmin()
-        && request.resource.data.keys().hasOnly(['emails'])
-        && request.resource.data.emails is list && request.resource.data.emails.size() <= 10;
+        && request.resource.data.keys().hasOnly(['emails', 'mute'])
+        && request.resource.data.emails is list && request.resource.data.emails.size() <= 10
+        && (!('mute' in request.resource.data) || (request.resource.data.mute is list && request.resource.data.mute.size() <= 500));
     }
 
     match /config/admins {
