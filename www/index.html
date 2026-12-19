@@ -107,6 +107,16 @@ nav button[aria-current=page]{color:var(--pri)}
 .nm,.sheet input.nm{width:100%;max-width:420px;box-sizing:border-box;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;font:inherit;font-size:18px;font-weight:800}
 .nm:focus{outline:none;border-color:var(--pri)}
 .namecard{background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:14px;margin:14px 0 4px}.namecard b{font-size:17px;font-weight:900}.namecard p{margin:4px 0 10px;color:var(--mute)}.namecard .row{display:flex;gap:8px}.namecard .nm{flex:1}
+.stk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.stk div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}.stk small{display:block;font-size:12px;font-weight:800;color:var(--mute)}.stk b{font-size:22px;font-weight:900}
+.sttools{display:flex;gap:8px;margin-bottom:10px}.sttools .nm{flex:1;font-size:16px;padding:10px 12px}.sttools select{width:auto!important;min-width:120px}
+.stsort{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.stsort button{border:2px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:800}.stsort button.on{border-color:var(--pri);color:var(--pri)}
+.strow{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;color:inherit;font:inherit;cursor:pointer}
+.stn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stn b{font-size:16px;font-weight:900}.stn small{color:var(--mute);font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--grey);flex:none}.dot.on{background:var(--ok)}
+.stb{display:flex;align-items:center;gap:8px;margin-top:6px}.stb .sbar{flex:1}.stb span{font-weight:900;font-size:14px}.stl{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.sbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;background:var(--ok)}
+.stu{display:grid;grid-template-columns:1fr 80px 44px;gap:8px;align-items:center;font-size:14px;padding:4px 0}.stu b{text-align:right}
+.stadm{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.stadm small{color:var(--mute)}
 .gold{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:light-dark(#fff6d6,#2e2610);border:2px solid light-dark(#f2d675,#5a4a14);border-bottom-width:4px;border-radius:18px;padding:12px 14px;margin:14px 0 4px;color:inherit;font:inherit;cursor:pointer}
 .gold .gi{font-size:26px;line-height:1;flex:none}
 .gold small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:light-dark(#8a6400,#e0b84a)}
@@ -456,7 +466,7 @@ da:{navLearn:'Lær',navRead:'Læs',navTalk:'Tal',navStats:'Fremskridt',streak:'D
  instSet:'Installér som app',appLang:'SPROG I APPEN',pimNode:'Lydlektion',pimT:'Lydlektioner',pimSub:'Pimsleur-stil · håndfri · ca. 6–8 min. Lyt, og sig de færøske sætninger højt i pauserne.',
  pimIntro:x=>'Lydlektion: '+x+'. Lyt godt efter, og sig de færøske ord højt i pauserne.',pimThis:x=>'Sådan siger man: '+x+'.',pimHow:x=>'Hvordan siger man: '+x+'?',
  pimBuild:'Nu bygger vi sætningen op bagfra. Sig efter.',pimSlow:'Én gang til, langsomt.',pimReview:'Lad os gentage det hele.',pimDone:'Godt klaret! Lydlektionen er færdig.',
- pimRepeat:'SIG DET HØJT',pimMicOn:'🎤 Udtaletjek: TIL',pimMicOff:'🎤 Udtaletjek: FRA',pimSayNow:'SIG DET NU – JEG LYTTER',pimHeard:'Jeg hørte',pimGood:'Godt!',pimOk:'Næsten!',pimTry:'Prøv igen – hør det en gang til',pimNoHear:'Jeg hørte ikke noget – tal lidt højere',pimNeedT:'Hent Sóljas ører?',pimNeedP:'Udtaletjek bruger talegenkendelse på telefonen. Den hentes én gang (ca. 180 MB – brug gerne wifi).',pimLoading:'Henter talegenkendelse',pimThink:'Lytter efter…',pimYour:'DIN TUR – SIG DET PÅ FÆRØSK',pimListen:'LYT',pimPause:'Pause',pimPlay:'Fortsæt',pimStart:'Start',pimBackT:'Tilbage',pimSkipT:'Spring over',workH:'TIL ARBEJDET',genH:'FÆRØSK FOR ALLE',workTag:'arbejde',roleChange:'skift job',nameQ:'DIT NAVN',namePh:'Fornavn og efternavn',nameSub:'Din leder kan se, hvor langt du er nået.',nameNeed:'Skriv dit navn først',setName:'Dit navn',nameCardT:'Skriv dit navn',nameCardB:'Så kan din leder følge med i, hvor langt du er nået.',nameSave:'Gem',roleQ:'HVAD ARBEJDER DU MED?',roleSub:'Appen starter med det, du skal sige på jobbet – på Norröna, Hotel Hafnia, Hotel Brandan og andre steder.',setRole:'Mit job',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
+ pimRepeat:'SIG DET HØJT',pimMicOn:'🎤 Udtaletjek: TIL',pimMicOff:'🎤 Udtaletjek: FRA',pimSayNow:'SIG DET NU – JEG LYTTER',pimHeard:'Jeg hørte',pimGood:'Godt!',pimOk:'Næsten!',pimTry:'Prøv igen – hør det en gang til',pimNoHear:'Jeg hørte ikke noget – tal lidt højere',pimNeedT:'Hent Sóljas ører?',pimNeedP:'Udtaletjek bruger talegenkendelse på telefonen. Den hentes én gang (ca. 180 MB – brug gerne wifi).',pimLoading:'Henter talegenkendelse',pimThink:'Lytter efter…',pimYour:'DIN TUR – SIG DET PÅ FÆRØSK',pimListen:'LYT',pimPause:'Pause',pimPlay:'Fortsæt',pimStart:'Start',pimBackT:'Tilbage',pimSkipT:'Spring over',workH:'TIL ARBEJDET',genH:'FÆRØSK FOR ALLE',workTag:'arbejde',roleChange:'skift job',staffT:'Medarbejdere',nameQ:'DIT NAVN',namePh:'Fornavn og efternavn',nameSub:'Din leder kan se, hvor langt du er nået.',nameNeed:'Skriv dit navn først',setName:'Dit navn',nameCardT:'Skriv dit navn',nameCardB:'Så kan din leder følge med i, hvor langt du er nået.',nameSave:'Gem',roleQ:'HVAD ARBEJDER DU MED?',roleSub:'Appen starter med det, du skal sige på jobbet – på Norröna, Hotel Hafnia, Hotel Brandan og andre steder.',setRole:'Mit job',tmHeard:'Talegenkendelse',tmAi:'Sóljas svar',acc:'Konto',accLead:'Log ind for at gemme dit fremskridt i skyen og bruge det på flere enheder.',gLogin:'Log ind med Google',aLogin:'Log ind med Apple',logout:'Log ud',loggedAs:n=>'Logget ind som '+n,synced:'Fremskridt gemt i skyen',syncing:'Gemmer …',syncFail:'Kunne ikke gemme i skyen – prøver igen senere',loginFail:'Login mislykkedes',accOff:'Login er ikke sat op endnu.',cloudNewer:'Hentede dit fremskridt fra skyen',updTitle:'Ny version klar',updBody:v=>'Version '+v+' kan hentes – dit fremskridt bevares.',updBtn:'Opdatér',updNone:'Du har den nyeste version',updCheck:'Søg efter opdatering',updChecking:'Søger efter opdatering …',updFail:'Kunne ikke søge – tjek internet',updGet:'Henter ny version … åbn filen, når den er hentet, og tryk Installér.',pullT:'Træk for at opdatere',releaseT:'Slip for at opdatere',refreshing:'Opdaterer …',verT:'Version',updWeb:'Henter nyeste version af appen …',
  speakRepeat:'Lyt og sig det efter',speakRecall:'Sig det på færøsk',tapMic:'Tryk og tal',listeningNow:'Lytter … tal nu',checking:'Tjekker din udtale …',heardT:'Jeg hørte',tryAgain:'Prøv igen',cantSpeak:'Kan ikke tale nu',
  micNo:'Ingen adgang til mikrofonen – tillad den i telefonens indstillinger.',pronGreat:'Flot udtale!',pronOk:'Næsten – øv de røde ord',pronBad:'Lyt og prøv igen',sttFail:'Kunne ikke tjekke udtalen lige nu.',
  voiceBtn:'Stemmesamtale med Sólja',voiceSub:'Tal færøsk – hun lytter, svarer og retter din udtale',voiceNeed:'Tryk for at hente Sóljas stemme (ca. 180 MB, én gang)',waking:'Starter Sóljas stemme …',
@@ -505,7 +515,7 @@ en:{navLearn:'Learn',navRead:'Read',navTalk:'Talk',navStats:'Progress',streak:'D
  instSet:'Install as app',appLang:'APP LANGUAGE',pimNode:'Audio lesson',pimT:'Audio lessons',pimSub:'Pimsleur style · hands-free · about 6–8 min. Listen, and say the Faroese phrases out loud in the pauses.',
  pimIntro:x=>'Audio lesson: '+x+'. Listen carefully, and say the Faroese words out loud in the pauses.',pimThis:x=>'Here is how you say: '+x+'.',pimHow:x=>'How do you say: '+x+'?',
  pimBuild:'Now we build the sentence from the end. Repeat after me.',pimSlow:'Once more, slowly.',pimReview:'Let\'s go over everything again.',pimDone:'Well done! The audio lesson is finished.',
- pimRepeat:'SAY IT OUT LOUD',pimMicOn:'🎤 Pronunciation check: ON',pimMicOff:'🎤 Pronunciation check: OFF',pimSayNow:'SAY IT NOW – I AM LISTENING',pimHeard:'I heard',pimGood:'Great!',pimOk:'Almost!',pimTry:'Try again – listen once more',pimNoHear:'I did not hear anything – speak a bit louder',pimNeedT:'Download Sólja\'s ears?',pimNeedP:'Pronunciation check uses speech recognition on your phone. It is downloaded once (about 180 MB – Wi-Fi recommended).',pimLoading:'Downloading speech recognition',pimThink:'Checking…',pimYour:'YOUR TURN – SAY IT IN FAROESE',pimListen:'LISTEN',pimPause:'Pause',pimPlay:'Continue',pimStart:'Start',pimBackT:'Back',pimSkipT:'Skip',workH:'FOR WORK',genH:'FAROESE FOR EVERYONE',workTag:'work',roleChange:'change job',nameQ:'YOUR NAME',namePh:'First and last name',nameSub:'Your manager can see how far you have come.',nameNeed:'Please enter your name first',setName:'Your name',nameCardT:'Add your name',nameCardB:'So your manager can follow how far you have come.',nameSave:'Save',roleQ:'WHAT IS YOUR JOB?',roleSub:'The app starts with what you need to say at work – on Norröna, at Hotel Hafnia, Hotel Brandan and elsewhere.',setRole:'My job',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
+ pimRepeat:'SAY IT OUT LOUD',pimMicOn:'🎤 Pronunciation check: ON',pimMicOff:'🎤 Pronunciation check: OFF',pimSayNow:'SAY IT NOW – I AM LISTENING',pimHeard:'I heard',pimGood:'Great!',pimOk:'Almost!',pimTry:'Try again – listen once more',pimNoHear:'I did not hear anything – speak a bit louder',pimNeedT:'Download Sólja\'s ears?',pimNeedP:'Pronunciation check uses speech recognition on your phone. It is downloaded once (about 180 MB – Wi-Fi recommended).',pimLoading:'Downloading speech recognition',pimThink:'Checking…',pimYour:'YOUR TURN – SAY IT IN FAROESE',pimListen:'LISTEN',pimPause:'Pause',pimPlay:'Continue',pimStart:'Start',pimBackT:'Back',pimSkipT:'Skip',workH:'FOR WORK',genH:'FAROESE FOR EVERYONE',workTag:'work',roleChange:'change job',staffT:'Staff progress',nameQ:'YOUR NAME',namePh:'First and last name',nameSub:'Your manager can see how far you have come.',nameNeed:'Please enter your name first',setName:'Your name',nameCardT:'Add your name',nameCardB:'So your manager can follow how far you have come.',nameSave:'Save',roleQ:'WHAT IS YOUR JOB?',roleSub:'The app starts with what you need to say at work – on Norröna, at Hotel Hafnia, Hotel Brandan and elsewhere.',setRole:'My job',tmHeard:'Speech recognition',tmAi:'Sólja\'s reply',acc:'Account',accLead:'Sign in to save your progress in the cloud and use it on several devices.',gLogin:'Sign in with Google',aLogin:'Sign in with Apple',logout:'Sign out',loggedAs:n=>'Signed in as '+n,synced:'Progress saved in the cloud',syncing:'Saving …',syncFail:'Couldn\'t save to the cloud – will retry later',loginFail:'Sign-in failed',accOff:'Sign-in isn\'t set up yet.',cloudNewer:'Loaded your progress from the cloud',updTitle:'New version ready',updBody:v=>'Version '+v+' is available – your progress is kept.',updBtn:'Update',updNone:'You have the latest version',updCheck:'Check for update',updChecking:'Checking for update …',updFail:'Couldn\'t check – check your internet',updGet:'Downloading the new version … open the file when it\'s done and tap Install.',pullT:'Pull to refresh',releaseT:'Release to refresh',refreshing:'Refreshing …',verT:'Version',updWeb:'Getting the latest version of the app …',
  speakRepeat:'Listen and repeat',speakRecall:'Say it in Faroese',tapMic:'Tap and speak',listeningNow:'Listening … speak now',checking:'Checking your pronunciation …',heardT:'I heard',tryAgain:'Try again',cantSpeak:'Can\'t speak now',
  micNo:'No microphone access – allow it in your phone settings.',pronGreat:'Great pronunciation!',pronOk:'Almost – practise the red words',pronBad:'Listen and try again',sttFail:'Couldn\'t check pronunciation right now.',
  voiceBtn:'Voice chat with Sólja',voiceSub:'Speak Faroese – she listens, replies and corrects your pronunciation',voiceNeed:'Tap to download Sólja\'s voice (about 180 MB, once)',waking:'Starting Sólja\'s voice …',
@@ -788,7 +798,7 @@ function renderLearn(){
  const firstOpen=w=>{const i=LESSONS.findIndex(L=>!!L.unit.work===w&&!isDone(L.id));return i<0?LESSONS.length:i};
  const curW=firstOpen(true),curG=firstOpen(false),secCur=L=>P.unlockAll?LESSONS.length:(L.unit.work?curW:curG),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
  let h=updBanner()+installBanner()+`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
-  <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}<button class="btn sm ghost" id="goldBtn">⭐ ${t('goldT')}</button><button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`+nameCard()+goldCard();
+  <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}${CLOUD.admin?`<button class="btn sm" id="staffBtn">👔 ${t('staffT')}</button>`:''}<button class="btn sm ghost" id="goldBtn">⭐ ${t('goldT')}</button><button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`+nameCard()+goldCard();
  let k=0,num=0,lastWork=null;
  unitOrder().forEach(ui=>{const u=UNITS[ui];num++;
   if(!!u.work!==lastWork){lastWork=!!u.work;h+=`<div class="sechead"><b>${u.work?t('workH'):t('genH')}</b>${u.work?`<span>${esc(roleName(P.role||'all'))} · <button class="linkbtn" id="roleBtn" style="color:var(--pri)">${t('roleChange')}</button></span>`:''}</div>`}
@@ -802,7 +812,7 @@ function renderLearn(){
  });
  h+=`<p class="foot">Tosa · ${ALL.length} ${LANG==='en'?'words and phrases':'ord og sætninger'} · FSRS</p>`;
  $('learn').innerHTML=h;
- const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;$('goldBtn').onclick=()=>openTips();const nb=$('ncSave');if(nb)nb.onclick=()=>{const v=$('ncName').value.trim().slice(0,50);if(!v){toast(t('nameNeed'));return}P.name=v;save();report('start');refresh()};const gc=$('goldCard');if(gc)gc.onclick=()=>openTips(gc.dataset.i);const rb=$('roleBtn');if(rb)rb.onclick=openRole;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
+ const db=$('dueBtn');if(db)db.onclick=startReview;$('gramBtn').onclick=openGrammar;$('goldBtn').onclick=()=>openTips();const stb=$('staffBtn');if(stb)stb.onclick=openStaff;const nb=$('ncSave');if(nb)nb.onclick=()=>{const v=$('ncName').value.trim().slice(0,50);if(!v){toast(t('nameNeed'));return}P.name=v;save();report('start');refresh()};const gc=$('goldCard');if(gc)gc.onclick=()=>openTips(gc.dataset.i);const rb=$('roleBtn');if(rb)rb.onclick=openRole;wireInstall();const ub=$('updBtn');if(ub)ub.onclick=getApk;
  $('learn').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,L=LESSONS[i];if(isDone(L.id)||i<=secCur(L))startLesson(L)});
  $('learn').querySelectorAll('[data-pim]').forEach(b=>b.onclick=()=>openPimList(+b.dataset.pim));
  $('learn').querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('locked'))openTalk(+b.dataset.talk)});
@@ -1328,6 +1338,65 @@ async function report(kind,L){
   else if(kind==='audio'&&L){title=`${P.name} finished an audio lesson`;msg=`${enT(L.unit.t)} – ${enT(L.t)}\nAudio lessons: ${audio}`;tag='headphones'}
   if(title)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,title,message:msg,tags:[tag]})}).catch(()=>{});
  }catch(e){console.error('report',e)}}
+/* ================= admin: medarbejdernes fremskridt (kun for ledere) ================= */
+const STAFF={data:[],sort:{k:'lastAt',d:-1},sel:null,unsub:null,q:'',role:''};
+function agoTxt(ms){if(!ms)return '–';const m=(Date.now()-ms)/6e4,da=LANG==='da';if(m<2)return da?'lige nu':'just now';if(m<60)return Math.round(m)+(da?' min. siden':' min ago');const h=m/60;if(h<24)return Math.round(h)+(da?' t. siden':' h ago');const d=h/24;if(d<14)return Math.round(d)+(da?' dage siden':' days ago');return new Date(ms).toLocaleDateString(da?'da-DK':'en-GB')}
+function openStaff(){
+ const da=LANG==='da',T=(a,b)=>da?a:b;
+ openSheet('👔 '+t('staffT'),`<div id="stK" class="stk"></div>
+  <div class="sttools"><input id="stQ" class="nm" placeholder="${T('Søg navn…','Search name…')}"><select id="stR"><option value="">${T('Alle job','All jobs')}</option>${ROLES.map(r=>`<option value="${r.v}">${esc(da?r.da:r.en)}</option>`).join('')}</select></div>
+  <div id="stList"><p class="lead">${T('Henter…','Loading…')}</p></div>
+  <div id="stDet"></div>
+  <div class="osbox" style="margin-top:16px"><h3>🔔 ${T('Notits på telefonen','Notifications on your phone')}</h3><ol class="lead" style="padding-left:20px;margin:0"><li>${T('Installér den gratis app <b>ntfy</b>.','Install the free app <b>ntfy</b>.')}</li><li>${T('Tryk <b>+</b> og abonnér på','Tap <b>+</b> and subscribe to')} <b style="user-select:all;word-break:break-all">${esc(window.TOSA_NTFY||'')}</b></li><li>${T('Du får besked, når nogen starter eller gennemfører en lektion.','You get a notification when someone starts or completes a lesson.')}</li></ol></div>
+  <div id="stAdm"></div>`);
+ $('stQ').value=STAFF.q;$('stR').value=STAFF.role;
+ $('stQ').oninput=e=>{STAFF.q=e.target.value;staffDraw()};$('stR').onchange=e=>{STAFF.role=e.target.value;staffDraw()};
+ STAFF.unsub&&STAFF.unsub();
+ STAFF.unsub=CLOUD.F.onSnapshot(CLOUD.F.collection(CLOUD.db,'progress'),snap=>{
+  STAFF.data=snap.docs.map(x=>{const d=x.data();return{id:x.id,name:d.name||'?',role:d.role||'all',xp:+d.xp||0,streak:+d.streak||0,lessons:+d.lessons||0,work:+d.work||0,workTotal:+d.workTotal||0,total:+d.total||0,audio:+d.audio||0,done:d.done||'',last:d.last||'',lastAt:+d.lastAt||0,created:+d.created||0}});staffDraw()},
+  e=>{const l=$('stList');if(l)l.innerHTML=`<p class="lead" style="color:var(--acc)">${T('Ingen adgang. Er databasereglerne udgivet?','No access. Have the database rules been published?')}</p>`});
+ const obs=new MutationObserver(()=>{if($('sheet').hidden||!$('stList')){STAFF.unsub&&STAFF.unsub();STAFF.unsub=null;obs.disconnect()}});obs.observe($('sheet'),{attributes:true,childList:true,subtree:true});
+ staffAdmins();
+}
+function staffDraw(){
+ const l=$('stList');if(!l)return;const da=LANG==='da',T=(a,b)=>da?a:b,D=STAFF.data,q=STAFF.q.trim().toLowerCase();
+ let list=D.filter(d=>(!q||d.name.toLowerCase().includes(q))&&(!STAFF.role||d.role===STAFF.role));
+ const k=STAFF.sort.k;list.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k]):(a[k]||0)-(b[k]||0))*STAFF.sort.d);
+ const week=D.filter(d=>Date.now()-d.lastAt<7*864e5).length,avg=D.length?Math.round(D.reduce((a,d)=>a+(d.workTotal?d.work/d.workTotal:0),0)/D.length*100):0;
+ $('stK').innerHTML=[[T('Medarbejdere','Staff'),D.length],[T('Aktive 7 dage','Active 7 days'),week],[T('Lektioner','Lessons'),D.reduce((a,d)=>a+d.lessons,0)],[T('Gns. arbejde','Avg. work'),avg+'%']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+ const sorts=[['lastAt',T('Senest','Recent')],['name',T('Navn','Name')],['work',T('Fremskridt','Progress')],['xp','XP']];
+ l.innerHTML=`<div class="stsort">${sorts.map(([v,n])=>`<button data-s="${v}" class="${k===v?'on':''}">${n}</button>`).join('')}</div>`+
+  (list.length?list.map(d=>{const pc=d.workTotal?Math.round(d.work/d.workTotal*100):0,on=Date.now()-d.lastAt<864e5,r=ROLES.find(x=>x.v===d.role);
+   return `<button class="strow" data-id="${d.id}"><div class="stn"><span class="dot${on?' on':''}"></span><b>${esc(d.name)}</b><small>${esc(r?(da?r.da:r.en):d.role)} · ${agoTxt(d.lastAt)}</small></div><div class="stb"><div class="sbar"><i style="width:${pc}%"></i></div><span>${d.work}/${d.workTotal}</span></div>${d.last?`<small class="stl">${esc(d.last)}</small>`:''}</button>`}).join('')
+  :`<p class="lead">${D.length?T('Ingen match.','No match.'):T('Ingen medarbejdere endnu. De dukker op her, når de har skrevet deres navn i Tosa.','No staff yet. They appear here once they have entered their name in Tosa.')}</p>`);
+ l.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const v=b.dataset.s;STAFF.sort=STAFF.sort.k===v?{k:v,d:-STAFF.sort.d}:{k:v,d:v==='name'?1:-1};staffDraw()});
+ l.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{STAFF.sel=STAFF.sel===b.dataset.id?null:b.dataset.id;staffDet()});
+ staffDet();
+}
+function staffDet(){
+ const el=$('stDet');if(!el)return;const d=STAFF.data.find(x=>x.id===STAFF.sel);if(!d){el.innerHTML='';return}
+ const da=LANG==='da',T=(a,b)=>da?a:b,done=new Set(d.done.split(',').filter(Boolean));
+ const rows=UNITS.map((u,ui)=>({u,n:u.L.length,k:u.L.filter((x,li)=>done.has(`u${ui}l${li}`)).length})).filter(x=>x.u.work||x.k);
+ el.innerHTML=`<div class="osbox" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${esc(d.name)}</h3><button class="btn sm ghost" id="stX">✕</button></div>
+  <p class="lead" style="margin:6px 0 10px">${d.lessons}/${d.total} ${T('lektioner','lessons')} · ${d.audio} ${T('lydlektioner','audio')} · ${d.xp} XP · ${T('stime','streak')} ${d.streak} · ${T('startet','started')} ${d.created?new Date(d.created).toLocaleDateString(da?'da-DK':'en-GB'):'–'}</p>
+  ${rows.map(x=>`<div class="stu"><span>${x.u.work?'💼 ':''}${esc(gl(x.u.t))}</span><div class="sbar"><i style="width:${x.n?Math.round(x.k/x.n*100):0}%"></i></div><b>${x.k}/${x.n}</b></div>`).join('')}
+  <button class="linkbtn" id="stDel" style="color:var(--acc);margin-top:10px">${T('Fjern fra listen','Remove from list')}</button></div>`;
+ $('stX').onclick=()=>{STAFF.sel=null;staffDet()};
+ $('stDel').onclick=()=>ask(T('Fjern fra listen?','Remove from list?'),d.name,async()=>{try{await CLOUD.F.deleteDoc(CLOUD.F.doc(CLOUD.db,'progress',d.id));STAFF.sel=null}catch(e){toast('Error')}});
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function staffAdmins(){
+ const el=$('stAdm');if(!el||!CLOUD.owner)return;const da=LANG==='da',T=(a,b)=>da?a:b,ref=CLOUD.F.doc(CLOUD.db,'config','admins');
+ let emails=[];try{const x=await CLOUD.F.getDoc(ref);emails=x.exists()?(x.data().emails||[]):[]}catch(e){}
+ const draw=()=>{el.innerHTML=`<div class="osbox" style="margin-top:12px"><h3>${T('Hvem kan se medarbejdere','Who can see staff')}</h3>
+  <div class="stadm"><span>${esc(window.TOSA_OWNER)} <small>(${T('ejer','owner')})</small></span></div>
+  ${emails.map((m,i)=>`<div class="stadm"><span>${esc(m)}</span><button class="btn sm ghost" data-rm="${i}">${T('Fjern','Remove')}</button></div>`).join('')}
+  <div class="row" style="display:flex;gap:8px;margin-top:8px"><input id="stNew" class="nm" type="email" placeholder="navn@gmail.com" style="flex:1"><button class="btn sm" id="stAdd">${T('Tilføj','Add')}</button></div>
+  <p class="lead" style="margin:6px 0 0">${T('De logger ind med Google i Tosa (Indstillinger), så får de knappen.','They sign in with Google in Tosa (Settings) and then get the button.')}</p></div>`;
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{emails.splice(+b.dataset.rm,1);try{await CLOUD.F.setDoc(ref,{emails})}catch(e){toast('Error')}draw()});
+  $('stAdd').onclick=async()=>{const m=$('stNew').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast(T('Skriv en e-mail','Enter an email'));return}if(!emails.includes(m))emails.push(m);try{await CLOUD.F.setDoc(ref,{emails});draw()}catch(e){toast(T('Kunne ikke gemme – er reglerne udgivet?','Could not save – are the rules published?'))}}};
+ draw();
+}
 /* ================= guldkorn (servicetips) ================= */
 const TIPS=C.tips||[],TCATS=C.tipCats||[];
 function tipOfDay(){if(!TIPS.length)return -1;const n=Math.floor(Date.now()/864e5);return (n*7)%TIPS.length}
@@ -1481,7 +1550,7 @@ async function fbInit(){
  const a=app.initializeApp(window.TOSA_FIREBASE);CLOUD.A=A;CLOUD.F=F;CLOUD.auth=A.getAuth(a);CLOUD.db=F.getFirestore(a);
  try{await A.setPersistence(CLOUD.auth,A.browserLocalPersistence)}catch(e){}
  if(!NATIVE)A.getRedirectResult(CLOUD.auth).catch(()=>{});
- A.onAuthStateChanged(CLOUD.auth,u=>{CLOUD.user=u;if(u)cloudPull();accRefresh()});
+ A.onAuthStateChanged(CLOUD.auth,u=>{CLOUD.user=u;CLOUD.admin=false;CLOUD.owner=false;if(u){cloudPull();checkAdmin()}accRefresh();refresh()});
  return true}
 function nativeAuth(){if(!NATIVE)return null;try{return(window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('FirebaseAuthentication'))}catch(e){return null}}
 async function login(kind){
@@ -1510,13 +1579,17 @@ function cloudPush(now){
   catch(e){console.error('push',e);CLOUD.state='fail'}accRefresh()},now?50:2500)}
 function accHtml(){
  if(!CLOUD.on)return `<p class="lead">${t('accOff')}</p>`;
- const u=CLOUD.user;
+ const u=CLOUD.user;const staffB=CLOUD.admin?`<button class="btn wide" id="accStaff" style="margin-top:8px">👔 ${t('staffT')}</button>`:'';
  if(u)return `<div class="osbox" style="margin-top:6px;display:flex;gap:12px;align-items:center">${u.photoURL&&/^https:/.test(u.photoURL)?`<img src="${esc(u.photoURL)}" alt="" width="44" height="44" style="border-radius:50%" referrerpolicy="no-referrer">`:''}
   <div style="flex:1"><b>${esc(t('loggedAs',u.displayName||u.email||''))}</b><div class="lead" style="margin:2px 0 0" id="accSt">${CLOUD.state==='busy'?t('syncing'):CLOUD.state==='fail'?t('syncFail'):t('synced')}</div></div><button class="btn sm ghost" id="accOut">${t('logout')}</button></div>`;
  return `<p class="lead" style="margin:0 0 8px">${t('accLead')}</p><div class="hrow" style="margin-top:0"><button class="btn sm" id="accG" style="background:#fff;color:#1f1f1f;box-shadow:0 4px 0 var(--greyd);border:2px solid var(--line)"><svg width="18" height="18" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:6px" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${t('gLogin')}</button>
   ${window.TOSA_APPLE_LOGIN?`<button class="btn sm" id="accA" style="background:#000;color:#fff;box-shadow:0 4px 0 #333">${t('aLogin')}</button>`:''}</div>`}
 function wireAcc(){const g=$('accG');if(g)g.onclick=()=>login('google');const a=$('accA');if(a)a.onclick=()=>login('apple');const o=$('accOut');if(o)o.onclick=logout}
-function accRefresh(){const box=$('accBox');if(box){box.innerHTML=accHtml();wireAcc()}}
+async function checkAdmin(){const u=CLOUD.user;if(!u)return;
+ const em=(u.email||'').toLowerCase();CLOUD.owner=em===(window.TOSA_OWNER||'').toLowerCase();
+ if(CLOUD.owner)CLOUD.admin=true;else{try{await CLOUD.F.getDoc(CLOUD.F.doc(CLOUD.db,'config','admins'));CLOUD.admin=true}catch(e){CLOUD.admin=false}}
+ accRefresh();refresh()}
+function accRefresh(){const box=$('accBox');if(box){box.innerHTML=accHtml()+(CLOUD.admin?`<button class="btn wide" id="accStaff" style="margin-top:8px">👔 ${t('staffT')}</button>`:'');wireAcc();const sb=$('accStaff');if(sb)sb.onclick=openStaff}}
 if(P.name)setTimeout(()=>report('sync'),2500);
 if(CLOUD.on)setTimeout(()=>fbInit().catch(e=>console.error('fb',e)),300);
 
