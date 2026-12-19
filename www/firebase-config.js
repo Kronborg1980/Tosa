@@ -20,3 +20,8 @@ window.TOSA_FIREBASE = {
 };
 */
 window.TOSA_APPLE_LOGIN = false; /* sæt til true, når "Sign in with Apple" er sat op i Firebase (kræver Apple Developer-konto) */
+
+/* Push-notitser til ledere via den gratis app "ntfy" (ntfy.sh). Abonnér på dette emne i appen. */
+window.TOSA_NTFY = "tosa-staff-e02b0885cf1d";
+/* Ejer af admin-siden (kan tilføje andre ledere). */
+window.TOSA_OWNER = "kronborgnielsen@gmail.com";

@@ -1,12 +1,40 @@
 rules_version = '2';
-// Tosa: hver bruger kan kun læse og skrive sit eget fremskridt.
+// Tosa
+// - users/{uid}: hver bruger kan kun læse og skrive sit eget fremskridt (Google-login).
+// - progress/{id}: medarbejdernes navn og fremskridt, som lederne ser på admin-siden.
+// - config/admins: listen over ledere. Kun ejeren kan ændre den.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function isOwner() { return signedIn() && request.auth.token.email == 'kronborgnielsen@gmail.com'; }
+    function isAdmin() {
+      return isOwner() || (signedIn()
+        && exists(/databases/$(database)/documents/config/admins)
+        && request.auth.token.email in get(/databases/$(database)/documents/config/admins).data.emails);
+    }
+
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['p', 'updatedAt', 'name'])
         && request.resource.data.p is string && request.resource.data.p.size() < 900000;
+    }
+
+    match /progress/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if id.matches('d[0-9a-f]{24}')
+        && request.resource.data.keys().hasOnly(['name', 'role', 'lang', 'xp', 'streak', 'lessons', 'work', 'workTotal', 'total', 'audio', 'done', 'last', 'lastAt', 'created', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 50
+        && request.resource.data.done is string && request.resource.data.done.size() < 4000
+        && request.resource.data.last is string && request.resource.data.last.size() < 300;
+    }
+
+    match /config/admins {
+      allow read: if isAdmin();
+      allow write: if isOwner()
+        && request.resource.data.keys().hasOnly(['emails'])
+        && request.resource.data.emails is list && request.resource.data.emails.size() <= 50;
     }
   }
 }
