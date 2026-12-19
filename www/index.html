@@ -62,7 +62,17 @@ nav{display:flex;border-top:2px solid var(--line);padding-bottom:env(safe-area-i
 nav button{flex:1;border:0;background:none;padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:56px}
 nav button[aria-current=page]{color:var(--pri)}
 /* home + path */
-.hello{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:14px}
+.hello{display:flex;flex-direction:column;gap:12px;background:var(--soft);border-radius:18px;padding:14px}
+.htop{display:flex;gap:14px;align-items:center}
+.hacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hacts .btn{width:100%;margin:0}
+.hello>.btn.wide{margin:0}
+.adminbar{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 16px;border-radius:16px;border:2px solid var(--pri);background:var(--card);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.adminbar span{font-size:22px}.adminbar b{flex:1;font-weight:900;font-size:16px}.adminbar i{font-style:normal;font-size:26px;color:var(--pri);line-height:1}
+.sset{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px 16px 16px;margin-bottom:14px}
+.sset h4{margin:12px 0 2px;font:900 13px Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sset label.f{margin-top:12px}
+.sset .osbox{border:0;padding:0;margin:0}
+.sset details summary{cursor:pointer;font-weight:800;padding:12px 0 0}
 .hello svg{flex:none}
 .hello b{font-size:18px;font-weight:900;display:block}
 .hello span{font-size:14px;color:var(--mute)}
@@ -797,8 +807,9 @@ const OFF=[0,56,84,56,0,-56,-84,-56];
 function renderLearn(){
  const firstOpen=w=>{const i=LESSONS.findIndex(L=>!!L.unit.work===w&&!isDone(L.id));return i<0?LESSONS.length:i};
  const curW=firstOpen(true),curG=firstOpen(false),secCur=L=>P.unlockAll?LESSONS.length:(L.unit.work?curW:curG),tx=P.today.day===day()?P.today.xp:0,due=dueList().length;
- let h=updBanner()+installBanner()+`<div class="hello">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span>
-  <div class="hrow">${due?`<button class="btn sm red" id="dueBtn">${t('review',due)}</button>`:''}${CLOUD.admin?`<button class="btn sm" id="staffBtn">👔 ${t('staffT')}</button>`:''}<button class="btn sm ghost" id="goldBtn">⭐ ${t('goldT')}</button><button class="btn sm ghost" id="gramBtn">${t('grammar')}</button></div></div></div>`+nameCard()+goldCard();
+ let h=updBanner()+installBanner()+`<div class="hello"><div class="htop">${PUFFIN(64)}<div><b>${!Object.keys(P.done).length?t('hiFirst'):tx>=P.goal?t('hiGoal'):t('hiLeft',Math.max(0,P.goal-tx))}</b><span>${streakNow()?t('hiStreak',streakNow()):t('hiNoStreak')}</span></div></div>
+  ${due?`<button class="btn wide red" id="dueBtn">${t('review',due)}</button>`:''}<div class="hacts"><button class="btn sm ghost" id="goldBtn">⭐ ${t('goldT')}</button><button class="btn sm ghost" id="gramBtn">📖 ${t('grammar')}</button></div></div>`
+  +(CLOUD.admin?`<button class="adminbar" id="staffBtn"><span>👔</span><b>${t('staffT')}</b><i>›</i></button>`:'')+nameCard()+goldCard();
  let k=0,num=0,lastWork=null;
  unitOrder().forEach(ui=>{const u=UNITS[ui];num++;
   if(!!u.work!==lastWork){lastWork=!!u.work;h+=`<div class="sechead"><b>${u.work?t('workH'):t('genH')}</b>${u.work?`<span>${esc(roleName(P.role||'all'))} · <button class="linkbtn" id="roleBtn" style="color:var(--pri)">${t('roleChange')}</button></span>`:''}</div>`}
@@ -1414,24 +1425,26 @@ function openTips(hi){
 }
 function openGrammar(){openSheet(t('grammar'),C.grammar.map((g,i)=>`<details class="g"${i===0?' open':''}><summary>${esc(gl(g.t))}</summary>${gl(g.b)}</details>`).join(''))}
 function openSettings(){
- openSheet(t('settings'),`
- <label class="f" style="margin-top:0">${t('acc')}</label><div id="accBox">${accHtml()}</div>
- ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:14px">${t('instSet')}</button>`}
- <div class="hrow" style="align-items:center"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>
- <label class="f">${t('setRole')}</label><select id="sRole">${ROLES.map(r=>`<option value="${r.v}">${esc(LANG==='en'?r.en:r.da)}</option>`).join('')}</select>
- <label class="f">${t('setName')}</label><input id="sName" class="nm" maxlength="50" placeholder="${t('namePh')}" value="${esc(P.name||'')}">
- <label class="f">${t('setTheme')}</label><select id="sTheme"><option value="auto">${t('thAuto')}</option><option value="light">${t('thLight')}</option><option value="dark">${t('thDark')}</option></select>
- <label class="f">${t('setLang')}</label><select id="sLang"><option value="en">English</option><option value="da">Dansk</option></select>
- <label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
- <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin-top:6px">${t('retHelp')}</p>
- <label class="tog" style="margin-top:10px"><input type="checkbox" id="sUnlock">${t('setUnlock')}</label>
- <label class="tog" style="margin-top:12px"><input type="checkbox" id="sAuto">${t('setAuto')}</label>
- <label class="f">${t('setSpace')}</label>${dlHtml()}
- <label class="f">${t('backup')}</label><div class="hrow"><button class="btn sm" id="sCopy">${t('copy')}</button><button class="btn sm ghost" id="sRestore">${t('restore')}</button></div>
- <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
- <div style="margin-top:22px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div>
- ${methodHtml()}`);
- wireAcc();const si=$('sInst');if(si)si.onclick=openInstall;$('sUpd').onclick=()=>{toast(t('updChecking'));checkUpdate(true)};
+ const sec=(ti,h)=>`<div class="sset"><h4>${ti}</h4>${h}</div>`,da=LANG==='da';
+ openSheet(t('settings'),
+ sec(da?'Dig':'You',`<label class="f">${t('setName')}</label><input id="sName" class="nm" maxlength="50" placeholder="${t('namePh')}" value="${esc(P.name||'')}">
+  <label class="f">${t('setRole')}</label><select id="sRole">${ROLES.map(r=>`<option value="${r.v}">${esc(LANG==='en'?r.en:r.da)}</option>`).join('')}</select>`)
+ +sec(t('acc'),`<div id="accBox" style="margin-top:10px">${accHtml()}</div>`)
+ +sec(da?'App':'App',`<label class="f">${t('setLang')}</label><select id="sLang"><option value="en">English</option><option value="da">Dansk</option></select>
+  <label class="f">${t('setTheme')}</label><select id="sTheme"><option value="auto">${t('thAuto')}</option><option value="light">${t('thLight')}</option><option value="dark">${t('thDark')}</option></select>
+  <label class="tog" style="margin-top:14px"><input type="checkbox" id="sAuto">${t('setAuto')}</label>
+  ${NATIVE?'':`<button class="btn wide" id="sInst" style="margin-top:14px">${t('instSet')}</button>`}
+  <div class="hrow" style="align-items:center;margin-top:14px"><button class="btn sm ghost" id="sUpd">${t('updCheck')}</button><span class="lead" style="margin:0">${MYVER?t('verT')+' '+MYVER.v:''}</span></div>`)
+ +sec(da?'Læring':'Learning',`<label class="f">${t('setGoal')}</label><select id="sGoal">${[10,20,30,50,80].map(n=>`<option value="${n}">${n} XP</option>`).join('')}</select>
+  <label class="f">${t('setRet')}</label><select id="sRet"><option value="0.85">85%</option><option value="0.9">90%</option><option value="0.95">95%</option></select><p class="lead" style="margin:6px 0 0">${t('retHelp')}</p>
+  <label class="tog" style="margin-top:14px"><input type="checkbox" id="sUnlock">${t('setUnlock')}</label>`)
+ +sec(t('setSpace'),`<div style="margin-top:10px">${dlHtml()}</div>`)
+ +sec(t('backup'),`<details><summary>${da?'Backup og nulstilling':'Backup and reset'}</summary>
+  <div class="hrow"><button class="btn sm" id="sCopy">${t('copy')}</button><button class="btn sm ghost" id="sRestore">${t('restore')}</button></div>
+  <textarea id="sBox" placeholder="${esc(t('pasteHere'))}" style="margin-top:10px"></textarea>
+  <div style="margin-top:16px"><button class="btn bad sm" id="sReset">${t('reset')}</button></div></details>`)
+ +`${methodHtml()}`);
+ accRefresh();const si=$('sInst');if(si)si.onclick=openInstall;$('sUpd').onclick=()=>{toast(t('updChecking'));checkUpdate(true)};
  $('sRole').value=P.role||'all';$('sRole').onchange=e=>setRole(e.target.value);
  $('sLang').value=LANG;$('sAuto').checked=autoOn();$('sAuto').onchange=e=>{P.autoplay=e.target.checked;save()};
  wireDl();
