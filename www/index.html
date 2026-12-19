@@ -1349,7 +1349,21 @@ async function report(kind,L){
    title=uDone?`${P.name} finished "${enT(L.unit.t)}"`:`${P.name} completed a lesson`;msg=`${enT(L.unit.t)} – ${enT(L.t)}\nWork lessons: ${wDone}/${work.length} · All lessons: ${doneIds.length}/${total} · ${P.xp} XP`;tag=uDone?'trophy':'white_check_mark'}
   else if(kind==='audio'&&L){title=`${P.name} finished an audio lesson`;msg=`${enT(L.unit.t)} – ${enT(L.t)}\nAudio lessons: ${audio}`;tag='headphones'}
   if(title)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic,title,message:msg,tags:[tag]})}).catch(()=>{});
+  /* milepæle → e-mail til ledere */
+  const ms=[];
+  if(kind==='lesson'&&L){
+   if(doneIds.length===1)ms.push('completed the first lesson');
+   if(L.unit.L.every((x,li)=>P.done[`u${L.ui}l${li}`]))ms.push(`finished the unit "${enT(L.unit.t)}"`);
+   if(L.unit.work){const pc=n=>Math.floor(n/work.length*4);if(pc(wDone)>pc(wDone-1))ms.push(wDone>=work.length?'completed ALL work lessons 🎉':`reached ${pc(wDone)*25}% of the work lessons`)}
+   if(streakNow()===7||streakNow()===30)ms.push(`has a ${streakNow()}-day streak`)}
+  if(kind==='audio'&&audio===1)ms.push('finished the first audio lesson');
+  if(ms.length)milestoneMail(`Tosa: ${P.name} ${ms[0]}`,`${P.name} ${ms.join(', and ')}.\n\nWork lessons: ${wDone}/${work.length}\nAll lessons: ${doneIds.length}/${total}\nAudio lessons: ${audio}\nXP: ${P.xp} · Streak: ${streakNow()} days\nLast: ${last}\n\nSee everyone in Tosa → Staff progress.`);
  }catch(e){console.error('report',e)}}
+async function milestoneMail(title,message){
+ try{const cfg=window.TOSA_FIREBASE;const r=await fetch(`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/config/notify?key=${cfg.apiKey}`);if(!r.ok)return;
+  const j=await r.json(),list=((j.fields&&j.fields.emails&&j.fields.emails.arrayValue&&j.fields.emails.arrayValue.values)||[]).map(v=>v.stringValue).filter(Boolean).slice(0,10);
+  for(const email of list)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:window.TOSA_NTFY+'-mail',title,message,email,tags:['trophy']})}).catch(()=>{});
+ }catch(e){}}
 /* ================= admin: medarbejdernes fremskridt (kun for ledere) ================= */
 const STAFF={data:[],sort:{k:'lastAt',d:-1},sel:null,unsub:null,q:'',role:''};
 function agoTxt(ms){if(!ms)return '–';const m=(Date.now()-ms)/6e4,da=LANG==='da';if(m<2)return da?'lige nu':'just now';if(m<60)return Math.round(m)+(da?' min. siden':' min ago');const h=m/60;if(h<24)return Math.round(h)+(da?' t. siden':' h ago');const d=h/24;if(d<14)return Math.round(d)+(da?' dage siden':' days ago');return new Date(ms).toLocaleDateString(da?'da-DK':'en-GB')}
@@ -1360,7 +1374,7 @@ function openStaff(){
   <div id="stList"><p class="lead">${T('Henter…','Loading…')}</p></div>
   <div id="stDet"></div>
   <div class="osbox" style="margin-top:16px"><h3>🔔 ${T('Notits på telefonen','Notifications on your phone')}</h3><ol class="lead" style="padding-left:20px;margin:0"><li>${T('Installér den gratis app <b>ntfy</b>.','Install the free app <b>ntfy</b>.')}</li><li>${T('Tryk <b>+</b> og abonnér på','Tap <b>+</b> and subscribe to')} <b style="user-select:all;word-break:break-all">${esc(window.TOSA_NTFY||'')}</b></li><li>${T('Du får besked, når nogen starter eller gennemfører en lektion.','You get a notification when someone starts or completes a lesson.')}</li></ol></div>
-  <div id="stAdm"></div>`);
+  <div id="stMail"></div><div id="stAdm"></div>`);
  $('stQ').value=STAFF.q;$('stR').value=STAFF.role;
  $('stQ').oninput=e=>{STAFF.q=e.target.value;staffDraw()};$('stR').onchange=e=>{STAFF.role=e.target.value;staffDraw()};
  STAFF.unsub&&STAFF.unsub();
@@ -1373,7 +1387,7 @@ function openStaff(){
   STAFF.data=Object.values(by);staffDraw()},
   e=>{const l=$('stList');if(l)l.innerHTML=`<p class="lead" style="color:var(--acc)">${T('Ingen adgang. Er databasereglerne udgivet?','No access. Have the database rules been published?')}</p>`});
  const obs=new MutationObserver(()=>{if($('sheet').hidden||!$('stList')){STAFF.unsub&&STAFF.unsub();STAFF.unsub=null;obs.disconnect()}});obs.observe($('sheet'),{attributes:true,childList:true,subtree:true});
- staffAdmins();
+ staffAdmins();staffMail();
 }
 function staffDraw(){
  const l=$('stList');if(!l)return;const da=LANG==='da',T=(a,b)=>da?a:b,D=STAFF.data,q=STAFF.q.trim().toLowerCase();
@@ -1402,6 +1416,20 @@ function staffDet(){
  $('stDel').onclick=()=>ask(T('Fjern fra listen?','Remove from list?'),d.name,async()=>{try{for(const id of(d.ids||[d.id]))await CLOUD.F.deleteDoc(CLOUD.F.doc(CLOUD.db,'progress',id));STAFF.sel=null}catch(e){toast('Error')}});
  el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+async function staffMail(){
+ const el=$('stMail');if(!el)return;const da=LANG==='da',T=(a,b)=>da?a:b,ref=CLOUD.F.doc(CLOUD.db,'config','notify'),me=(CLOUD.user&&CLOUD.user.email||'').toLowerCase();
+ let emails=[];try{const x=await CLOUD.F.getDoc(ref);emails=x.exists()?(x.data().emails||[]):[]}catch(e){}
+ const saveL=async()=>{try{await CLOUD.F.setDoc(ref,{emails})}catch(e){toast(T('Kunne ikke gemme – er de nye regler udgivet?','Could not save – are the new rules published?'))}draw()};
+ const draw=()=>{el.innerHTML=`<div class="osbox" style="margin-top:12px"><h3>📧 ${T('E-mail ved milepæle','Email at milestones')}</h3>
+  <p class="lead" style="margin:0 0 8px">${T('Mail når nogen gennemfører første lektion, et helt emne, 25/50/75/100 % af arbejdslektionerne eller får 7 dages stime.','Email when someone completes their first lesson, a whole unit, 25/50/75/100% of the work lessons, or reaches a 7-day streak.')}</p>
+  ${emails.map((m,i)=>`<div class="stadm"><span>${esc(m)}</span><button class="btn sm ghost" data-mrm="${i}">${T('Fjern','Remove')}</button></div>`).join('')}
+  ${me&&!emails.includes(me)?`<button class="btn sm" id="stMe" style="margin-top:8px">${T('Send til mig','Email me')} (${esc(me)})</button>`:''}
+  <div style="display:flex;gap:8px;margin-top:8px"><input id="stMNew" class="nm" type="email" placeholder="${T('anden e-mail','other email')}" style="flex:1;font-size:16px;padding:10px 12px"><button class="btn sm" id="stMAdd">${T('Tilføj','Add')}</button></div>
+  <p class="lead" style="margin:6px 0 0">${T('Første mail kommer fra ntfy.sh – tjek evt. spam.','The first email comes from ntfy.sh – check spam if needed.')}</p></div>`;
+  el.querySelectorAll('[data-mrm]').forEach(b=>b.onclick=()=>{emails.splice(+b.dataset.mrm,1);saveL()});
+  const mb=$('stMe');if(mb)mb.onclick=()=>{emails.push(me);saveL()};
+  $('stMAdd').onclick=()=>{const m=$('stMNew').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast(T('Skriv en e-mail','Enter an email'));return}if(!emails.includes(m)&&emails.length<10)emails.push(m);saveL()}};
+ draw()}
 async function staffAdmins(){
  const el=$('stAdm');if(!el||!CLOUD.owner)return;const da=LANG==='da',T=(a,b)=>da?a:b,ref=CLOUD.F.doc(CLOUD.db,'config','admins');
  let emails=[];try{const x=await CLOUD.F.getDoc(ref);emails=x.exists()?(x.data().emails||[]):[]}catch(e){}

@@ -30,6 +30,13 @@ service cloud.firestore {
         && request.resource.data.last is string && request.resource.data.last.size() < 300;
     }
 
+    match /config/notify {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['emails'])
+        && request.resource.data.emails is list && request.resource.data.emails.size() <= 10;
+    }
+
     match /config/admins {
       allow read: if isAdmin();
       allow write: if isOwner()
