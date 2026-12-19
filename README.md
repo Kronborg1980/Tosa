@@ -1,4 +1,4 @@
-# Tosa – lær færøsk
+# Tosa – learn to speak Faroese
 
 App til iPhone og Android, der lærer dig at tale færøsk fra dansk eller engelsk. Samme opbygning som Habla.
 

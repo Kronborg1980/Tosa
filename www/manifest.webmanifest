@@ -1,7 +1,7 @@
 {
-  "name": "Tosa – lær færøsk",
+  "name": "Tosa – learn to speak Faroese",
   "short_name": "Tosa",
-  "description": "Lær at tale færøsk fra dansk eller engelsk",
+  "description": "Learn to speak Faroese from English or Danish",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
