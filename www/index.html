@@ -1427,7 +1427,7 @@ function staffDet(){
 async function staffMail(){
  const el=$('stMail');if(!el)return;const da=LANG==='da',T=(a,b)=>da?a:b,ref=CLOUD.F.doc(CLOUD.db,'config','notify'),me=(CLOUD.user&&CLOUD.user.email||'').toLowerCase();
  let emails=[];try{const x=await CLOUD.F.getDoc(ref);emails=x.exists()?(x.data().emails||[]):[];STAFF.mute=x.exists()?(x.data().mute||[]):[]}catch(e){}
- const saveL=async()=>{try{await CLOUD.F.setDoc(ref,{emails,mute:STAFF.mute||[]})}catch(e){toast(T('Kunne ikke gemme – er de nye regler udgivet?','Could not save – are the new rules published?'))}draw()};
+ let saved=[...emails];const saveL=async()=>{try{await CLOUD.F.setDoc(ref,{emails,mute:STAFF.mute||[]});saved=[...emails];toast('✓')}catch(e){emails=[...saved];toast(T('Ikke gemt – udgiv de nye regler i Firebase','Not saved – publish the new rules in Firebase'))}draw()};
  const draw=()=>{el.innerHTML=`<div class="osbox" style="margin-top:12px"><h3>📧 ${T('E-mail ved milepæle','Email at milestones')}</h3>
   <p class="lead" style="margin:0 0 8px">${T('Mail når nogen gennemfører første lektion, et helt emne, 25/50/75/100 % af arbejdslektionerne eller får 7 dages stime.','Email when someone completes their first lesson, a whole unit, 25/50/75/100% of the work lessons, or reaches a 7-day streak.')}</p>
   ${emails.filter(m=>m!==me).length?`<small class="lead">${T('Andre modtagere','Other recipients')}</small>`:''}${emails.map((m,i)=>m===me?'':`<div class="stadm"><span>${esc(m)}</span><button class="btn sm ghost" data-mrm="${i}">${T('Fjern','Remove')}</button></div>`).join('')}
@@ -1446,8 +1446,9 @@ async function staffAdmins(){
   ${emails.map((m,i)=>`<div class="stadm"><span>${esc(m)}</span><button class="btn sm ghost" data-rm="${i}">${T('Fjern','Remove')}</button></div>`).join('')}
   <div class="row" style="display:flex;gap:8px;margin-top:8px"><input id="stNew" class="nm" type="email" placeholder="navn@gmail.com" style="flex:1"><button class="btn sm" id="stAdd">${T('Tilføj','Add')}</button></div>
   <p class="lead" style="margin:6px 0 0">${T('De logger ind med Google i Tosa (Indstillinger), så får de knappen.','They sign in with Google in Tosa (Settings) and then get the button.')}</p></div>`;
-  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{emails.splice(+b.dataset.rm,1);try{await CLOUD.F.setDoc(ref,{emails})}catch(e){toast('Error')}draw()});
-  $('stAdd').onclick=async()=>{const m=$('stNew').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast(T('Skriv en e-mail','Enter an email'));return}if(!emails.includes(m))emails.push(m);try{await CLOUD.F.setDoc(ref,{emails});draw()}catch(e){toast(T('Kunne ikke gemme – er reglerne udgivet?','Could not save – are the rules published?'))}}};
+  const put=async nw=>{try{await CLOUD.F.setDoc(ref,{emails:nw});emails=nw;toast('✓')}catch(e){toast(T('Ikke gemt – udgiv de nye regler i Firebase','Not saved – publish the new rules in Firebase'))}draw()};
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>put(emails.filter((x,i)=>i!==+b.dataset.rm)));
+  $('stAdd').onclick=()=>{const m=$('stNew').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){toast(T('Skriv en e-mail','Enter an email'));return}if(!emails.includes(m))put(emails.concat(m))}};
  draw();
 }
 /* ================= guldkorn (servicetips) ================= */
