@@ -1335,7 +1335,8 @@ let repT=0;
 async function report(kind,L){
  const cfg=window.TOSA_FIREBASE;if(!cfg||!P.name)return;
  try{
-  const id=did(),doneIds=Object.keys(P.done||{}).filter(k=>P.done[k]),total=ALL_LESSONS.length,work=ALL_LESSONS.filter(l=>l.unit.work),wDone=work.filter(l=>P.done[l.id]).length;
+  let id=did();const u=CLOUD.user;if(u&&u.uid){try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tosa:'+u.uid));id='d'+Array.from(new Uint8Array(h)).slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}}
+  const doneIds=Object.keys(P.done||{}).filter(k=>P.done[k]),total=ALL_LESSONS.length,work=ALL_LESSONS.filter(l=>l.unit.work),wDone=work.filter(l=>P.done[l.id]).length;
   const audio=Object.keys(P.pim||{}).filter(k=>P.pim[k]).length;
   const last=L?`${enT(L.unit.t)} – ${enT(L.t)}${kind==='audio'?' (audio)':''}`:(P.lastAct||'');if(L)P.lastAct=last;
   const S=v=>({stringValue:String(v)}),I=v=>({integerValue:String(Math.round(v||0))});
@@ -1364,7 +1365,12 @@ function openStaff(){
  $('stQ').oninput=e=>{STAFF.q=e.target.value;staffDraw()};$('stR').onchange=e=>{STAFF.role=e.target.value;staffDraw()};
  STAFF.unsub&&STAFF.unsub();
  STAFF.unsub=CLOUD.F.onSnapshot(CLOUD.F.collection(CLOUD.db,'progress'),snap=>{
-  STAFF.data=snap.docs.map(x=>{const d=x.data();return{id:x.id,name:d.name||'?',role:d.role||'all',xp:+d.xp||0,streak:+d.streak||0,lessons:+d.lessons||0,work:+d.work||0,workTotal:+d.workTotal||0,total:+d.total||0,audio:+d.audio||0,done:d.done||'',last:d.last||'',lastAt:+d.lastAt||0,created:+d.created||0}});staffDraw()},
+  const raw=snap.docs.map(x=>{const d=x.data();return{id:x.id,name:d.name||'?',role:d.role||'all',xp:+d.xp||0,streak:+d.streak||0,lessons:+d.lessons||0,work:+d.work||0,workTotal:+d.workTotal||0,total:+d.total||0,audio:+d.audio||0,done:d.done||'',last:d.last||'',lastAt:+d.lastAt||0,created:+d.created||0}});
+  const by={};raw.forEach(d=>{const k=d.name.trim().toLowerCase().replace(/\s+/g,' ');const o=by[k];if(!o){by[k]={...d,ids:[d.id]};return}
+   o.ids.push(d.id);const nw=d.lastAt>o.lastAt;if(nw){o.id=d.id;o.name=d.name;o.role=d.role;o.last=d.last;o.lastAt=d.lastAt;o.streak=d.streak}
+   for(const f of['xp','lessons','work','audio'])o[f]=Math.max(o[f],d[f]);o.workTotal=Math.max(o.workTotal,d.workTotal);o.total=Math.max(o.total,d.total);o.created=Math.min(o.created||d.created,d.created||o.created);
+   o.done=[...new Set((o.done+','+d.done).split(',').filter(Boolean))].join(',')});
+  STAFF.data=Object.values(by);staffDraw()},
   e=>{const l=$('stList');if(l)l.innerHTML=`<p class="lead" style="color:var(--acc)">${T('Ingen adgang. Er databasereglerne udgivet?','No access. Have the database rules been published?')}</p>`});
  const obs=new MutationObserver(()=>{if($('sheet').hidden||!$('stList')){STAFF.unsub&&STAFF.unsub();STAFF.unsub=null;obs.disconnect()}});obs.observe($('sheet'),{attributes:true,childList:true,subtree:true});
  staffAdmins();
@@ -1393,7 +1399,7 @@ function staffDet(){
   ${rows.map(x=>`<div class="stu"><span>${x.u.work?'💼 ':''}${esc(gl(x.u.t))}</span><div class="sbar"><i style="width:${x.n?Math.round(x.k/x.n*100):0}%"></i></div><b>${x.k}/${x.n}</b></div>`).join('')}
   <button class="linkbtn" id="stDel" style="color:var(--acc);margin-top:10px">${T('Fjern fra listen','Remove from list')}</button></div>`;
  $('stX').onclick=()=>{STAFF.sel=null;staffDet()};
- $('stDel').onclick=()=>ask(T('Fjern fra listen?','Remove from list?'),d.name,async()=>{try{await CLOUD.F.deleteDoc(CLOUD.F.doc(CLOUD.db,'progress',d.id));STAFF.sel=null}catch(e){toast('Error')}});
+ $('stDel').onclick=()=>ask(T('Fjern fra listen?','Remove from list?'),d.name,async()=>{try{for(const id of(d.ids||[d.id]))await CLOUD.F.deleteDoc(CLOUD.F.doc(CLOUD.db,'progress',id));STAFF.sel=null}catch(e){toast('Error')}});
  el.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 async function staffAdmins(){
@@ -1563,7 +1569,7 @@ async function fbInit(){
  const a=app.initializeApp(window.TOSA_FIREBASE);CLOUD.A=A;CLOUD.F=F;CLOUD.auth=A.getAuth(a);CLOUD.db=F.getFirestore(a);
  try{await A.setPersistence(CLOUD.auth,A.browserLocalPersistence)}catch(e){}
  if(!NATIVE)A.getRedirectResult(CLOUD.auth).catch(()=>{});
- A.onAuthStateChanged(CLOUD.auth,u=>{CLOUD.user=u;CLOUD.admin=false;CLOUD.owner=false;if(u){cloudPull();checkAdmin()}accRefresh();refresh()});
+ A.onAuthStateChanged(CLOUD.auth,u=>{CLOUD.user=u;CLOUD.admin=false;CLOUD.owner=false;if(u){cloudPull();checkAdmin();if(P.name)setTimeout(()=>report('sync'),1500)}accRefresh();refresh()});
  return true}
 function nativeAuth(){if(!NATIVE)return null;try{return(window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication)||(window.Capacitor.registerPlugin&&window.Capacitor.registerPlugin('FirebaseAuthentication'))}catch(e){return null}}
 async function login(kind){
